@@ -233133,30 +233133,6 @@
  },
  {
   "source": "Cyprus Properties",
-  "title": "Commercial field - Kokkinotrimithia, Nicosia",
-  "price": 60000,
-  "priceDisplay": "€60,000",
-  "location": "Cyprus",
-  "district": "Nicosia",
-  "image": "https://estbd.io/1:8ff481ee/42127/thumb/6a3bd9985f055.jpg",
-  "images": [
-   "https://estbd.io/1:8ff481ee/42127/thumb/6a3bd9985f055.jpg"
-  ],
-  "link": "https://www.cyprusproperties.com.cy/property/42127",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "42127",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 785,
-  "plotType": "Commercial",
-  "zone": null
- },
- {
-  "source": "Cyprus Properties",
   "title": "Residential Land in Askas Village",
   "price": 28000,
   "priceDisplay": "€28,000",
