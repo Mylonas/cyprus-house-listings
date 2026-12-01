@@ -224829,6 +224829,30 @@
  },
  {
   "source": "Kazo Real Estate",
+  "title": "Agricultural Land for Sale in Akrounta (Public Road)",
+  "price": 90000,
+  "priceDisplay": "€90,000",
+  "location": "Limassol",
+  "district": "Limassol",
+  "image": "https://estbd.io/1:0e5c2d14/20551/thumb/6b0d66f53fbf1.jpg",
+  "images": [
+   "https://estbd.io/1:0e5c2d14/20551/thumb/6b0d66f53fbf1.jpg"
+  ],
+  "link": "https://kazo.com.cy/properties/agricultural-land-for-sale-in-akrounta-(public-road)-sl20551",
+  "beds": null,
+  "baths": null,
+  "posted": null,
+  "postedTs": null,
+  "buildYear": null,
+  "ref": "20551",
+  "kind": "plot",
+  "houseSqm": null,
+  "plotSqm": 2091,
+  "plotType": "Agricultural",
+  "zone": null
+ },
+ {
+  "source": "Kazo Real Estate",
   "title": "Expansive Agricultural Field in Apesia",
   "price": 95000,
   "priceDisplay": "€95,000",
@@ -225257,30 +225281,6 @@
   "houseSqm": null,
   "plotSqm": 27834,
   "plotType": "Residential",
-  "zone": null
- },
- {
-  "source": "Kazo Real Estate",
-  "title": "Agricultural Land for Sale in Akrounta (Public Road)",
-  "price": 115000,
-  "priceDisplay": "€115,000",
-  "location": "Limassol",
-  "district": "Limassol",
-  "image": "https://estbd.io/1:0e5c2d14/20551/thumb/65f441120a0ce.jpg",
-  "images": [
-   "https://estbd.io/1:0e5c2d14/20551/thumb/65f441120a0ce.jpg"
-  ],
-  "link": "https://kazo.com.cy/properties/agricultural-land-for-sale-in-akrounta-(public-road)-sl20551",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "20551",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 2091,
-  "plotType": "Agricultural",
   "zone": null
  },
  {
@@ -227613,6 +227613,30 @@
  },
  {
   "source": "Kazo Real Estate",
+  "title": "Development Land in Apesia, Cyprus",
+  "price": 495000,
+  "priceDisplay": "€495,000",
+  "location": "Limassol",
+  "district": "Limassol",
+  "image": "https://estbd.io/1:0e5c2d14/32069/thumb/6a7ad0f04256a.jpg",
+  "images": [
+   "https://estbd.io/1:0e5c2d14/32069/thumb/6a7ad0f04256a.jpg"
+  ],
+  "link": "https://kazo.com.cy/properties/development-land-in-apesia-cyprus-32069",
+  "beds": null,
+  "baths": null,
+  "posted": null,
+  "postedTs": null,
+  "buildYear": null,
+  "ref": "32069",
+  "kind": "plot",
+  "houseSqm": null,
+  "plotSqm": 5030,
+  "plotType": null,
+  "zone": null
+ },
+ {
+  "source": "Kazo Real Estate",
   "title": "Large Development Land Plot for Sale in Ypsonas (Landlocked)",
   "price": 495000,
   "priceDisplay": "€495,000",
@@ -229322,9 +229346,9 @@
   "priceDisplay": "€3,300,000",
   "location": "Limassol",
   "district": "Limassol",
-  "image": "https://estbd.io/1:0e5c2d14/28237/thumb/68ecd9ffe90b3.jpg",
+  "image": "https://estbd.io/1:0e5c2d14/28237/thumb/6b0d2ba9dc97b.jpg",
   "images": [
-   "https://estbd.io/1:0e5c2d14/28237/thumb/68ecd9ffe90b3.jpg"
+   "https://estbd.io/1:0e5c2d14/28237/thumb/6b0d2ba9dc97b.jpg"
   ],
   "link": "https://kazo.com.cy/properties/large-development-land-for-sale-in-ypsonas-28237",
   "beds": null,
@@ -229624,6 +229648,30 @@
   "kind": "plot",
   "houseSqm": null,
   "plotSqm": 4700,
+  "plotType": null,
+  "zone": null
+ },
+ {
+  "source": "Kazo Real Estate",
+  "title": "Large Development Land 4960 sqm for Sale in Kato Polemidia area",
+  "price": 4000000,
+  "priceDisplay": "€4,000,000",
+  "location": "Limassol",
+  "district": "Limassol",
+  "image": "https://estbd.io/1:0e5c2d14/23830/thumb/66d051073a256.jpg",
+  "images": [
+   "https://estbd.io/1:0e5c2d14/23830/thumb/66d051073a256.jpg"
+  ],
+  "link": "https://kazo.com.cy/properties/large-development-land-4960-sqm-for-sale-in-kato-polemidia-area-23830",
+  "beds": null,
+  "baths": null,
+  "posted": null,
+  "postedTs": null,
+  "buildYear": null,
+  "ref": "23830",
+  "kind": "plot",
+  "houseSqm": null,
+  "plotSqm": 4960,
   "plotType": null,
   "zone": null
  },
@@ -229989,6 +230037,30 @@
  },
  {
   "source": "Kazo Real Estate",
+  "title": "Prime Commercial Development Land in Trypiotis, Nicosia",
+  "price": 14750000,
+  "priceDisplay": "€14,750,000",
+  "location": "Nicosia",
+  "district": "Nicosia",
+  "image": "https://estbd.io/1:0e5c2d14/33634/thumb/6b05799cd6ff8.jpg",
+  "images": [
+   "https://estbd.io/1:0e5c2d14/33634/thumb/6b05799cd6ff8.jpg"
+  ],
+  "link": "https://kazo.com.cy/properties/prime-commercial-development-land-in-trypiotis-nicosia-33634",
+  "beds": null,
+  "baths": null,
+  "posted": null,
+  "postedTs": null,
+  "buildYear": null,
+  "ref": "33634",
+  "kind": "plot",
+  "houseSqm": null,
+  "plotSqm": 2350,
+  "plotType": "Commercial",
+  "zone": null
+ },
+ {
+  "source": "Kazo Real Estate",
   "title": "Large Seafront Development Land For Sale Pyla",
   "price": 15300000,
   "priceDisplay": "€15,300,000",
@@ -230009,30 +230081,6 @@
   "houseSqm": null,
   "plotSqm": 12998,
   "plotType": null,
-  "zone": null
- },
- {
-  "source": "Kazo Real Estate",
-  "title": "Prime Commercial Development Land in Trypiotis, Nicosia",
-  "price": 16250000,
-  "priceDisplay": "€16,250,000",
-  "location": "Nicosia",
-  "district": "Nicosia",
-  "image": "https://estbd.io/1:0e5c2d14/33634/thumb/6b05799cd6ff8.jpg",
-  "images": [
-   "https://estbd.io/1:0e5c2d14/33634/thumb/6b05799cd6ff8.jpg"
-  ],
-  "link": "https://kazo.com.cy/properties/prime-commercial-development-land-in-trypiotis-nicosia-33634",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "33634",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 2350,
-  "plotType": "Commercial",
   "zone": null
  },
  {
@@ -253867,6 +253915,30 @@
  },
  {
   "source": "NCH Real Estate",
+  "title": "Building Plot For Sale in Dali, Nicosia",
+  "price": 110000,
+  "priceDisplay": "€110,000",
+  "location": "Nicosia, Dali",
+  "district": "Nicosia",
+  "image": "https://estbd.io/1:1e4b4ca5/59280/thumb/6ad5e911ea74e.jpg",
+  "images": [
+   "https://estbd.io/1:1e4b4ca5/59280/thumb/6ad5e911ea74e.jpg"
+  ],
+  "link": "https://nchrealestate.com/property-59261/development-land-for-sale-in-lympia-nicosia",
+  "beds": null,
+  "baths": null,
+  "posted": null,
+  "postedTs": null,
+  "buildYear": null,
+  "ref": "59261",
+  "kind": "plot",
+  "houseSqm": null,
+  "plotSqm": 482,
+  "plotType": null,
+  "zone": null
+ },
+ {
+  "source": "NCH Real Estate",
   "title": "Development Land For Sale in Lympia, Nicosia",
   "price": 95000,
   "priceDisplay": "€95,000",
@@ -253900,30 +253972,6 @@
   "images": [
    "https://estbd.io/1:1e4b4ca5/59260/thumb/6ace13fa6c481.jpg"
   ],
-  "link": "https://nchrealestate.com/property-59258/development-land-for-sale-in-dali-nicosia",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "59258",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 860,
-  "plotType": null,
-  "zone": null
- },
- {
-  "source": "NCH Real Estate",
-  "title": "Development Land For Sale in Dali, Nicosia",
-  "price": 130800,
-  "priceDisplay": "€130,800",
-  "location": "Nicosia, Dali",
-  "district": "Nicosia",
-  "image": "https://estbd.io/1:1e4b4ca5/59258/thumb/6ace0ce783220.jpg",
-  "images": [
-   "https://estbd.io/1:1e4b4ca5/59258/thumb/6ace0ce783220.jpg"
-  ],
   "link": "https://nchrealestate.com/property-59257/building-plot-for-sale-in-dali-nicosia",
   "beds": null,
   "baths": null,
@@ -253933,7 +253981,7 @@
   "ref": "59257",
   "kind": "plot",
   "houseSqm": null,
-  "plotSqm": 990,
+  "plotSqm": 855,
   "plotType": null,
   "zone": null
  },
@@ -253972,54 +254020,6 @@
   "images": [
    "https://estbd.io/1:1e4b4ca5/59255/thumb/6acdf840ec84e.jpg"
   ],
-  "link": "https://nchrealestate.com/property-59253/development-land-for-sale-in-dali-nicosia",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "59253",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 3945,
-  "plotType": null,
-  "zone": null
- },
- {
-  "source": "NCH Real Estate",
-  "title": "Development Land For Sale in Dali, Nicosia",
-  "price": 600000,
-  "priceDisplay": "€600,000",
-  "location": "Nicosia, Dali",
-  "district": "Nicosia",
-  "image": "https://estbd.io/1:1e4b4ca5/59253/thumb/6acdf18959427.jpg",
-  "images": [
-   "https://estbd.io/1:1e4b4ca5/59253/thumb/6acdf18959427.jpg"
-  ],
-  "link": "https://nchrealestate.com/property-59250/development-land-for-sale-in-dali-nicosia",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "59250",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 6603,
-  "plotType": null,
-  "zone": null
- },
- {
-  "source": "NCH Real Estate",
-  "title": "Development Land For Sale in Dali, Nicosia",
-  "price": 400000,
-  "priceDisplay": "€400,000",
-  "location": "Nicosia, Dali",
-  "district": "Nicosia",
-  "image": "https://estbd.io/1:1e4b4ca5/59250/thumb/6acde41f6f431.jpg",
-  "images": [
-   "https://estbd.io/1:1e4b4ca5/59250/thumb/6acde41f6f431.jpg"
-  ],
   "link": "https://nchrealestate.com/property-59239/3345m2-land-for-sale-in-moni-limassol",
   "beds": null,
   "baths": null,
@@ -254029,7 +254029,7 @@
   "ref": "59239",
   "kind": "plot",
   "houseSqm": null,
-  "plotSqm": 4037,
+  "plotSqm": 3940,
   "plotType": null,
   "zone": null
  },
@@ -254348,30 +254348,6 @@
  {
   "source": "NCH Real Estate",
   "title": "Field For Sale in Politiko, Nicosia",
-  "price": 75000,
-  "priceDisplay": "€75,000",
-  "location": "Nicosia, Politiko",
-  "district": "Nicosia",
-  "image": "https://estbd.io/1:1e4b4ca5/58471/thumb/6a2bc20ae78bf.jpg",
-  "images": [
-   "https://estbd.io/1:1e4b4ca5/58471/thumb/6a2bc20ae78bf.jpg"
-  ],
-  "link": "https://nchrealestate.com/property-58470/field-for-sale-in-politiko-nicosia",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "58470",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 12515,
-  "plotType": null,
-  "zone": null
- },
- {
-  "source": "NCH Real Estate",
-  "title": "Field For Sale in Politiko, Nicosia",
   "price": 32000,
   "priceDisplay": "€32,000",
   "location": "Nicosia, Politiko",
@@ -254635,6 +254611,30 @@
  },
  {
   "source": "NCH Real Estate",
+  "title": "Plot For Sale in Lakatamia, Nicosia",
+  "price": 145000,
+  "priceDisplay": "€145,000",
+  "location": "Nicosia, Lakatamia",
+  "district": "Nicosia",
+  "image": "https://estbd.io/1:1e4b4ca5/57180/thumb/693012f89dd62.jpg",
+  "images": [
+   "https://estbd.io/1:1e4b4ca5/57180/thumb/693012f89dd62.jpg"
+  ],
+  "link": "https://nchrealestate.com/property-57171/half-plot-for-sale-in-american-heart-hospital-strovolos-nicosia",
+  "beds": null,
+  "baths": null,
+  "posted": null,
+  "postedTs": null,
+  "buildYear": null,
+  "ref": "57171",
+  "kind": "plot",
+  "houseSqm": null,
+  "plotSqm": 700,
+  "plotType": null,
+  "zone": null
+ },
+ {
+  "source": "NCH Real Estate",
   "title": "Half plot for sale in American Heart Hospital, Strovolos-Nicosia",
   "price": 100000,
   "priceDisplay": "€100,000",
@@ -254654,30 +254654,6 @@
   "kind": "plot",
   "houseSqm": null,
   "plotSqm": 243,
-  "plotType": null,
-  "zone": null
- },
- {
-  "source": "NCH Real Estate",
-  "title": "Field For Sale in Asgata, Limassol",
-  "price": 935000,
-  "priceDisplay": "€935,000",
-  "location": "Limassol, Asgata",
-  "district": "Limassol",
-  "image": "https://estbd.io/1:1e4b4ca5/57163/thumb/6931962dd97e3.jpg",
-  "images": [
-   "https://estbd.io/1:1e4b4ca5/57163/thumb/6931962dd97e3.jpg"
-  ],
-  "link": "https://nchrealestate.com/property-57162/field-for-sale-in-pentakomo-limassol",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "57162",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 31158,
   "plotType": null,
   "zone": null
  },
@@ -254774,54 +254750,6 @@
   "kind": "plot",
   "houseSqm": null,
   "plotSqm": 681,
-  "plotType": null,
-  "zone": null
- },
- {
-  "source": "NCH Real Estate",
-  "title": "Building Plot For Sale In Agios Tychonas, Limassol",
-  "price": 900000,
-  "priceDisplay": "€900,000",
-  "location": "Limassol, Agios Tychonas",
-  "district": "Limassol",
-  "image": "https://estbd.io/1:1e4b4ca5/56142/thumb/688216426b61a.jpg",
-  "images": [
-   "https://estbd.io/1:1e4b4ca5/56142/thumb/688216426b61a.jpg"
-  ],
-  "link": "https://nchrealestate.com/property-56141/building-plot-for-sale-in-agios-tychonas-limassol",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "56141",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 1422,
-  "plotType": null,
-  "zone": null
- },
- {
-  "source": "NCH Real Estate",
-  "title": "Building Plot For Sale in Tochni, Larnaca",
-  "price": 550000,
-  "priceDisplay": "€550,000",
-  "location": "Larnaca, Tochni",
-  "district": "Larnaca",
-  "image": "https://estbd.io/1:1e4b4ca5/55757/thumb/684fcd51a2535.jpg",
-  "images": [
-   "https://estbd.io/1:1e4b4ca5/55757/thumb/684fcd51a2535.jpg"
-  ],
-  "link": "https://nchrealestate.com/property-55755/building-plot-for-sale-in-erimi-limassol",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "55755",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 2825,
   "plotType": null,
   "zone": null
  },
@@ -255019,30 +254947,6 @@
  },
  {
   "source": "NCH Real Estate",
-  "title": "Prime  Plot for Sale in Nicosia City Center, Near 360 tower",
-  "price": 1600000,
-  "priceDisplay": "€1,600,000",
-  "location": "Nicosia, City Center - Nicosia",
-  "district": "Nicosia",
-  "image": "https://estbd.io/1:1e4b4ca5/54768/thumb/67a9d602cbac7.jpg",
-  "images": [
-   "https://estbd.io/1:1e4b4ca5/54768/thumb/67a9d602cbac7.jpg"
-  ],
-  "link": "https://nchrealestate.com/property-54765/large-plot-for-sale-in-tseri-nicosia",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "54765",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 522,
-  "plotType": null,
-  "zone": null
- },
- {
-  "source": "NCH Real Estate",
   "title": "Corner Plot for Sale in Tseri, Nicosia",
   "price": 107000,
   "priceDisplay": "€107,000",
@@ -255209,30 +255113,6 @@
  },
  {
   "source": "NCH Real Estate",
-  "title": "Land For Sale in Ypsonas, Limassol",
-  "price": 2300000,
-  "priceDisplay": "€2,300,000",
-  "location": "Limassol, Ypsonas",
-  "district": "Limassol",
-  "image": "https://estbd.io/1:1e4b4ca5/54377/thumb/674eeac2d75cc.jpg",
-  "images": [
-   "https://estbd.io/1:1e4b4ca5/54377/thumb/674eeac2d75cc.jpg"
-  ],
-  "link": "https://nchrealestate.com/property-54186/residential-plot-in-agia-paraskevi-germasogeia-area-limassol",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "54186",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 9936,
-  "plotType": null,
-  "zone": null
- },
- {
-  "source": "NCH Real Estate",
   "title": "Development Plot With Sea View in Agios Tychonas, Limassol",
   "price": 375000,
   "priceDisplay": "€375,000",
@@ -255300,30 +255180,6 @@
   "kind": "plot",
   "houseSqm": null,
   "plotSqm": 5815,
-  "plotType": null,
-  "zone": null
- },
- {
-  "source": "NCH Real Estate",
-  "title": "A residential plot with a total area of 653 sqm in Stovolos, Nicosia",
-  "price": 262000,
-  "priceDisplay": "€262,000",
-  "location": "Nicosia, GSP Area",
-  "district": "Nicosia",
-  "image": "https://estbd.io/1:1e4b4ca5/52870/thumb/6669700566871.jpg",
-  "images": [
-   "https://estbd.io/1:1e4b4ca5/52870/thumb/6669700566871.jpg"
-  ],
-  "link": "https://nchrealestate.com/property-52850/under-division-plot-in-lakatamia-nicosia-cyprus",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "52850",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 653,
   "plotType": null,
   "zone": null
  },
@@ -255761,6 +255617,30 @@
  },
  {
   "source": "NCH Real Estate",
+  "title": "Residential Plot For Sale in Trimiklini, Limassol",
+  "price": 105000,
+  "priceDisplay": "€105,000",
+  "location": "Limassol, Trimiklini",
+  "district": "Limassol",
+  "image": "https://estbd.io/1:1e4b4ca5/48669/thumb/65c13bb29f44a.jpg",
+  "images": [
+   "https://estbd.io/1:1e4b4ca5/48669/thumb/65c13bb29f44a.jpg"
+  ],
+  "link": "https://nchrealestate.com/property-48262/plot-for-sale-in-agios-theodoros-larnaka",
+  "beds": null,
+  "baths": null,
+  "posted": null,
+  "postedTs": null,
+  "buildYear": null,
+  "ref": "48262",
+  "kind": "plot",
+  "houseSqm": null,
+  "plotSqm": 700,
+  "plotType": null,
+  "zone": null
+ },
+ {
+  "source": "NCH Real Estate",
   "title": "Plot For Sale in Agios Theodoros, Larnaka",
   "price": 325000,
   "priceDisplay": "€325,000",
@@ -255972,30 +255852,6 @@
   "kind": "plot",
   "houseSqm": null,
   "plotSqm": 13044,
-  "plotType": null,
-  "zone": null
- },
- {
-  "source": "NCH Real Estate",
-  "title": "Residential field for sale in Palaiometocho, Nicosia.",
-  "price": 160000,
-  "priceDisplay": "€160,000",
-  "location": "Nicosia, Palaiometocho",
-  "district": "Nicosia",
-  "image": "https://estbd.io/1:1e4b4ca5/44380/thumb/65c12bc30dc79.jpg",
-  "images": [
-   "https://estbd.io/1:1e4b4ca5/44380/thumb/65c12bc30dc79.jpg"
-  ],
-  "link": "https://nchrealestate.com/property-44064/residential-plot-for-sale-in-gsp-area-nicosia",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "44064",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 3668,
   "plotType": null,
   "zone": null
  },
