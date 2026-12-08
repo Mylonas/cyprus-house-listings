@@ -33,7 +33,9 @@
     "build": "node scripts/build-page.mjs",
     "build:plots": "node scripts/build-plots-page.mjs",
     "build:faq": "node scripts/build-faq-page.mjs",
-    "dev": "npx serve public"
+    "dev": "npx serve public",
+    "check:encoding": "node scripts/check-encoding.mjs",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
     "pdfjs-dist": "^6.2.108",
