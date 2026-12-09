@@ -224350,6 +224350,30 @@
  },
  {
   "source": "Kazo Real Estate",
+  "title": "(Share) Residential Field in Pegeia, Paphos",
+  "price": 85000,
+  "priceDisplay": "€85,000",
+  "location": "Paphos",
+  "district": "Paphos",
+  "image": "https://estbd.io/1:0e5c2d14/30445/thumb/6b17701212313.jpg",
+  "images": [
+   "https://estbd.io/1:0e5c2d14/30445/thumb/6b17701212313.jpg"
+  ],
+  "link": "https://kazo.com.cy/properties/(share)-residential-field-in-pegeia-paphos-30445",
+  "beds": null,
+  "baths": null,
+  "posted": null,
+  "postedTs": null,
+  "buildYear": null,
+  "ref": "30445",
+  "kind": "plot",
+  "houseSqm": null,
+  "plotSqm": 2630,
+  "plotType": "Residential",
+  "zone": null
+ },
+ {
+  "source": "Kazo Real Estate",
   "title": "Large 7320 m2 Field for Sale in Arakapas",
   "price": 85000,
   "priceDisplay": "€85,000",
@@ -224753,30 +224777,6 @@
   "kind": "plot",
   "houseSqm": null,
   "plotSqm": 27425,
-  "plotType": "Residential",
-  "zone": null
- },
- {
-  "source": "Kazo Real Estate",
-  "title": "(Share) Residential Field in Pegeia, Paphos",
-  "price": 105000,
-  "priceDisplay": "€105,000",
-  "location": "Paphos",
-  "district": "Paphos",
-  "image": "https://estbd.io/1:0e5c2d14/30445/thumb/6b17701212313.jpg",
-  "images": [
-   "https://estbd.io/1:0e5c2d14/30445/thumb/6b17701212313.jpg"
-  ],
-  "link": "https://kazo.com.cy/properties/(share)-residential-field-in-pegeia-paphos-30445",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "30445",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 2630,
   "plotType": "Residential",
   "zone": null
  },
