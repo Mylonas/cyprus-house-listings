@@ -21,6 +21,8 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 // English property_status term ids: 29 = For Rent (exclude); everything else
 // (For Sale, New Listing, Resale, ...) is sale-side.
 const STATUS_FOR_RENT = 29;
+// English property_type term: 140 = Apartments (141 Townhouses, 142 Villas).
+const TYPE_APARTMENT = 140;
 
 const CITY_DISTRICT = {
   Limassol: 'Limassol', Paphos: 'Paphos', Pafos: 'Paphos', Larnaca: 'Larnaca',
@@ -33,7 +35,7 @@ async function getJson(url) {
   return { json: await res.json(), total: Number(res.headers.get('x-wp-total') || 0) };
 }
 
-export async function scrapePafilia() {
+export async function scrapePafilia(kind = 'house') {
   // property_city term id -> name, to keep Cyprus stock and derive districts.
   const cityName = {};
   const { json: cities } = await getJson(`${ORIGIN}/wp-json/wp/v2/property_city?per_page=100`);
@@ -52,6 +54,7 @@ export async function scrapePafilia() {
     for (const p of batch) {
       if (/pafilia\.com\/\w\w\//.test(p.link)) continue; // non-English translation
       if ((p.property_status || []).includes(STATUS_FOR_RENT)) continue;
+      if (kind === 'flat' && !(p.property_type || []).includes(TYPE_APARTMENT)) continue;
       const district = (p.property_city || []).map(id => CITY_DISTRICT[cityName[id]]).find(Boolean);
       if (!district) continue; // Greece projects (Athens etc.)
 
@@ -68,6 +71,7 @@ export async function scrapePafilia() {
 
       all.push({
         source: 'Pafilia',
+        ...(kind === 'flat' ? { kind: 'flat' } : {}),
         title: (p.title?.rendered || 'Property for sale').replace(/&#8211;/g, '–').replace(/&amp;/g, '&'),
         price,
         priceDisplay: `€${price.toLocaleString('en-US')}`,

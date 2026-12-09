@@ -4,7 +4,7 @@
  * DOM real estate (dom.com.cy) — the Prime Property Group portal, one of the
  * largest inventories on the island (~30k objects across all categories). The
  * catalog is server-rendered Bitrix with clean pagination:
- *   /en/catalog/sale/type-house/?page=page-N   (20 cards per page)
+ *   /en/catalog/sale/type-house/?page=N   (20 cards per page; type-apartment for flats)
  * so a plain fetch walks the whole house inventory — no browser needed.
  *
  * Each card is a schema.org/Product block holding the detail link
@@ -18,10 +18,10 @@
  */
 import { pathToFileURL } from 'node:url';
 
-const MAX_PAGES = Number(process.env.DOM_MAX_PAGES ?? 400);
+const MAX_PAGES = Number(process.env.DOM_MAX_PAGES ?? 1000);
 const ORIGIN = 'https://dom.com.cy';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
-const CONCURRENCY = 5;
+const CONCURRENCY = 3;
 
 const DISTRICTS = ['Nicosia', 'Limassol', 'Larnaca', 'Paphos', 'Famagusta'];
 
@@ -31,40 +31,47 @@ function districtFrom(loc) {
   return null;
 }
 
+// The portal was rebuilt on Nuxt in 2026: cards are <div class="property-card">
+// blocks, the pager is ?page=N (the old Bitrix ?page=page-N now returns nothing).
 function parseCards(html) {
-  const blocks = html.split('<div class="catalog-item" itemscope').slice(1);
+  const blocks = html.split('class="w-full property-card').slice(1);
   const out = [];
-  for (const b of blocks) {
+  for (const raw of blocks) {
+    const b = raw.replace(/ data-v-[a-z0-9]+/g, '');
     const id = (b.match(/href="\/en\/catalog\/sale\/(\d+)\/"/) || [])[1];
     if (!id) continue;
-    const title = (b.match(/itemprop="name">([^<]+)</) || [])[1]?.trim() || null;
-    const price = Number((b.match(/itemprop="price"[^>]*content="(\d+)"/) || b.match(/content="(\d+)"[^>]*itemprop="price"/) || [])[1]) || null;
+    const title = (b.match(/<h3 class="card-title"[^>]*>([^<]+)</) || [])[1]?.trim() || null;
+    const price = Number((b.match(/class="price-amount">[^\d<]*([\d,]+)/) || [])[1]?.replace(/,/g, '')) || null;
     const images = [...new Set(
-      [...b.matchAll(/<img[^>]+src="(\/upload\/[^"]+)"/g)].map(m => ORIGIN + m[1]),
+      [...b.matchAll(/<img[^>]+src="(\/img\/[^"]+)"/g)].map(m => ORIGIN + m[1]),
     )];
-    const feature = label => (b.match(new RegExp(`${label}:</span>\\s*<span>\\s*([\\d\\s.,]+)`)) || [])[1];
+    const spec = label => (b.match(new RegExp(`spec-key">${label}</dt><dd class="spec-val">([\\d\\s.,]+)`)) || [])[1];
     const num = v => (v ? Math.round(Number(v.replace(/[^\d.]/g, ''))) || null : null);
-    // Title reads "Villa in Limassol / Potamos Germasogeias".
+    // Title reads "New 4-bedroom house in Nicosia / Latsia"; the place line
+    // reads "Latsia · Nicosia".
+    const place = (b.match(/class="place-text"[^>]*>([^<]+)</) || [])[1]?.trim();
     const locM = title && title.match(/\bin\s+(.+)$/i);
-    const location = locM ? locM[1].replace(/\s*\/\s*/g, ', ') : null;
+    const location = place ? place.replace(/\s*·\s*/g, ', ') : locM ? locM[1].replace(/\s*\/\s*/g, ', ') : null;
     out.push({
       id, title, price, images, location,
-      houseSqm: num(feature('Total area')),
-      plotSqm: num(feature('Plot Size')),
-      beds: num(feature('Bedrooms')),
+      houseSqm: num(spec('Area')),
+      plotSqm: num(spec('Plot')),
+      beds: num(spec('Bedrooms')),
+      baths: num(spec('Bathrooms')),
     });
   }
   return out;
 }
 
-export async function scrapeDom() {
+export async function scrapeDom(kind = 'house') {
+  const type = kind === 'flat' ? 'type-apartment' : 'type-house';
   const all = [];
   const seen = new Set();
   let done = false;
   for (let start = 1; start <= MAX_PAGES && !done; start += CONCURRENCY) {
     const batch = [];
     for (let p = start; p < start + CONCURRENCY && p <= MAX_PAGES; p++) {
-      const url = `${ORIGIN}/en/catalog/sale/type-house/${p === 1 ? '' : `?page=page-${p}`}`;
+      const url = `${ORIGIN}/en/catalog/sale/${type}/${p === 1 ? '' : `?page=${p}`}`;
       batch.push(
         fetch(url, { headers: { 'User-Agent': UA } })
           .then(r => (r.ok ? r.text() : ''))
@@ -82,7 +89,8 @@ export async function scrapeDom() {
         added++;
         all.push({
           source: 'DOM real estate',
-          title: c.title || 'House for sale',
+          ...(kind === 'flat' ? { kind: 'flat' } : {}),
+          title: c.title || (kind === 'flat' ? 'Apartment for sale' : 'House for sale'),
           price: c.price,
           priceDisplay: `€${c.price.toLocaleString('en-US')}`,
           location: c.location || 'Cyprus',
@@ -93,7 +101,7 @@ export async function scrapeDom() {
           houseSqm: c.houseSqm,
           plotSqm: c.plotSqm,
           beds: c.beds,
-          baths: null,
+          baths: c.baths,
           posted: null, postedTs: null, buildYear: null,
           ref: c.id,
         });

@@ -27,6 +27,7 @@ import { scrapeBazaraki } from './scrape-bazaraki.mjs';
 import { scrapeZyprus } from './scrape-zyprus.mjs';
 import { scrapeBazarakiPlots } from './scrape-bazaraki-plots.mjs';
 import { resolveDistrict } from './lib/districts.mjs';
+import { mergeStatus, mergePartial } from './lib/aggregate.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -43,6 +44,7 @@ async function refresh(file, label, sources) {
 
   const fresh = [];
   const refreshed = [];
+  const statusEntries = [];
   for (const [name, fn] of sources) {
     console.log(`Scraping ${label}: ${name}...`);
     try {
@@ -50,12 +52,24 @@ async function refresh(file, label, sources) {
       console.log(`  -> ${data.length} listings`);
       if (data.length === 0) {
         console.error(`  !! ${name} returned nothing — keeping its existing rows.`);
+        statusEntries.push({ source: name, status: 'carried', error: 'returned no listings' });
         continue;
       }
-      fresh.push(...data);
+      if (data.meta?.partial) {
+        // Incomplete walk: replace only the districts that finished, union the
+        // rest over the old rows, and do not advance lastSuccess.
+        const merged = mergePartial(existing.filter((l) => l.source === name), data, data.meta);
+        console.error(`  !! ${name}: partial walk${data.meta.blocked ? ' (blocked, stopped)' : ''} — merged ${data.length} fresh into ${merged.length} rows.`);
+        fresh.push(...merged);
+        statusEntries.push({ source: name, count: merged.length, status: 'partial', error: `partial walk${data.meta.blocked ? ' (blocked: HTTP 403/429, stopped)' : ''}` });
+      } else {
+        fresh.push(...data);
+        statusEntries.push({ source: name, count: data.length, status: 'fresh', lastSuccess: new Date().toISOString(), error: null });
+      }
       refreshed.push(name);
     } catch (err) {
       console.error(`  !! ${name} failed: ${err.message} — keeping its existing rows.`);
+      statusEntries.push({ source: name, status: 'carried', error: err.message });
     }
   }
 
@@ -77,6 +91,10 @@ async function refresh(file, label, sources) {
   });
 
   writeFileSync(dataPath, JSON.stringify(deduped, null, 1), 'utf-8');
+  if (file.endsWith('listings.json')) {
+    // Same shape as flats-status.json; lastSuccess only moves for real scrapes.
+    mergeStatus(path.join(root, 'src/data/listings-status.json'), statusEntries, { Bazaraki: '2026-09-20T00:00:00.000Z' });
+  }
   const before = existing.filter((l) => refreshed.includes(l.source)).length;
   console.log(
     `  ${label}: ${refreshed.join(' + ')} ${before} -> ${fresh.length}; ` +

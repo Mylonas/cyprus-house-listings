@@ -12,7 +12,7 @@
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
 
-const MAX_PAGES = Number(process.env.KADIS_PLOTS_PAGES ?? 40);
+const MAX_PAGES = Number(process.env.KADIS_PLOTS_PAGES ?? 400);
 const LAND_TYPES = ['land', 'plot', 'field', 'agricultural', 'ground'].join(',');
 
 const DISTRICTS = ['Nicosia', 'Limassol', 'Larnaca', 'Paphos', 'Famagusta'];

@@ -28,20 +28,15 @@
  * Env:
  *   BAZARAKI_PAGES - cap on API pages (10 listings each) per district (default: no cap)
  */
-import { curlFetchJson } from './lib/curl-fetch.mjs';
+import { walkBazaraki } from './lib/bazaraki-walk.mjs';
 
 const PAGES = Number(process.env.BAZARAKI_PAGES ?? 0) || Infinity;
 
 // Houses category on Bazaraki is rubric 678. `city` filters by district; the
 // numeric ids map to Cyprus districts as follows (confirmed against the API).
 const HOUSES_RUBRIC = 678;
-const DISTRICTS = [
-  { city: 12, name: 'Limassol' },
-  { city: 11, name: 'Nicosia' },
-  { city: 10, name: 'Larnaca' },
-  { city: 13, name: 'Paphos' },
-  { city: 8, name: 'Famagusta' },
-];
+// Apartments/flats rubric: confirmed against the API, see below.
+export const FLATS_RUBRIC = Number(process.env.BAZARAKI_FLATS_RUBRIC ?? 0);
 
 // attrs__number-of-bedrooms is sometimes a "studio" code rather than a count.
 function toInt(v) {
@@ -95,35 +90,21 @@ function mapItem(raw, districtName) {
   };
 }
 
-export async function scrapeBazaraki() {
-  const all = [];
-  const seen = new Set();
-
-  for (const district of DISTRICTS) {
-    for (let pg = 1; pg <= PAGES; pg++) {
-      const url =
-        `https://www.bazaraki.com/api/items/?rubric=${HOUSES_RUBRIC}&city=${district.city}` +
-        `&page=${pg}&ordering=-created_dt`;
-      let payload;
-      try {
-        payload = await curlFetchJson(url);
-      } catch (err) {
-        console.error(`  Bazaraki ${district.name} p${pg} fetch error: ${err.message}`);
-        break;
-      }
-      if (!payload || !Array.isArray(payload.results)) break;
-
-      for (const raw of payload.results) {
-        if (seen.has(raw.id)) continue;
-        seen.add(raw.id);
-        all.push(mapItem(raw, district.name));
-      }
-      if (payload.results.length < 10 || !payload.next) break;
-      await new Promise((r) => setTimeout(r, 400)); // gentle, mirrors eAuction's self-throttle
-    }
-  }
-
-  return all;
+// Flats/apartments for sale: see FLATS_RUBRIC above.
+export async function scrapeBazaraki(kind = 'house', districts = null) {
+  const flat = kind === 'flat';
+  if (flat && !FLATS_RUBRIC) throw new Error('Bazaraki flats rubric id not confirmed yet (set BAZARAKI_FLATS_RUBRIC)');
+  return walkBazaraki({
+    rubric: flat ? FLATS_RUBRIC : HOUSES_RUBRIC,
+    kind: flat ? 'flat' : 'house',
+    label: flat ? 'Bazaraki flats' : 'Bazaraki',
+    maxPages: PAGES,
+    districts,
+    mapItem: (raw, d) => {
+      const row = mapItem(raw, d);
+      return flat ? { ...row, kind: 'flat' } : row;
+    },
+  });
 }
 
 import { pathToFileURL } from 'node:url';

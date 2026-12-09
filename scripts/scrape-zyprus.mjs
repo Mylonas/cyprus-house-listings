@@ -21,7 +21,7 @@
 import { curlFetch, isChallenge } from './lib/curl-fetch.mjs';
 import { resolveDistrict } from './lib/districts.mjs';
 
-const MAX_PAGES = Number(process.env.ZYPRUS_MAX_PAGES ?? 15);
+const MAX_PAGES = Number(process.env.ZYPRUS_MAX_PAGES ?? 400);
 const BASE = 'https://www.zyprus.com';
 
 const decode = (s) =>
@@ -34,7 +34,7 @@ const decode = (s) =>
     .replace(/&nbsp;/g, ' ')
     .trim();
 
-function parseCards(html) {
+function parseCards(html, kind = 'house') {
   const out = [];
   for (const part of html.split('<article ').slice(1)) {
     const idm = /about="(\/property\/[^"]+)"[^>]*data-node-id="(\d+)"/.exec(part);
@@ -52,6 +52,7 @@ function parseCards(html) {
 
     out.push({
       source: 'Zyprus',
+      ...(kind === 'flat' ? { kind: 'flat' } : {}),
       title: title || null,
       price,
       priceDisplay: price ? `€${price.toLocaleString('en-US')}` : null,
@@ -74,12 +75,15 @@ function parseCards(html) {
   return out;
 }
 
-export async function scrapeZyprus() {
+// type_top: 3 = House, 1 = Apartment (read from the search form's own options).
+export async function scrapeZyprus(kind = 'house') {
+  const typeTop = kind === 'flat' ? 1 : 3;
+  const maxPages = kind === 'flat' ? Number(process.env.ZYPRUS_MAX_PAGES ?? 400) : MAX_PAGES;
   const all = [];
   const seen = new Set();
 
-  for (let p = 1; p <= MAX_PAGES; p++) {
-    const url = `${BASE}/search/sale/grid?type_top%5B%5D=3&page=${p}`;
+  for (let p = 1; p <= maxPages; p++) {
+    const url = `${BASE}/search/sale/grid?type_top%5B%5D=${typeTop}&page=${p}`;
     let html;
     try {
       html = await curlFetch(url);
@@ -92,7 +96,7 @@ export async function scrapeZyprus() {
       break;
     }
 
-    const cards = parseCards(html);
+    const cards = parseCards(html, kind);
     if (cards.length === 0) break;
 
     let added = 0;

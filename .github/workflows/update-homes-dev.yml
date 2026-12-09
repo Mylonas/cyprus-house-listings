@@ -6,15 +6,11 @@ name: Update homes (dev)
 # leaving production untouched.
 on:
   schedule:
-    # Twice daily, offset from the '0 */6' listings jobs.
-    - cron: '47 4,16 * * *'
+    # Nightly. A full walk of every source takes a few hours, so no oftener.
+    - cron: '47 1 * * *'
   workflow_dispatch: {}
   push:
     branches: [dev]
-    # Our own data commits carry [skip ci]; ignore the generated outputs anyway.
-    paths-ignore:
-      - 'src/data/**'
-      - 'public/data/**'
 
 concurrency:
   group: update-homes-dev
@@ -26,9 +22,13 @@ permissions:
 jobs:
   homes:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 340
     env:
       SCRAPE: ${{ github.event_name != 'push' }}
+      # Bazaraki refuses datacenter IPs (the laptop's local-daily.ps1 does it).
+      # eAuction and BuySellCyprus show a bot challenge and Realting's robots.txt
+      # disallows the URLs we would need: not requested, old rows carried over.
+      SKIP: Bazaraki,eAuction,BuySellCyprus,Realting
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,19 +42,21 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      # The laptop refresh is pushed to both branches, so master's houses and
-      # plots data is at least as fresh as dev's. Take it wholesale.
-      - name: Take houses and plots data from master
-        if: env.SCRAPE == 'true'
-        run: |
-          git fetch origin master
-          git checkout origin/master -- src/data/listings.json src/data/plots.json
-
       - name: Install Playwright browsers
         if: env.SCRAPE == 'true'
         run: npx playwright install --with-deps chromium
 
-      - name: Scrape flats
+      - name: Scrape houses
+        if: env.SCRAPE == 'true'
+        run: npm run scrape
+        continue-on-error: true
+
+      - name: Scrape plots
+        if: env.SCRAPE == 'true'
+        run: npm run scrape:plots
+        continue-on-error: true
+
+      - name: Scrape flats and new-source houses
         if: env.SCRAPE == 'true'
         run: npm run scrape:flats
         continue-on-error: true
@@ -71,7 +73,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          FILES="src/data/listings.json src/data/plots.json src/data/flats.json src/data/flats-status.json public/homes.html public/data public/plots.html public/faq.html"
+          FILES="src/data/listings.json src/data/listings-status.json src/data/plots.json src/data/plots-status.json src/data/flats.json src/data/flats-status.json src/data/extra-houses.json src/data/extra-houses-status.json public/homes.html public/data public/plots.html public/faq.html"
           STASH="$(mktemp -d)"
           for f in $FILES; do
             [ -e "$f" ] && mkdir -p "$STASH/$(dirname "$f")" && cp -r "$f" "$STASH/$f"

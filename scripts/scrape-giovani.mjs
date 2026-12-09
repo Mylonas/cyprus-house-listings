@@ -20,6 +20,7 @@ const CONCURRENCY = Number(process.env.GIOVANI_CONCURRENCY ?? 8);
 
 const ACTION_SALES = 64;   // property_action_category: Sales
 const CATEGORY_SHOP = 172; // property_category: Shop (commercial — exclude)
+const CATEGORY_APARTMENT = 32; // property_category: Apartment (70 = Villa)
 
 const CITY_DISTRICT = {
   Paralimni: 'Famagusta', Protaras: 'Famagusta', Pernera: 'Famagusta',
@@ -47,7 +48,7 @@ function parseDetail(html) {
   };
 }
 
-export async function scrapeGiovani() {
+export async function scrapeGiovani(kind = 'house') {
   const cityName = {};
   for (const c of await getJson(`${ORIGIN}/wp-json/wp/v2/property_city?per_page=100`)) {
     cityName[c.id] = c.name;
@@ -66,7 +67,8 @@ export async function scrapeGiovani() {
 
   const sale = posts.filter(p =>
     (p.property_action_category || []).includes(ACTION_SALES)
-    && !(p.property_category || []).includes(CATEGORY_SHOP));
+    && !(p.property_category || []).includes(CATEGORY_SHOP)
+    && (kind !== 'flat' || (p.property_category || []).includes(CATEGORY_APARTMENT)));
 
   const all = [];
   for (let i = 0; i < sale.length; i += CONCURRENCY) {
@@ -85,6 +87,7 @@ export async function scrapeGiovani() {
       const postedTs = p.date ? Date.parse(p.date) : null;
       all.push({
         source: 'Giovani Homes',
+        ...(kind === 'flat' ? { kind: 'flat' } : {}),
         title: (p.title?.rendered || 'Property for sale').replace(/&#8211;/g, '–').replace(/&amp;/g, '&'),
         price: d.price,
         priceDisplay: `€${d.price.toLocaleString('en-US')}`,

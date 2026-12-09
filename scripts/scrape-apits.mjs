@@ -12,19 +12,21 @@
  *   APITS_MAX_PAGES - result pages to walk, 28 listings/page (default 10)
  */
 
-const MAX_PAGES = Number(process.env.APITS_MAX_PAGES ?? 15);
+const MAX_PAGES = Number(process.env.APITS_MAX_PAGES ?? 200);
 const BASE = 'https://www.aplaceinthesun.com';
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
   '(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
 
-export async function scrapeAPITS() {
+export async function scrapeAPITS(kind = 'house') {
+  const section = kind === 'flat' ? '/apartments' : '';
+  const maxPages = kind === 'flat' ? Number(process.env.APITS_MAX_PAGES ?? 200) : MAX_PAGES;
   const all = [];
   const seen = new Set();
-  let totalPages = MAX_PAGES;
+  let totalPages = maxPages;
 
-  for (let p = 1; p <= Math.min(MAX_PAGES, totalPages); p++) {
-    const res = await fetch(`${BASE}/property/cyprus/page/${p}`, {
+  for (let p = 1; p <= Math.min(maxPages, totalPages); p++) {
+    const res = await fetch(`${BASE}/property/cyprus${section}/page/${p}`, {
       headers: { 'User-Agent': UA },
     });
     if (!res.ok) break;
@@ -58,6 +60,7 @@ export async function scrapeAPITS() {
 
       all.push({
         source: 'A Place in the Sun',
+        ...(kind === 'flat' ? { kind: 'flat' } : {}),
         title,
         price,
         priceDisplay: `€${price.toLocaleString('en-US')}`,
@@ -80,6 +83,7 @@ export async function scrapeAPITS() {
   }
 
   await enrichFromDetails(all);
+  if (kind === 'flat') for (const l of all) l.plotSqm = null;
   return all;
 }
 

@@ -14,15 +14,15 @@
  */
 import { chromium } from 'playwright';
 
-const SCROLLS = Number(process.env.BIDX1_MAX_SCROLLS ?? 8);
+const SCROLLS = Number(process.env.BIDX1_MAX_SCROLLS ?? 30);
 const BASE = 'https://bidx1.com';
 // division=80 -> Cyprus, propertytypes=2 -> Houses (discovered via the site's own filter UI)
-const URL = `${BASE}/en/cyprus?division=80&region=4&propertytypes=2`;
+const url = (kind) => `${BASE}/en/cyprus?division=80&region=4&propertytypes=${kind === 'flat' ? 1 : 2}`; // 1 = Apartments
 
-export async function scrapeBidx1() {
+export async function scrapeBidx1(kind = 'house') {
   const browser = await chromium.launch();
   const page = await browser.newPage();
-  await page.goto(URL, { waitUntil: 'networkidle' });
+  await page.goto(url(kind), { waitUntil: 'networkidle' });
 
   for (let i = 0; i < SCROLLS; i++) {
     await page.mouse.wheel(0, 3000);
@@ -79,7 +79,8 @@ export async function scrapeBidx1() {
 
   return raw.map(d => ({
     source: 'BidX1',
-    title: d.title || 'House auction listing',
+    ...(kind === 'flat' ? { kind: 'flat' } : {}),
+    title: d.title || (kind === 'flat' ? 'Apartment auction listing' : 'House auction listing'),
     price: d.price ? Number(d.price.replace('€', '').replace(/\./g, '')) : null,
     priceDisplay: d.price ? `${d.price} (reserve)` : null,
     location: d.loc,

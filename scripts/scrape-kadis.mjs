@@ -22,11 +22,12 @@
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
 
-const MAX_PAGES = Number(process.env.KADIS_MAX_PAGES ?? 40);
+const MAX_PAGES = Number(process.env.KADIS_MAX_PAGES ?? 400);
 const HOUSE_TYPES = [
   'house', 'detached_house', 'semi_detached_house', 'bungalow',
   'townhouse', 'maisonette', 'mansion_villa',
 ].join(',');
+const FLAT_TYPES = ['apartment', 'standard_apartment', 'penthouse', 'duplex', 'studio'].join(',');
 
 const DISTRICTS = ['Nicosia', 'Limassol', 'Larnaca', 'Paphos', 'Famagusta'];
 const DISTRICT_CANON = { Lefkosia: 'Nicosia', Lemesos: 'Limassol', Larnaka: 'Larnaca', Pafos: 'Paphos', Ammochostos: 'Famagusta' };
@@ -75,7 +76,8 @@ function parseCards(html) {
   return out;
 }
 
-export async function scrapeKadis() {
+export async function scrapeKadis(kind = 'house') {
+  const types = kind === 'flat' ? FLAT_TYPES : HOUSE_TYPES;
   const browser = await chromium.launch();
   const page = await browser.newPage();
 
@@ -105,7 +107,7 @@ export async function scrapeKadis() {
     const url =
       `/wp-admin/admin-ajax.php?action=estatebud_get_listing&is_favorites=&lang=en_US` +
       `&security=${nonce}&sort=published&sort_type=DESC&offset=${offset}&limit=16` +
-      `&category=res_sale&area_1[]=CY&type=${encodeURIComponent(HOUSE_TYPES)}`;
+      `&category=res_sale&area_1[]=CY&type=${encodeURIComponent(types)}`;
     let html;
     try {
       html = await page.evaluate(async (u) => {
@@ -131,11 +133,12 @@ export async function scrapeKadis() {
 
   await browser.close();
 
-  await enrichPlots(all);
+  if (kind !== 'flat') await enrichPlots(all); // flats have no plot
 
   return all.map((c) => ({
     source: 'Kadis Estates',
-    title: c.title || 'House for sale',
+    ...(kind === 'flat' ? { kind: 'flat' } : {}),
+    title: c.title || (kind === 'flat' ? 'Apartment for sale' : 'House for sale'),
     price: c.price,
     priceDisplay: c.price ? `€${c.price.toLocaleString('en-US')}` : null,
     location: c.location || 'Cyprus',

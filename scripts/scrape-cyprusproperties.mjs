@@ -117,13 +117,14 @@ function normalize(c, kind) {
     posted: null, postedTs: null, buildYear: null,
     ref: c.id,
   };
+  if (kind === 'flat') return { ...base, kind: 'flat', houseSqm: c.area, plotSqm: null };
   return kind === 'plot'
     ? { ...base, kind: 'plot', houseSqm: null, plotSqm: c.area, plotType: plotTypeFromTitle(c.title), zone: null }
     : { ...base, houseSqm: c.area, plotSqm: null };
 }
 
 export async function scrapeCyprusProperties(kind = 'house') {
-  const types = kind === 'plot' ? ['land'] : ['house', 'apartment'];
+  const types = kind === 'plot' ? ['land'] : kind === 'flat' ? ['apartment'] : ['house', 'apartment'];
   const all = [];
   for (const type of types) {
     const items = await scrapeType(type, kind);
@@ -134,6 +135,7 @@ export async function scrapeCyprusProperties(kind = 'house') {
 }
 
 export const scrapeCyprusPropertiesHouses = () => scrapeCyprusProperties('house');
+export const scrapeCyprusPropertiesFlats = () => scrapeCyprusProperties('flat');
 export const scrapeCyprusPropertiesPlots = () => scrapeCyprusProperties('plot');
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

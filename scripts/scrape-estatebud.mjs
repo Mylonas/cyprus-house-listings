@@ -23,10 +23,10 @@
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
 
-const PAGES = Number(process.env.ESTATEBUD_PAGES ?? 250);
+const PAGES = Number(process.env.ESTATEBUD_PAGES ?? 600);
 // Per-agency wall-clock cap for the SPA walk (default 12 min, comfortably under
 // the aggregators' 15-min per-source hard timeout).
-const WALK_BUDGET_MS = Number(process.env.ESTATEBUD_WALK_BUDGET_MS ?? 12 * 60 * 1000);
+const WALK_BUDGET_MS = Number(process.env.ESTATEBUD_WALK_BUDGET_MS ?? 90 * 60 * 1000);
 
 // Each agency: a rendered EstateBud list URL. `kind` picks the output schema.
 export const AGENCIES = [
@@ -34,6 +34,11 @@ export const AGENCIES = [
     source: 'Kazo Real Estate',
     kind: 'house',
     base: 'https://kazo.com.cy/real-estate?category=residential&main_category=sale&type=residential_&area_1[]=CY',
+  },
+  {
+    source: 'Kazo Real Estate',
+    kind: 'flat',
+    base: 'https://kazo.com.cy/real-estate?category=residential&main_category=sale&type=residential_apartment&area_1[]=CY',
   },
   {
     source: 'Kazo Real Estate',
@@ -121,7 +126,7 @@ function parseCard(c, kind, source) {
   let title = c.title;
   if (!title) {
     const slug = (c.link.match(/\/([a-z0-9-]+?)-\d+\/?$/i) || [])[1];
-    title = slug ? slug.replace(/-/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase()) : (kind === 'plot' ? 'Plot for sale' : 'Property for sale');
+    title = slug ? slug.replace(/-/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase()) : (kind === 'plot' ? 'Plot for sale' : kind === 'flat' ? 'Apartment for sale' : 'Property for sale');
   }
   // Location: the district word in the card text (stop before any beds/area).
   const locM = txt.match(/\b(Nicosia|Limassol|Larnaca|Larnaka|Paphos|Pafos|Famagusta)\b/i);
@@ -144,6 +149,7 @@ function parseCard(c, kind, source) {
   if (kind === 'plot') {
     return { ...base, kind: 'plot', houseSqm: null, plotSqm: area, plotType: plotTypeFromTitle(title), zone: null };
   }
+  if (kind === 'flat') return { ...base, kind: 'flat', houseSqm: area, plotSqm: null };
   return { ...base, houseSqm: area, plotSqm: null };
 }
 
@@ -227,6 +233,7 @@ export async function scrapeEstateBud(kind = null, sourceName = null) {
 
 // Houses / plots entry points for the two aggregators.
 export const scrapeEstateBudHouses = () => scrapeEstateBud('house');
+export const scrapeEstateBudFlats = () => scrapeEstateBud('flat');
 export const scrapeEstateBudPlots = () => scrapeEstateBud('plot');
 
 // One aggregator source per agency, so each deep SPA walk gets its own

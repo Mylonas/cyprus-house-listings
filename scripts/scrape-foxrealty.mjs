@@ -8,76 +8,97 @@
  * ~12 listings each).
  */
 import { chromium } from 'playwright';
+import { pathToFileURL } from 'node:url';
 
+// The site was rebuilt as a React SPA in late 2026: the old
+// /for_sale-residential/type-houses/<district> URLs 301 to
+// /for-sale/houses/<district>/ and the old `div.listing-item` markup is gone.
+// Cards are now `[data-imp-id]` blocks, 24 per page, paged with ?page=N, with
+// the card's innerText reading
+//   "#L82940 | Apartment in Agia Zoni, Limassol | € 290.000 | 2 | 1 | 76 m² | 6 m²"
+// i.e. ref, title, price, beds, baths, covered m², then a second area (plot for
+// houses, veranda/garden for apartments).
 const BASE = 'https://foxrealty.com.cy';
 const DISTRICTS = ['nicosia', 'limassol', 'larnaca', 'paphos', 'famagusta'];
+const MAX_PAGES = Number(process.env.FOX_MAX_PAGES ?? 80);
 
-export async function scrapeFoxRealty() {
+export async function scrapeFoxRealty(kind = 'house') {
+  const section = kind === 'flat' ? 'apartments' : 'houses';
   const browser = await chromium.launch();
   const page = await browser.newPage();
   const all = [];
   const seen = new Set();
 
   for (const d of DISTRICTS) {
-    const url = `${BASE}/for_sale-residential/type-houses/${d}`;
-    await page.goto(url, { waitUntil: 'networkidle' });
-
-    const items = await page.evaluate(() => {
-      const results = [];
-      const cards = document.querySelectorAll('div.listing-item');
-      for (const card of cards) {
-        const link = card.querySelector('a[href*="/property/"]');
-        const href = link ? link.href : null;
-        const img = card.querySelector('img');
-        const image = img ? (img.src || img.getAttribute('data-src')) : null;
-        const text = card.textContent.replace(/\s+/g, ' ').trim();
-        const refMatch = text.match(/#(\d+)/);
-        const ref = refMatch ? refMatch[1] : null;
-        const priceMatch = text.match(/€\s*([\d.,]+)/);
-        const price = priceMatch ? parseInt(priceMatch[1].replace(/[.,]/g, '')) : null;
-        const sqmMatches = [...text.matchAll(/(\d+)\s*m²/g)].map(m => parseInt(m[1]));
-        const houseSqm = sqmMatches[0] || null;
-        const plotSqm = sqmMatches[1] || null;
-        const locMatch = text.match(/FOR SALE\s*([A-Za-z\s]+),\s*([A-Za-z\s]+?)\s*(House|Villa|Bungalow|Townhouse|Semi-detached)/);
-        const district = locMatch ? locMatch[1].trim() : null;
-        const location = locMatch ? locMatch[2].trim() : null;
-        const type = locMatch ? locMatch[3].trim() : null;
-        const numsAfterRef = ref ? text.split('#' + ref)[1] : null;
-        const bedsBathsMatch = numsAfterRef ? numsAfterRef.match(/^\s*(\d+)\s*(\d+)/) : null;
-        const beds = bedsBathsMatch ? parseInt(bedsBathsMatch[1]) : null;
-        const baths = bedsBathsMatch ? parseInt(bedsBathsMatch[2]) : null;
-        results.push({ ref, type, district, location, price, beds, baths, houseSqm, plotSqm, image, href });
+    for (let pg = 1; pg <= MAX_PAGES; pg++) {
+      const url = `${BASE}/for-sale/${section}/${d}/${pg > 1 ? `?page=${pg}` : ''}`;
+      try {
+        await page.goto(url, { waitUntil: 'domcontentloaded' });
+        await page.waitForSelector('[data-imp-id]', { timeout: 20000 });
+      } catch {
+        break; // no cards -> past the last page (or nothing in this district)
       }
-      return results;
-    });
+      await page.waitForTimeout(300);
 
-    for (const it of items) {
-      if (it.ref && !seen.has(it.ref)) { seen.add(it.ref); all.push(it); }
+      const items = await page.evaluate(() =>
+        [...document.querySelectorAll('[data-imp-id]')].map(card => {
+          const a = card.querySelector('a[href*="/property/"]');
+          const img = card.querySelector('img');
+          return {
+            href: a ? a.href : null,
+            image: img ? img.src : null,
+            lines: (card.innerText || '').split('\n').map(x => x.trim()).filter(Boolean),
+          };
+        }));
+
+      let added = 0;
+      for (const it of items) {
+        const L = it.lines;
+        const ref = (L.find(x => /^#[A-Z]*\d+$/.test(x)) || '').slice(1);
+        if (!ref || seen.has(ref)) continue;
+        seen.add(ref);
+        added++;
+        const i = L.findIndex(x => x === '#' + ref);
+        const title = L[i + 1] || null;
+        const priceTxt = L[i + 2] || '';
+        const price = /\d/.test(priceTxt) ? parseInt(priceTxt.replace(/\D/g, ''), 10) : null;
+        if (!price) continue; // price on request
+        const nums = L.slice(i + 3);
+        const num = x => (x != null && /^\d+$/.test(x) ? parseInt(x, 10) : null);
+        const sqm = nums.filter(x => /m²$/.test(x)).map(x => Math.round(parseFloat(x.replace(/[^\d.]/g, ''))));
+        const locParts = (title || '').replace(/^.*? in /, '').split(',').map(x => x.trim());
+        all.push({
+          source: 'FOX Realty',
+          ...(kind === 'flat' ? { kind: 'flat' } : {}),
+          title,
+          price,
+          priceDisplay: `€${price.toLocaleString('en-US')}`,
+          location: locParts.join(', ') || null,
+          district: d[0].toUpperCase() + d.slice(1),
+          image: it.image,
+          images: it.image ? [it.image] : [],
+          link: it.href,
+          houseSqm: sqm[0] || null,
+          // For houses the second area is the plot; for apartments it is a
+          // veranda/garden, which is not a plot.
+          plotSqm: kind === 'flat' ? null : sqm[1] || null,
+          beds: num(nums[0]),
+          baths: num(nums[1]),
+          posted: null,
+          postedTs: null,
+          buildYear: null,
+          ref,
+        });
+      }
+      if (added === 0) break;
     }
   }
 
   await browser.close();
-
-  return all.map(d => ({
-    source: 'FOX Realty',
-    title: d.type ? `${d.type} for sale` : 'House for sale',
-    price: d.price,
-    priceDisplay: d.price ? `€${d.price.toLocaleString('en-US')}` : null,
-    location: d.location,
-    district: d.district,
-    image: d.image,
-    link: d.href,
-    houseSqm: d.houseSqm,
-    plotSqm: d.plotSqm,
-    beds: d.beds,
-    baths: d.baths,
-    posted: null,
-    buildYear: null,
-    ref: d.ref,
-  }));
+  return all;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const data = await scrapeFoxRealty();
   console.log(JSON.stringify(data, null, 1));
   console.error(`Scraped ${data.length} FOX Realty listings.`);

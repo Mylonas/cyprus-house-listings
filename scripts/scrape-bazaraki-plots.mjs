@@ -16,18 +16,11 @@
  * Env:
  *   BAZARAKI_PLOTS_PAGES - cap on API pages (10 each) per district (default: no cap)
  */
-import { curlFetchJson } from './lib/curl-fetch.mjs';
+import { walkBazaraki } from './lib/bazaraki-walk.mjs';
 import { buildingPercent } from './lib/zones.mjs';
 
 const PAGES = Number(process.env.BAZARAKI_PLOTS_PAGES ?? 0) || Infinity;
 const PLOTS_RUBRIC = 141;
-const DISTRICTS = [
-  { city: 12, name: 'Limassol' },
-  { city: 11, name: 'Nicosia' },
-  { city: 10, name: 'Larnaca' },
-  { city: 13, name: 'Paphos' },
-  { city: 8, name: 'Famagusta' },
-];
 
 // The numeric attrs__plot-type codes proved unreliable; the title states the
 // type in plain words ("Residential Plot", "Agricultural Field", ...), so read
@@ -101,35 +94,8 @@ function mapItem(raw, districtName) {
   };
 }
 
-export async function scrapeBazarakiPlots() {
-  const all = [];
-  const seen = new Set();
-
-  for (const district of DISTRICTS) {
-    for (let pg = 1; pg <= PAGES; pg++) {
-      const url =
-        `https://www.bazaraki.com/api/items/?rubric=${PLOTS_RUBRIC}&city=${district.city}` +
-        `&page=${pg}&ordering=-created_dt`;
-      let payload;
-      try {
-        payload = await curlFetchJson(url);
-      } catch (err) {
-        console.error(`  Bazaraki plots ${district.name} p${pg}: ${err.message}`);
-        break;
-      }
-      if (!payload || !Array.isArray(payload.results)) break;
-      for (const raw of payload.results) {
-        if (seen.has(raw.id)) continue;
-        seen.add(raw.id);
-        all.push(mapItem(raw, district.name));
-      }
-      if (payload.results.length < 10 || !payload.next) break;
-      await new Promise((r) => setTimeout(r, 400));
-    }
-    console.error(`  Bazaraki plots ${district.name}: ${all.length} so far`);
-  }
-
-  return all;
+export function scrapeBazarakiPlots(districts = null) {
+  return walkBazaraki({ rubric: PLOTS_RUBRIC, kind: 'plot', label: 'Bazaraki plots', maxPages: PAGES, mapItem, districts });
 }
 
 import { pathToFileURL } from 'node:url';

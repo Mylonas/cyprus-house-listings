@@ -11,13 +11,13 @@
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
 
-const MAX_CLICKS = Number(process.env.ALTAMIRA_MAX_CLICKS ?? 25);
+const MAX_CLICKS = Number(process.env.ALTAMIRA_MAX_CLICKS ?? 300);
 const BASE = 'https://www.altamirarealestate.com.cy';
 
-export async function scrapeAltamira() {
+export async function scrapeAltamira(kind = 'house') {
   const browser = await chromium.launch();
   const page = await browser.newPage();
-  await page.goto(`${BASE}/houses-for-sale`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${BASE}/${kind === 'flat' ? 'flats' : 'houses'}-for-sale`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('article', { timeout: 30000 });
 
   for (let i = 0; i < MAX_CLICKS; i++) {
@@ -26,8 +26,16 @@ export async function scrapeAltamira() {
     await page.evaluate(() => document.querySelector('#cookiescript_injected_wrapper')?.remove());
     const btn = await page.$('input[type="submit"][value="View more"]');
     if (!btn) break;
-    await btn.click();
-    await page.waitForTimeout(1500);
+    const before = await page.$$eval('article', (a) => a.length);
+    // The button hides itself while a batch loads and the list can take several
+    // seconds to grow, so click once and then wait for the card count to rise.
+    // No growth within the window means the list is exhausted (previously a
+    // click on the hidden button threw and discarded the whole scrape).
+    try { await btn.click({ timeout: 10000 }); } catch { break; }
+    try {
+      await page.waitForFunction((n) => document.querySelectorAll('article').length > n, before, { timeout: 15000 });
+    } catch { break; }
+    await page.waitForTimeout(500);
   }
 
   const raw = await page.evaluate(() => {
@@ -69,6 +77,7 @@ export async function scrapeAltamira() {
     .filter(r => r.title && r.price)
     .map(r => ({
       source: 'Altamira Real Estate',
+      ...(kind === 'flat' ? { kind: 'flat' } : {}),
       title: r.title,
       price: Number((r.price || '').replace('€', '').replace(/,/g, '')) || null,
       priceDisplay: r.price,
@@ -86,6 +95,7 @@ export async function scrapeAltamira() {
     }));
 
   await enrichFromDetails(listings);
+  if (kind === 'flat') for (const l of listings) l.plotSqm = null; // a flat has no plot of its own
   return listings;
 }
 

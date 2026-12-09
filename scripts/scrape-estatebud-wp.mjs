@@ -23,7 +23,7 @@
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
 
-const PAGES = Number(process.env.ESTATEBUD_WP_PAGES ?? 60);
+const PAGES = Number(process.env.ESTATEBUD_WP_PAGES ?? 500);
 
 // category tokens are the EstateBud plugin's own; res_sale = residential sale.
 export const WP_AGENCIES = [
@@ -36,6 +36,9 @@ export const WP_AGENCIES = [
   },
 ];
 
+// The plugin's `type` param is ignored on NCH (filtered and unfiltered lists
+// return identical ids), so flats are picked out by their title instead.
+const FLAT_TITLE = /apartment|penthouse|studio|\bflat\b|duplex/i;
 const DISTRICTS = ['Nicosia', 'Limassol', 'Larnaca', 'Paphos', 'Famagusta'];
 const DISTRICT_CANON = { Lefkosia: 'Nicosia', Lemesos: 'Limassol', Larnaka: 'Larnaca', Pafos: 'Paphos', Ammochostos: 'Famagusta' };
 const AREA_DISTRICT = {
@@ -88,7 +91,7 @@ function parseCards(html, host) {
 }
 
 async function scrapeAgencyKind(page, agency, kind) {
-  const category = kind === 'plot' ? agency.plotCategory : agency.houseCategory;
+  const category = kind === 'plot' ? agency.plotCategory : agency.houseCategory; // flats share the residential category
 
   // Capture the AJAX URL the archive fires (list or map variant) — it holds the
   // valid nonce and the full param set the endpoint expects.
@@ -138,7 +141,8 @@ async function scrapeAgencyKind(page, agency, kind) {
       if (c.id) seen.add(c.id);
       if (c.price == null) continue;               // skip price-on-request
       if (kind === 'plot' && c.beds != null) continue;  // land pass: no dwellings
-      if (kind === 'house' && c.beds == null) continue; // house pass: needs beds
+      if (kind === 'flat' && !FLAT_TITLE.test(c.title || '')) continue;
+      if (kind !== 'plot' && c.beds == null) continue;  // dwelling passes need beds
       all.push(normalize(c, kind, agency.source));
       added++;
     }
@@ -164,6 +168,7 @@ function normalize(c, kind, source) {
     posted: null, postedTs: null, buildYear: null,
     ref: c.id,
   };
+  if (kind === 'flat') return { ...base, kind: 'flat', houseSqm: c.area, plotSqm: null };
   return kind === 'plot'
     ? { ...base, kind: 'plot', houseSqm: null, plotSqm: c.area, plotType: null, zone: null }
     : { ...base, houseSqm: c.area, plotSqm: null };
@@ -187,6 +192,7 @@ export async function scrapeEstateBudWp(kind = 'house') {
 }
 
 export const scrapeEstateBudWpHouses = () => scrapeEstateBudWp('house');
+export const scrapeEstateBudWpFlats = () => scrapeEstateBudWp('flat');
 export const scrapeEstateBudWpPlots = () => scrapeEstateBudWp('plot');
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -12,7 +12,7 @@
  *   CRE_MAX_PAGES - max result pages to walk, ~20 listings/page (default 100)
  */
 
-const MAX_PAGES = Number(process.env.CRE_MAX_PAGES ?? 100);
+const MAX_PAGES = Number(process.env.CRE_MAX_PAGES ?? 700);
 const BASE = 'https://cyprus-real.estate';
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
@@ -66,7 +66,7 @@ function parsePrice(html) {
   return Number.isFinite(n) && n > 0 ? n : null;
 }
 
-function parseCard(card) {
+function parseCard(card, kind = 'house') {
   const linkMatch = card.match(/href="https:\/\/cyprus-real\.estate\/property\/o(\d+)\/"/);
   if (!linkMatch) return null;
   const id = linkMatch[1];
@@ -80,7 +80,7 @@ function parseCard(card) {
   const bedsMatch = card.match(/(\d+)\s*Bedroom/i);
   const bathsMatch = card.match(/(\d+)\s*Bathroom/i);
   const areaMatch = card.match(/([\d,.]+)\s*sq\.?\s*m/i);
-  const imgMatch = card.match(/src="(https:\/\/storage1\.cyprus-real\.estate\/[^"]+)"/);
+  const imgMatch = card.match(/src="(https:\/\/(?:s3|storage1)\.cyprus-real\.estate\/p\/[^"]+?(?:_\d+x\d+)?\.(?:jpe?g|webp|png))"/);
   const typeMatch = card.match(/bold-font text-secondary-300">([^<]+)</);
 
   const location = title.replace(/^\d+\s*bedrooms?\s*/i, '')
@@ -90,6 +90,7 @@ function parseCard(card) {
 
   return {
     source: 'Cyprus-Real.Estate',
+    ...(kind === 'flat' ? { kind: 'flat' } : {}),
     title,
     price,
     priceDisplay: `€${price.toLocaleString('en-US')}`,
@@ -107,37 +108,50 @@ function parseCard(card) {
   };
 }
 
-export async function scrapeCyprusRealEstate() {
+// /property/ mixes everything the agency lists: sales, monthly rentals, offices,
+// shops and land. So each kind walks only the site's own type categories, and a
+// card is dropped as a rental when it carries the site's "per month" period
+// marker (a price threshold alone cannot tell a 3,000/month office from a
+// 3,000 plot share). Bungalows have no category of their own and are missed.
+const SECTIONS = {
+  house: ['villas', 'townhouses', 'maisonettes', 'duplexes'],
+  flat: ['apartments', 'penthouses'],
+};
+
+export async function scrapeCyprusRealEstate(kind = 'house') {
   const all = [];
   const seen = new Set();
-  let emptyStreak = 0;
 
-  for (let p = 1; p <= MAX_PAGES; p++) {
-    const url = p === 1
-      ? `${BASE}/property/`
-      : `${BASE}/property/page/${p}/`;
-    let html;
-    try {
-      const res = await fetch(url, { headers: { 'User-Agent': UA } });
-      if (!res.ok) { emptyStreak++; if (emptyStreak >= 3) break; continue; }
-      html = await res.text();
-    } catch { emptyStreak++; if (emptyStreak >= 3) break; continue; }
+  for (const section of SECTIONS[kind === 'flat' ? 'flat' : 'house']) {
+    const root = `${BASE}/property/${section}`;
+    let emptyStreak = 0;
+    // Walks until three pages in a row bring no unseen card (past the last page
+    // the site repeats earlier content); MAX_PAGES is only a safety limit.
+    for (let p = 1; p <= MAX_PAGES; p++) {
+      const url = p === 1 ? `${root}/` : `${root}/page/${p}/`;
+      let html;
+      try {
+        const res = await fetch(url, { headers: { 'User-Agent': UA } });
+        if (!res.ok) { emptyStreak++; if (emptyStreak >= 3) break; continue; }
+        html = await res.text();
+      } catch { emptyStreak++; if (emptyStreak >= 3) break; continue; }
 
-    const cards = html.split(/class="good-item\b/).slice(1);
-    let added = 0;
-    for (const card of cards) {
-      const listing = parseCard(card);
-      if (!listing || seen.has(listing.ref)) continue;
-      seen.add(listing.ref);
-      all.push(listing);
-      added++;
+      let unseen = 0;
+      for (const card of html.split(/class="good-item\b/).slice(1)) {
+        const id = (card.match(/\/property\/o(\d+)\//) || [])[1];
+        if (!id || seen.has(`cre-${id}`)) continue;
+        seen.add(`cre-${id}`);
+        unseen++;
+        if (/good-item__period/.test(card)) continue; // "per month" -> rental
+        const listing = parseCard(card, kind);
+        if (listing) all.push(listing);
+      }
+
+      if (unseen === 0) { emptyStreak++; if (emptyStreak >= 3) break; }
+      else emptyStreak = 0;
+      if (p % 50 === 0) console.log(`  … ${section} page ${p}, ${all.length} listings so far`);
+      await new Promise(r => setTimeout(r, 300));
     }
-
-    if (added === 0) { emptyStreak++; if (emptyStreak >= 3) break; }
-    else emptyStreak = 0;
-
-    if (p % 50 === 0) console.log(`  … page ${p}, ${all.length} listings so far`);
-    await new Promise(r => setTimeout(r, 300));
   }
 
   return all;
@@ -145,7 +159,7 @@ export async function scrapeCyprusRealEstate() {
 
 import { pathToFileURL } from 'node:url';
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const data = await scrapeCyprusRealEstate();
+  const data = await scrapeCyprusRealEstate(process.argv[2] || 'house');
   console.log(JSON.stringify(data, null, 1));
   console.error(`Scraped ${data.length} Cyprus-Real.Estate listings.`);
 }
