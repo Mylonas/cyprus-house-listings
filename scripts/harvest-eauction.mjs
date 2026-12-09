@@ -332,6 +332,14 @@ export async function harvestEauction() {
   for (const a of ads) byType[a.subType] = (byType[a.subType] || 0) + 1;
   console.error(`${ads.length} advertised ads: ${Object.entries(byType).map(([k, v]) => `${k} ${v}`).join(', ')}`);
 
+  // An empty or collapsed list is a broken endpoint, not "every ad ended".
+  // Never prune against it (this is what emptied the cache on 2026-11-08).
+  const cachedN = Object.keys(cache).length;
+  if (ads.length === 0 || (cachedN >= 20 && ads.length < cachedN * 0.5)) {
+    console.error(`List returned ${ads.length} ads vs ${cachedN} cached - endpoint blocked or changed. Cache and photos left untouched.`);
+    return { ads: ads.length, todo: 0, ...{ ok: 0, photos: 0, withPhotos: 0, facts: 0, year: 0, house: 0, plot: 0, docs: 0, kinds: {}, errors: 0 }, blocked: 'list' };
+  }
+
   const only = (process.env.EAUCTION_CODES || '').split(',').map(s => s.trim()).filter(Boolean);
   const stale = ads
     .filter(a => (only.length ? only.includes(a.code) : true))

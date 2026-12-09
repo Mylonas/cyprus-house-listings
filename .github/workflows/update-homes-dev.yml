@@ -1,0 +1,106 @@
+name: Update homes (dev)
+
+# Dev-only pipeline for the combined Houses & Flats page. Schedules only run
+# from the default branch, so this file lives on master, but it checks out and
+# commits to `dev` and deploys to the Cloudflare Pages `dev` branch preview,
+# leaving production untouched.
+on:
+  schedule:
+    # Twice daily, offset from the '0 */6' listings jobs.
+    - cron: '47 4,16 * * *'
+  workflow_dispatch: {}
+  push:
+    branches: [dev]
+    # Our own data commits carry [skip ci]; ignore the generated outputs anyway.
+    paths-ignore:
+      - 'src/data/**'
+      - 'public/data/**'
+
+concurrency:
+  group: update-homes-dev
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  homes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      SCRAPE: ${{ github.event_name != 'push' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      # The laptop refresh is pushed to both branches, so master's houses and
+      # plots data is at least as fresh as dev's. Take it wholesale.
+      - name: Take houses and plots data from master
+        if: env.SCRAPE == 'true'
+        run: |
+          git fetch origin master
+          git checkout origin/master -- src/data/listings.json src/data/plots.json
+
+      - name: Install Playwright browsers
+        if: env.SCRAPE == 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Scrape flats
+        if: env.SCRAPE == 'true'
+        run: npm run scrape:flats
+        continue-on-error: true
+
+      - name: Build pages
+        run: |
+          npm run build:homes
+          npm run build:plots
+          npm run build:faq
+
+      # Retry loop pushing to dev (scripts/ci/commit-data.sh is hardcoded to master).
+      - name: Commit and push to dev
+        if: env.SCRAPE == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          FILES="src/data/listings.json src/data/plots.json src/data/flats.json src/data/flats-status.json public/homes.html public/data public/plots.html public/faq.html"
+          STASH="$(mktemp -d)"
+          for f in $FILES; do
+            [ -e "$f" ] && mkdir -p "$STASH/$(dirname "$f")" && cp -r "$f" "$STASH/$f"
+          done
+          for attempt in 1 2 3 4 5 6 7 8; do
+            git fetch origin dev
+            git reset --hard origin/dev
+            for f in $FILES; do
+              if [ -e "$STASH/$f" ]; then
+                rm -rf "$f"; mkdir -p "$(dirname "$f")"; cp -r "$STASH/$f" "$f"
+              fi
+            done
+            git add -- $(for f in $FILES; do [ -e "$f" ] && echo "$f"; done)
+            if git diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
+            git commit -m "chore: refresh homes data (dev) [skip ci]"
+            if git push origin HEAD:dev; then echo "Pushed on attempt $attempt."; exit 0; fi
+            echo "Push rejected (attempt $attempt); retrying."
+            sleep $(( RANDOM % (attempt * 8) + 2 ))
+          done
+          echo "::error::Could not push to dev"; exit 1
+
+      # Dev only: homes.html becomes the landing page. Done in the workspace
+      # for the deploy, never committed.
+      - name: Make homes.html the dev landing page
+        run: cp public/homes.html public/index.html
+
+      - name: Deploy to Cloudflare Pages (dev branch preview)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy public --project-name=cyprus-house-listings --branch=dev --commit-dirty=true

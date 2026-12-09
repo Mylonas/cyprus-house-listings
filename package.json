@@ -7,6 +7,7 @@
   "scripts": {
     "scrape": "node scripts/scrape-all.mjs",
     "scrape:plots": "node scripts/scrape-plots.mjs",
+    "scrape:flats": "node scripts/scrape-flats.mjs",
     "scrape:altamira": "node scripts/scrape-altamira.mjs",
     "scrape:bazaraki": "node scripts/scrape-bazaraki.mjs",
     "scrape:eauction": "node scripts/scrape-eauction.mjs",
@@ -33,6 +34,7 @@
     "build": "node scripts/build-page.mjs",
     "build:plots": "node scripts/build-plots-page.mjs",
     "build:faq": "node scripts/build-faq-page.mjs",
+    "build:homes": "node scripts/build-homes-page.mjs",
     "dev": "npx serve public",
     "check:encoding": "node scripts/check-encoding.mjs",
     "prepare": "git config core.hooksPath .githooks || true"

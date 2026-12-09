@@ -35,6 +35,8 @@ import { listAds, parseDate, BASE } from './lib/eauction-list.mjs';
 
 const MAX_PAGES = Number(process.env.EAUCTION_MAX_PAGES ?? 15);
 const RESIDENCE = 5;
+// Apartment-type subtypes (Residence covers flats too; Other Commercial excluded).
+const KIND_SUBTYPES = { house: [5], flat: [5] };
 
 function loadEnrichment() {
   try {
@@ -46,9 +48,9 @@ function loadEnrichment() {
   }
 }
 
-export async function scrapeEauction() {
+export async function scrapeEauction(kind = 'house') {
   const enrichment = loadEnrichment();
-  const ads = await listAds({ subTypeIds: [RESIDENCE], maxPages: MAX_PAGES });
+  const ads = await listAds({ subTypeIds: KIND_SUBTYPES[kind] || [RESIDENCE], maxPages: MAX_PAGES });
 
   return ads.map(i => {
     const enr = enrichment[i.code] || {};
