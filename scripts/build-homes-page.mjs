@@ -35,7 +35,7 @@ const FLAT_RE = /\b(apartments?|flats?|studios?|penthouses?)\b/i;
 // Untrusted scrape output: only http(s) URLs survive.
 const httpUrl = (u) => (typeof u === 'string' && /^https?:\/\/\S+$/i.test(u.trim()) ? u.trim() : null);
 
-const houses = opt('src/data/listings.json') ?? [];
+const houses = [...(opt('src/data/listings.json') ?? []), ...(opt('src/data/extra-houses.json') ?? [])];
 const flatsRaw = opt('src/data/flats.json') ?? [];
 if (!flatsRaw.length) console.warn('src/data/flats.json missing or empty: building houses only.');
 
@@ -53,11 +53,20 @@ for (const l of houses) add(l, FLAT_RE.test(l.title || '') ? 'flat' : 'house');
 const items = slim(all, FIELDS);
 
 // Sources panel
-const statusRaw = opt('src/data/flats-status.json');
+// A source can have a houses feed and a flats feed; show the older date of the
+// two so a stale half is never hidden behind a fresh one.
 const status = new Map();
-if (Array.isArray(statusRaw)) statusRaw.forEach((s) => s && s.source && status.set(s.source, s));
-else if (statusRaw && typeof statusRaw === 'object') {
-  for (const [k, v] of Object.entries(statusRaw)) status.set(v?.source || k, { source: k, ...v });
+for (const file of ['listings', 'extra-houses', 'flats']) {
+  const raw = opt(`src/data/${file}-status.json`);
+  if (!raw || typeof raw !== 'object') continue;
+  const rows = Array.isArray(raw) ? raw : Object.entries(raw).map(([k, v]) => ({ source: k, ...v }));
+  for (const r of rows) {
+    if (!r?.source || !r.count) continue;
+    const prev = status.get(r.source);
+    if (!prev) { status.set(r.source, r); continue; }
+    const t = (x) => Date.parse(x.lastSuccess ?? '') || 0;
+    if (t(r) < t(prev)) status.set(r.source, r);
+  }
 }
 const bySource = new Map();
 for (const l of items) {

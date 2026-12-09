@@ -1,0 +1,121 @@
+[
+ {
+  "source": "Altamira Real Estate",
+  "count": 115,
+  "status": "fresh",
+  "lastSuccess": "2026-12-09T19:17:46.214Z",
+  "error": null
+ },
+ {
+  "source": "Zyprus",
+  "count": 360,
+  "status": "fresh",
+  "lastSuccess": "2026-12-09T19:17:46.214Z",
+  "error": null
+ },
+ {
+  "source": "BidX1",
+  "count": 3,
+  "status": "fresh",
+  "lastSuccess": "2026-12-09T19:17:46.214Z",
+  "error": null
+ },
+ {
+  "source": "eAuction Cyprus",
+  "count": 48,
+  "status": "carried",
+  "lastSuccess": null,
+  "error": null
+ },
+ {
+  "source": "Kadis Estates",
+  "count": 197,
+  "status": "carried",
+  "lastSuccess": null,
+  "error": null
+ },
+ {
+  "source": "Pafilia",
+  "count": 21,
+  "status": "carried",
+  "lastSuccess": null,
+  "error": null
+ },
+ {
+  "source": "Giovani Homes",
+  "count": 249,
+  "status": "carried",
+  "lastSuccess": null,
+  "error": null
+ },
+ {
+  "source": "Kazo Real Estate",
+  "count": 2211,
+  "status": "carried",
+  "lastSuccess": null,
+  "error": null
+ },
+ {
+  "source": "Cyprus Properties",
+  "count": 809,
+  "status": "carried",
+  "lastSuccess": null,
+  "error": null
+ },
+ {
+  "source": "NCH Real Estate",
+  "count": 262,
+  "status": "carried",
+  "lastSuccess": null,
+  "error": null
+ },
+ {
+  "source": "DOM real estate",
+  "count": 1629,
+  "status": "carried",
+  "lastSuccess": null,
+  "error": null
+ },
+ {
+  "source": "home.cy",
+  "count": 14,
+  "status": "carried",
+  "lastSuccess": null,
+  "error": null
+ },
+ {
+  "source": "FOX Realty",
+  "count": 25,
+  "status": "carried",
+  "lastSuccess": null,
+  "error": null
+ },
+ {
+  "source": "Realting",
+  "count": 106,
+  "status": "carried",
+  "lastSuccess": null,
+  "error": null
+ },
+ {
+  "source": "A Place in the Sun",
+  "count": 327,
+  "status": "carried",
+  "lastSuccess": null,
+  "error": null
+ },
+ {
+  "source": "Cyprus-Real.Estate",
+  "count": 998,
+  "status": "carried",
+  "lastSuccess": null,
+  "error": null
+ },
+ {
+  "source": "Bazaraki",
+  "count": 10229,
+  "status": "carried",
+  "lastSuccess": "2026-09-20T00:00:00.000Z",
+  "error": null
+ }
+]
