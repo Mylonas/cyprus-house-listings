@@ -28,6 +28,9 @@ Log "Bazaraki exit $bazaraki (3 = blocked, progress kept)"
 
 $env:ONLY = 'Giovani Homes'
 Run { npm run scrape }
+$env:ONLY = 'Danos'
+Run { npm run scrape:plots }
+$env:ONLY = 'Giovani Homes,Danos'
 Run { npm run scrape:flats }
 Remove-Item Env:ONLY
 
