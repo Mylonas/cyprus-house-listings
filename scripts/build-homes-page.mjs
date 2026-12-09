@@ -32,6 +32,24 @@ const FIELDS = [
 const PART_LIMIT = 20 * 1024 * 1024; // stay well under 25 MB per file
 const FLAT_RE = /\b(apartments?|flats?|studios?|penthouses?)\b/i;
 
+// Last line of defence: only homes for SALE. Some feeds mix in monthly rentals
+// (a 2-bed at 2,600), land and offices. Auction lots and undivided shares are
+// legitimately cheap, so those sellers are exempt from the price floor.
+const HOME_RE = /\b(house|home|villa|apartment|flat|studio|penthouse|maisonette|townhouse|bungalow|duplex|triplex|residence|bed(room)?s?|bdr|\d+\s*rooms?)\b/i;
+const NON_HOME_RE = /\b(land|plots?|fields?|offices?|shops?|warehouse|commercial|hotel|cafe|building)\b/i;
+// "206m2 Office in X", "2 Bed Commercial for sale", "2 bedrooms Office in X"
+const NON_HOME_TYPE_RE = /^(?:[\d.,]+\s*m2|\d+\s*(?:bed(?:room)?s?|rooms?)|studio)?\s*(land|plot|office|shop|warehouse|commercial|hotel|cafe|building)\b/i;
+const CHEAP_OK = new Set(['eAuction Cyprus', 'BidX1', 'Altamira Real Estate']);
+const MIN_SALE_PRICE = 20000;
+const dropped = { rent: 0, nonHome: 0 };
+const isHomeForSale = (l) => {
+  const t = l.title || '';
+  const floor = l.source === 'Cyprus-Real.Estate' ? 45000 : MIN_SALE_PRICE; // its luxury rentals reach 30k a month
+  if (l.price && l.price < floor && !CHEAP_OK.has(l.source)) { dropped.rent++; return false; }
+  if (NON_HOME_TYPE_RE.test(t) || (NON_HOME_RE.test(t) && !HOME_RE.test(t))) { dropped.nonHome++; return false; }
+  return true;
+};
+
 // Untrusted scrape output: only http(s) URLs survive.
 const httpUrl = (u) => (typeof u === 'string' && /^https?:\/\/\S+$/i.test(u.trim()) ? u.trim() : null);
 
@@ -39,18 +57,22 @@ const houses = [...(opt('src/data/listings.json') ?? []), ...(opt('src/data/extr
 const flatsRaw = opt('src/data/flats.json') ?? [];
 if (!flatsRaw.length) console.warn('src/data/flats.json missing or empty: building houses only.');
 
+// Cyprus Properties titles arrive with literal \uXXXX sequences.
+const unescapeU = (t) => (typeof t === 'string' ? t.replace(/\\u([0-9a-f]{4})/gi, (_, h) => String.fromCharCode(parseInt(h, 16))) : t);
+
 const seen = new Set();
 const all = [];
 const add = (l, kind) => {
   const link = httpUrl(l.link);
-  if (!link || seen.has(link)) return;
+  if (!link || seen.has(link) || !isHomeForSale(l)) return;
   seen.add(link);
-  all.push({ ...l, link, image: httpUrl(l.image), kind });
+  all.push({ ...l, title: unescapeU(l.title), link, image: httpUrl(l.image), kind });
 };
 // Flats first so an explicit flat record wins a link clash with a house row.
 for (const l of flatsRaw) add(l, 'flat');
 for (const l of houses) add(l, FLAT_RE.test(l.title || '') ? 'flat' : 'house');
 const items = slim(all, FIELDS);
+console.log(`Dropped ${dropped.rent} rentals/implausible prices and ${dropped.nonHome} non-homes.`);
 
 // Sources panel
 // A source can have a houses feed and a flats feed; show the older date of the
