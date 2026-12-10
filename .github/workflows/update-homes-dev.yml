@@ -64,6 +64,8 @@ jobs:
 
       - name: Find photos for ads without one
         if: env.SCRAPE == 'true'
+        env:
+          PHOTO_LIMIT: 100 # small nightly batches: a long run got us refused
         run: npm run enrich:photos
         continue-on-error: true
 
