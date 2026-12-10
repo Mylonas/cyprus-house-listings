@@ -1,4 +1,5 @@
 // Cyprus Estate Agency (cyprusestateagency.com) — WP MyHome theme; POST /myhome/v1/estates returns price + attributes.
+import { parseArea } from '../lib/area.mjs';
 import { get, sleep, decode, districtOf, num, finish, row, plotTypeFromText } from './_util.mjs';
 
 const API = 'https://cyprusestateagency.com/wp-json/myhome/v1/estates';
@@ -24,11 +25,11 @@ export async function scrapeCyprusEstateAgency(kind) {
         source: 'Cyprus Estate Agency', kind, title: decode(e.name), price,
         location: decode([a.neighborhood, a.city].filter(Boolean).join(', ')),
         district: districtOf(a.city), image: e.image, link: e.link,
-        houseSqm: kind === 'plot' ? null : num(a['attribute_20']) ?? num(a['property-size']), plotSqm: num(String(a['lot-size'] ?? '').match(/\d[\d.,]*/)?.[0]),
+        houseSqm: kind === 'plot' ? null : parseArea(a['attribute_20']) ?? parseArea(a['property-size']), plotSqm: parseArea(a['lot-size']),
         plotType: kind === 'plot' ? (a['property-type'] === 'Agricultural' ? 'Agricultural' : plotTypeFromText(e.name) || 'Residential') : undefined,
         zone: kind === 'plot' ? a['attribute_24'] || null : undefined, density: kind === 'plot' ? a['attribute_25'] || null : undefined,
         coverage: kind === 'plot' ? a['attribute_34'] || null : undefined,
-        beds: num((a.bedrooms || '').split('+')[0]), baths: num((a.bathrooms || '').split('+')[0]),
+        beds: num((a.bedrooms || '').match(/\d+/)?.[0]), baths: num((a.bathrooms || '').match(/\d+/)?.[0]),
         posted: null, buildYear: yr && yr > 1900 ? yr : null, ref: a['property-id'] || e.id,
       }));
     }

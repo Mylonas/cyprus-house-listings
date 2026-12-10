@@ -86,6 +86,7 @@ function mapItem(raw, districtName) {
     ...geo(raw.coordinates),
     geoZoom: typeof raw.zoom === 'number' ? raw.zoom : null,
     ref: String(raw.id),
+    seenAt: new Date().toISOString(),
   };
 }
 

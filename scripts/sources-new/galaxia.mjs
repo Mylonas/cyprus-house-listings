@@ -1,6 +1,7 @@
 // Galaxia Estates (galaxiaestates.com) — WP Residence. The sale archive
 // (/property_action_category/for-sale/page/N) is server-rendered with price, area, city,
 // category and baths on each card; beds come from the title ("3-Bedroom ...").
+import { parseArea } from '../lib/area.mjs';
 import { get, sleep, decode, districtOf, num, finish, row, plotTypeFromText } from './_util.mjs';
 
 const ORIGIN = 'https://galaxiaestates.com/property_category/';
@@ -22,7 +23,7 @@ function parseCards(html) {
     const image = (b.match(/data-original="([^"]+)"/) || [])[1];
     const baths = num((b.match(/type1_value">(\d+)<\/span> Baths?/) || [])[1]);
     const beds = num((b.match(/type1_value">(\d+)<\/span> Beds?/) || [])[1]) ?? num((title.match(/(\d+)[- ]bed/i) || [])[1]);
-    const sqm = num((b.match(/type1_size"><span[^>]*>Size <span>([\d.,]+)/) || [])[1]?.replace(/,/g, ''));
+    const sqm = parseArea((b.match(/type1_size"><span[^>]*>Size <span>([\d.,]+)/) || [])[1]);
     const ref = (link.match(/property\/(\d+)/) || [])[1];
     out.push({ link, priceTxt, title, area, city, image, baths, beds, ref, sqm });
   }

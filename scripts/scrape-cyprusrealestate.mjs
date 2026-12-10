@@ -11,6 +11,7 @@
  * Env:
  *   CRE_MAX_PAGES - max result pages to walk, ~20 listings/page (default 100)
  */
+import { parseArea } from './lib/area.mjs';
 
 const MAX_PAGES = Number(process.env.CRE_MAX_PAGES ?? 700);
 const BASE = 'https://cyprus-real.estate';
@@ -98,7 +99,7 @@ function parseCard(card, kind = 'house') {
     district: districtFrom(title),
     image: imgMatch ? imgMatch[1] : null,
     link: `${BASE}/property/o${id}/`,
-    houseSqm: areaMatch ? parseFloat(areaMatch[1].replace(/,/g, '')) : null,
+    houseSqm: areaMatch ? parseArea(areaMatch[1]) : null,
     plotSqm: null,
     beds: bedsMatch ? parseInt(bedsMatch[1], 10) : null,
     baths: bathsMatch ? parseInt(bathsMatch[1], 10) : null,

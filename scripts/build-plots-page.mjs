@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { slim, embed, inject } from './lib/payload.mjs';
 import { photoFor, isPastAuction } from './lib/photos.mjs';
+import { freshness } from './lib/freshness.mjs';
 import { zoneCodes, wordGroups, groupOf } from './lib/zones.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -26,12 +27,13 @@ const FIELDS = [
   'source', 'title', 'link', 'image', 'location', 'district', 'ref',
   'price', 'priceDisplay', 'plotSqm', 'plotType', 'zone', 'auctionDate',
   'beds', 'houseSqm', 'posted', 'postedTs', 'lat', 'lng', 'z',
-  'density', 'coverage',
+  'density', 'coverage', 'upd',
 ];
 
+const upd = freshness('plots', 'plot');
 const listings = JSON.parse(readFileSync(dataPath, 'utf-8'))
   .filter((l) => !isPastAuction(l))
-  .map((l) => ({ ...l, image: photoFor(l) }));
+  .map((l) => ({ ...l, image: photoFor(l), upd: upd(l) }));
 const template = readFileSync(templatePath, 'utf-8');
 
 /**

@@ -27,7 +27,7 @@ const FIELDS = [
   'source', 'title', 'link', 'image', 'location', 'district', 'ref',
   'price', 'priceDisplay', 'beds', 'baths', 'houseSqm', 'plotSqm',
   'buildYear', 'propertyType', 'share', 'auctionDate',
-  'posted', 'postedTs', 'lat', 'lng', 'kind',
+  'posted', 'postedTs', 'lat', 'lng', 'kind', 'upd',
 ];
 const PART_LIMIT = 20 * 1024 * 1024; // stay well under 25 MB per file
 const FLAT_RE = /\b(apartments?|flats?|studios?|penthouses?)\b/i;
@@ -51,12 +51,16 @@ const isHomeForSale = (l) => {
 };
 
 import { photoFor, isPastAuction } from './lib/photos.mjs';
+import { freshness } from './lib/freshness.mjs';
+import { homeArea } from './lib/area.mjs';
 
 // Untrusted scrape output: only http(s) URLs survive.
 const httpUrl = (u) => (typeof u === 'string' && /^https?:\/\/\S+$/i.test(u.trim()) ? u.trim() : null);
 
-const houses = [...(opt('src/data/listings.json') ?? []), ...(opt('src/data/extra-houses.json') ?? [])];
-const flatsRaw = opt('src/data/flats.json') ?? [];
+// `upd`: when the ad was last confirmed on its source (hours since epoch).
+const dated = (feed, kind) => { const upd = freshness(feed, kind); return (opt(`src/data/${feed}.json`) ?? []).map((l) => ({ ...l, upd: upd(l) })); };
+const houses = [...dated('listings', 'house'), ...dated('extra-houses', 'house')];
+const flatsRaw = dated('flats', 'flat');
 if (!flatsRaw.length) console.warn('src/data/flats.json missing or empty: building houses only.');
 
 // Cyprus Properties titles arrive with literal \uXXXX sequences.
@@ -68,7 +72,7 @@ const add = (l, kind) => {
   const link = httpUrl(l.link);
   if (!link || seen.has(link) || isPastAuction(l) || !isHomeForSale(l)) return;
   seen.add(link);
-  all.push({ ...l, title: unescapeU(l.title), link, image: photoFor(l), kind });
+  all.push({ ...l, title: unescapeU(l.title), link, image: photoFor(l), houseSqm: homeArea(l, kind), kind });
 };
 // Flats first so an explicit flat record wins a link clash with a house row.
 for (const l of flatsRaw) add(l, 'flat');

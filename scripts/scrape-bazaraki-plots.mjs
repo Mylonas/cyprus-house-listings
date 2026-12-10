@@ -90,6 +90,7 @@ function mapItem(raw, districtName) {
     // precision hint for the map. Both were being discarded until 2026-07-26.
     ...geo(raw.coordinates),
     geoZoom: typeof raw.zoom === 'number' ? raw.zoom : null,
+    seenAt: new Date().toISOString(),
     ref: String(raw.id),
   };
 }

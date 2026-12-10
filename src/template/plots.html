@@ -142,6 +142,14 @@
     <input type="number" id="maxPlot" placeholder="No limit">
   </div>
   <div class="filter-group">
+    <label for="staleDays">Stale ads</label>
+    <select id="staleDays">
+      <option value="5">Remove if not updated in 5 days</option>
+      <option value="2">Remove if not updated in 2 days</option>
+      <option value="">Keep all ads</option>
+    </select>
+  </div>
+  <div class="filter-group">
     <label>Sort by</label>
     <select id="sortBy">
       <option value="plot_desc">Plot size: largest first</option>
@@ -193,7 +201,10 @@ const sources = [...sourceCounts.keys()];
 const districts = [...districtSet].sort();
 const plotTypes = [...typeSet].sort();
 
-const state = { sources: new Set(sources), district: '', plotType: '', zone: '', minDensity: null, minPrice: null, maxPrice: null, minPlot: null, maxPlot: null, sort: 'plot_desc', q: '', view: 'grid' };
+// Ads whose source we have not managed to refresh recently may be sold or gone.
+// `upd` is hours since the epoch; none means never refreshed, so always stale.
+const isStale = (l, days) => days != null && !(l.upd && Date.now() / 3600e3 - l.upd <= days * 24);
+const state = { staleDays: 5, sources: new Set(sources), district: '', plotType: '', zone: '', minDensity: null, minPrice: null, maxPrice: null, minPlot: null, maxPlot: null, sort: 'plot_desc', q: '', view: 'grid' };
 
 /* ── planning zone filter ──────────────────────────────────────────────────
  * `l.z` is precomputed at build time (scripts/lib/zones.mjs): the canonical
@@ -503,12 +514,23 @@ new IntersectionObserver(entries => {
   if (entries.some(e => e.isIntersecting)) fillViewport();
 }, { rootMargin: '800px' }).observe(sentinel);
 
+// Counts and totals follow the stale-ads choice, so they match what is listed.
+const live = () => LISTINGS.filter(l => !isStale(l, state.staleDays));
+function setStale(v){
+  state.staleDays = v ? Number(v) : null;
+  document.getElementById('staleDays').value = v;
+  sourceCounts.clear();
+  for (const l of live()) sourceCounts.set(l.source, (sourceCounts.get(l.source) || 0) + 1);
+  renderStats(); renderChips();
+}
+
 function applyFilters(){
-  const { sources: srcs, district, plotType, zone, minDensity, minPrice, maxPrice, minPlot, maxPlot } = state;
+  const { staleDays, sources: srcs, district, plotType, zone, minDensity, minPrice, maxPrice, minPlot, maxPlot } = state;
   const q = state.q ? state.q.toLowerCase() : '';
   // One pass rather than a chain of .filter() calls, each of which allocated a
   // fresh 8k-element array on every keystroke.
   const items = LISTINGS.filter(l => {
+    if (isStale(l, staleDays)) return false;
     if (!srcs.has(l.source)) return false;
     if (district && l.district !== district) return false;
     if (plotType && l.plotType !== plotType) return false;
@@ -535,7 +557,7 @@ function applyFilters(){
   else if (state.sort === 'ppbuild_asc') items.sort((a,b) => ppBuild(a, 1e15) - ppBuild(b, 1e15));
   else if (state.sort === 'recent') items.sort((a,b) => effAge(a) - effAge(b));
 
-  document.getElementById('resultsCount').textContent = `Showing ${items.length} of ${LISTINGS.length} plots`;
+  document.getElementById('resultsCount').textContent = `Showing ${items.length} of ${live().length} plots`;
   matches = items;
   rendered = 0;
   grid.innerHTML = items.length ? '' : '<div class="empty-state" style="grid-column:1/-1">No plots match these filters. Try widening your search.</div>';
@@ -544,15 +566,16 @@ function applyFilters(){
 }
 
 function renderStats(){
+  const shown = live();
   let withPhoto = 0, priced = 0, sum = 0;
-  for (const l of LISTINGS) {
+  for (const l of shown) {
     if (l.image) withPhoto++;
     if (l.price != null) { priced++; sum += l.price; }
   }
   const avg = priced ? Math.round(sum / priced) : 0;
   document.getElementById('statsBar').innerHTML = `
-    <div class="stat"><b>${LISTINGS.length}</b> total plots</div>
-    <div class="stat"><b>${sources.length}</b> sources</div>
+    <div class="stat"><b>${shown.length}</b> total plots</div>
+    <div class="stat"><b>${sourceCounts.size}</b> sources</div>
     <div class="stat"><b>${withPhoto}</b> with photos</div>
     <div class="stat"><b>€${avg.toLocaleString('en-US')}</b> average asking price</div>
     <div class="stat"><b>${districts.length}</b> districts covered</div>
@@ -573,10 +596,12 @@ document.getElementById('maxPrice').addEventListener('input', e => { state.maxPr
 document.getElementById('minDensity').addEventListener('input', e => { state.minDensity = e.target.value ? Number(e.target.value) : null; debounced(applyFilters); });
 document.getElementById('minPlot').addEventListener('input', e => { state.minPlot = e.target.value ? Number(e.target.value) : null; debounced(applyFilters); });
 document.getElementById('maxPlot').addEventListener('input', e => { state.maxPlot = e.target.value ? Number(e.target.value) : null; debounced(applyFilters); });
+document.getElementById('staleDays').addEventListener('change', e => { setStale(e.target.value); applyFilters(); });
 document.getElementById('sortBy').addEventListener('change', e => { state.sort = e.target.value; applyFilters(); });
 document.getElementById('btnGrid').addEventListener('click', () => setView('grid'));
 document.getElementById('btnMap').addEventListener('click', () => setView('map'));
 document.getElementById('resetBtn').addEventListener('click', () => {
+  setStale('5');
   state.sources = new Set(sources); state.district=''; state.plotType=''; state.zone=''; state.minDensity=null; state.minPrice=null; state.maxPrice=null; state.minPlot=null; state.maxPlot=null; state.sort='plot_desc'; state.q='';
   document.getElementById('searchInput').value=''; document.getElementById('districtFilter').value=''; document.getElementById('typeFilter').value='';
   document.getElementById('zoneFilter').value=''; document.getElementById('minDensity').value='';
