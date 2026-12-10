@@ -21,7 +21,8 @@
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { scrapeBazaraki, FLATS_RUBRIC } from './scrape-bazaraki.mjs';
+import { scrapeBazaraki } from './scrape-bazaraki.mjs';
+import { flatsRubric } from './lib/bazaraki-rubric.mjs';
 import { scrapeBazarakiPlots } from './scrape-bazaraki-plots.mjs';
 import { readWalkState } from './lib/bazaraki-walk.mjs';
 import { mergePartial, mergeStatus, readJson } from './lib/aggregate.mjs';
@@ -37,10 +38,20 @@ const JOBS = [
 
 const done = (kind, d) => (readWalkState()[kind]?.[d] || '') >= SINCE;
 let blocked = false;
-if (!FLATS_RUBRIC) console.error('No flats rubric id configured: skipping flats.');
+let haveFlats = false;
+if (JOBS.some((j) => j.kind === 'flat')) {
+  try {
+    haveFlats = !!(await flatsRubric());
+    if (!haveFlats) console.error('Flats category id not found on the page: skipping flats.');
+  } catch (err) {
+    console.error(`Flats category lookup: ${err.message}`);
+    // Refused: stop here instead of sending more requests.
+    if (/HTTP (403|429)\b/.test(err.message)) { console.error('BLOCKED: stopped before walking anything.'); process.exit(3); }
+  }
+}
 
 for (const job of JOBS) {
-  if (job.kind === 'flat' && !FLATS_RUBRIC) continue;
+  if (job.kind === 'flat' && !haveFlats) continue;
   const dataPath = path.join(root, `src/data/${job.file}.json`);
   const statusPath = path.join(root, `src/data/${job.file === 'listings' ? 'listings' : job.file}-status.json`);
   for (const d of job.order) {

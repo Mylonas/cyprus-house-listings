@@ -29,14 +29,13 @@
  *   BAZARAKI_PAGES - cap on API pages (10 listings each) per district (default: no cap)
  */
 import { walkBazaraki } from './lib/bazaraki-walk.mjs';
+import { flatsRubric } from './lib/bazaraki-rubric.mjs';
 
 const PAGES = Number(process.env.BAZARAKI_PAGES ?? 0) || Infinity;
 
 // Houses category on Bazaraki is rubric 678. `city` filters by district; the
 // numeric ids map to Cyprus districts as follows (confirmed against the API).
 const HOUSES_RUBRIC = 678;
-// Apartments/flats rubric: confirmed against the API, see below.
-export const FLATS_RUBRIC = Number(process.env.BAZARAKI_FLATS_RUBRIC ?? 0);
 
 // attrs__number-of-bedrooms is sometimes a "studio" code rather than a count.
 function toInt(v) {
@@ -90,12 +89,13 @@ function mapItem(raw, districtName) {
   };
 }
 
-// Flats/apartments for sale: see FLATS_RUBRIC above.
+// The flats category id is looked up once, see lib/bazaraki-rubric.mjs.
 export async function scrapeBazaraki(kind = 'house', districts = null) {
   const flat = kind === 'flat';
-  if (flat && !FLATS_RUBRIC) throw new Error('Bazaraki flats rubric id not confirmed yet (set BAZARAKI_FLATS_RUBRIC)');
+  const rubric = flat ? await flatsRubric() : HOUSES_RUBRIC;
+  if (!rubric) throw new Error('Bazaraki flats category id not found');
   return walkBazaraki({
-    rubric: flat ? FLATS_RUBRIC : HOUSES_RUBRIC,
+    rubric,
     kind: flat ? 'flat' : 'house',
     label: flat ? 'Bazaraki flats' : 'Bazaraki',
     maxPages: PAGES,
