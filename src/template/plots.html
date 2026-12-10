@@ -340,7 +340,7 @@ function fmtPerSqm(v){
 function cardHtml(l){
   const img = l.image
     ? `<img class="card-img" src="${l.image}" loading="lazy" decoding="async" width="270" height="170" onerror="this.outerHTML='<div class=\\'card-img placeholder\\'>No photo available<\\/div>'">`
-    : `<div class="card-img placeholder">${l.source === 'eAuction Cyprus' ? 'No photo published<br>(auction listing)' : 'No photo available'}</div>`;
+    : `<div class="card-img placeholder">${l.source === 'eAuction Cyprus' ? 'No photo here yet<br>(check the files on the auction page)' : 'No photo available'}</div>`;
   const meta = [];
   if (l.plotSqm) meta.push(`<span class="plot">${l.plotSqm.toLocaleString('en-US')} m² plot</span>`);
   if (l.price && l.plotSqm) meta.push(`<span class="ppsqm">${fmtPerSqm(l.price / l.plotSqm)}</span>`);

@@ -318,7 +318,7 @@ function cardHtml(l){
   const imgUrl = imgSrc(l.image), href = safeUrl(l.link);
   const img = imgUrl
     ? `<img class="card-img" src="${esc(imgUrl)}" loading="lazy" decoding="async" width="270" height="170" onerror="this.outerHTML='<div class=\\'card-img placeholder\\'>No photo available<\\/div>'">`
-    : `<div class="card-img placeholder">${l.source === 'eAuction Cyprus' ? 'No photo published<br>(auction listing)' : 'No photo available'}</div>`;
+    : `<div class="card-img placeholder">${l.source === 'eAuction Cyprus' ? 'No photo here yet<br>(check the files on the auction page)' : 'No photo available'}</div>`;
   const meta = [];
   if (l.beds) meta.push(`<span>${esc(l.beds)} bed</span>`);
   if (l.baths) meta.push(`<span>${esc(l.baths)} bath</span>`);

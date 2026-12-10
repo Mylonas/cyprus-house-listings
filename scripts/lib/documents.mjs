@@ -187,6 +187,8 @@ const GREEK = /[Ͱ-Ͽἀ-῿]/;
  * that is not worth decoding; the harvester logs when it hits one.
  */
 export function readLegacyDoc(buf) {
+  // Word 97 stores inserted photos as whole JPEG/PNG files inside the container.
+
   const runs = [];
 
   // UTF-16LE runs: printable char followed by a zero high byte.
@@ -223,7 +225,30 @@ export function readLegacyDoc(buf) {
     .filter(r => /[A-Za-zͰ-Ͽ]{3}/.test(r))       // drop binary noise
     .filter(r => !/^(?:Microsoft|Word\.Document|MSWordDoc|Root Entry|WordDocument|SummaryInformation|DocumentSummaryInformation|Times New Roman|Arial|Calibri|Cambria)/i.test(r.trim()))
     .join('\n');
-  return { text, images: [], lossy: true, greek: GREEK.test(text) };
+  return { text, images: carveImages(buf), lossy: true, greek: GREEK.test(text) };
+}
+
+/** JPEGs and PNGs stored unbroken inside another file, icons left out. */
+export function carveImages(buf, minBytes = 15000) {
+  const images = [];
+  const add = (start, end, ext) => {
+    if (end - start >= minBytes) images.push({ name: `doc-${images.length + 1}.${ext}`, data: buf.subarray(start, end) });
+    return end;
+  };
+  for (let i = 0; i < buf.length - 8;) {
+    if (buf[i] === 0xff && buf[i + 1] === 0xd8 && buf[i + 2] === 0xff) {
+      // Walk the JPEG's segments, so an embedded thumbnail's end marker is not
+      // mistaken for the end of the photo.
+      let p = i + 2;
+      while (p + 4 < buf.length && buf[p] === 0xff && buf[p + 1] !== 0xda) p += 2 + buf.readUInt16BE(p + 2);
+      const end = buf[p] === 0xff && buf[p + 1] === 0xda ? buf.indexOf(Buffer.from([0xff, 0xd9]), p) : -1;
+      i = end < 0 ? i + 3 : add(i, end + 2, 'jpg');
+    } else if (buf.readUInt32BE(i) === 0x89504e47) {
+      const end = buf.indexOf('IEND', i, 'latin1');
+      i = end < 0 ? i + 4 : add(i, end + 8, 'png');
+    } else i++;
+  }
+  return images;
 }
 
 // ---- RTF -------------------------------------------------------------------

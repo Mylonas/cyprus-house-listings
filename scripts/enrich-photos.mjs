@@ -2,8 +2,8 @@
  * enrich-photos.mjs
  * Finds real photos for ads that have none (image null/empty, or the
  * Cyprus-Real.Estate agency-logo placeholder), by reading each ad's own detail
- * page - og:image, JSON-LD, gallery markup - and, failing that, PDFs/brochures
- * linked from the ad. Result goes to src/data/photo-cache.json:
+ * page - og:image, JSON-LD, gallery markup - and, failing that, PDF and Word
+ * files linked from the ad. Result goes to src/data/photo-cache.json:
  *   { "<ad link>": { image: "<https url | ad-photos/x.jpg>" | null, checkedAt } }
  * Build scripts can overlay it; this script never edits the data JSONs.
  *
@@ -17,10 +17,10 @@
  * Always exits 0.
  *
  * The photo-vs-map/logo discriminator (analyze/isPhoto) and the pdf.js image
- * walk mirror scripts/harvest-eauction.mjs, which does not export them.
+ * walk live in lib/photo-in-file.mjs and mirror scripts/harvest-eauction.mjs.
  */
-import { getDocument, OPS } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import sharp from 'sharp';
+import { analyze, photoInFile } from './lib/photo-in-file.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -45,67 +45,6 @@ const BAD_IMG = /logo|favicon|icon|avatar|sprite|placeholder|no-?image|noimg|soc
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const sha12 = buf => createHash('sha1').update(buf).digest('hex').slice(0, 12);
-
-// ---- Photo discriminator (same thresholds as harvest-eauction.mjs) ---------
-function analyze(rgba, w, h) {
-  let satSum = 0, white = 0, n = 0;
-  const step = Math.max(1, Math.floor((w * h) / 20000));
-  for (let i = 0; i < w * h; i += step) {
-    const r = rgba[i * 4], g = rgba[i * 4 + 1], b = rgba[i * 4 + 2];
-    const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
-    satSum += mx === 0 ? 0 : (mx - mn) / mx * 100;
-    if (mx > 235 && (mx - mn) < 15) white++;
-    n++;
-  }
-  return { sat: satSum / n, white: white / n };
-}
-const isPhoto = (s, w, h) => s.sat >= 12 && s.white <= 0.5 && w >= 200 && h >= 200;
-
-function toRgba(img) {
-  const { width: w, height: h, kind, data } = img;
-  if (kind === 3) return data;
-  const rgba = new Uint8ClampedArray(w * h * 4);
-  for (let p = 0; p < w * h; p++) {
-    if (kind === 2) { rgba[p * 4] = data[p * 3]; rgba[p * 4 + 1] = data[p * 3 + 1]; rgba[p * 4 + 2] = data[p * 3 + 2]; }
-    else { const v = data[p] || 0; rgba[p * 4] = rgba[p * 4 + 1] = rgba[p * 4 + 2] = v; }
-    rgba[p * 4 + 3] = 255;
-  }
-  return rgba;
-}
-
-function getPdfImage(page, name) {
-  return new Promise(res => {
-    let done = false;
-    const cb = o => { if (!done) { done = true; res(o); } };
-    setTimeout(() => cb(null), 4000);
-    try { page.objs.get(name, cb); } catch { cb(null); }
-  });
-}
-
-/** First real photo inside a PDF buffer, as {rgba,width,height} or null. */
-async function pdfPhoto(buffer) {
-  const doc = await getDocument({ data: new Uint8Array(buffer), useSystemFonts: true }).promise;
-  const deadline = Date.now() + 40000;
-  let scanned = 0;
-  for (let pn = 1; pn <= Math.min(doc.numPages, 12); pn++) {
-    const page = await doc.getPage(pn);
-    const ops = await page.getOperatorList();
-    const seen = new Set();
-    for (let i = 0; i < ops.fnArray.length; i++) {
-      if (scanned >= 25 || Date.now() > deadline) return null;
-      const fn = ops.fnArray[i];
-      if (fn !== OPS.paintImageXObject && fn !== OPS.paintJpegXObject) continue;
-      const name = ops.argsArray[i][0];
-      if (typeof name !== 'string' || seen.has(name)) continue;
-      seen.add(name); scanned++;
-      const img = await getPdfImage(page, name);
-      if (!img || !img.data) continue;
-      const rgba = toRgba(img);
-      if (isPhoto(analyze(rgba, img.width, img.height), img.width, img.height)) return { rgba, width: img.width, height: img.height };
-    }
-  }
-  return null;
-}
 
 // ---- HTTP -----------------------------------------------------------------
 class Blocked extends Error {}
@@ -159,7 +98,7 @@ function galleryImages(scope) {
   return out;
 }
 
-const pdfLinks = (html, base) => [...new Set([...html.matchAll(/href=["']([^"']+\.pdf(?:\?[^"']*)?)["']/gi)]
+const fileLinks = (html, base) => [...new Set([...html.matchAll(/href=["']([^"']+\.(?:pdf|docx?|rtf)(?:\?[^"']*)?)["']/gi)]
   .map(m => abs(m[1], base)).filter(u => u && !/privacy|terms|cookie|policy|gdpr|price-?list-?form/i.test(u)))];
 
 // ---- Per-source extraction -------------------------------------------------
@@ -217,21 +156,19 @@ async function verifyRemote(url, host) {
   } catch { return false; }
 }
 
-async function pdfFallback(link, html, host, state) {
-  for (const pdf of pdfLinks(html, link).slice(0, 2)) {
+async function fileFallback(link, html, host, state) {
+  for (const file of fileLinks(html, link).slice(0, 4)) {
     await sleep(DELAY_MS);
-    const buf = await get(pdf, host, { binary: true, maxBytes: 25e6 });
-    if (!buf || buf.slice(0, 4).toString() !== '%PDF') continue;
-    let ph;
-    try { ph = await pdfPhoto(buf); } catch { ph = null; }
-    if (!ph) continue;
-    const jpeg = await sharp(Buffer.from(ph.rgba.buffer, ph.rgba.byteOffset, ph.rgba.byteLength), { raw: { width: ph.width, height: ph.height, channels: 4 } })
-      .removeAlpha().resize({ width: 1000, withoutEnlargement: true }).jpeg({ quality: 75 }).toBuffer();
+    const buf = await get(file, host, { binary: true, maxBytes: 25e6 });
+    if (!buf) continue;
+    const photo = await photoInFile(buf);
+    if (!photo) continue;
+    const jpeg = await photo.rotate().removeAlpha().resize({ width: 1000, withoutEnlargement: true }).jpeg({ quality: 75 }).toBuffer();
     mkdirSync(PHOTO_DIR, { recursive: true });
     const name = `${sha12(jpeg)}.jpg`;
-    const file = path.join(PHOTO_DIR, name);
-    if (!existsSync(file)) writeFileSync(file, jpeg);
-    state.fromPdf++;
+    const out = path.join(PHOTO_DIR, name);
+    if (!existsSync(out)) writeFileSync(out, jpeg);
+    state.fromFile++;
     return `ad-photos/${name}`;
   }
   return null;
@@ -258,7 +195,7 @@ const now = Date.now();
 const todo = [];
 const stats = {};
 for (const [link, host] of needed) {
-  const s = (stats[host] ||= { needed: 0, found: 0, none: 0, fromPdf: 0, rejected: 0, blocked: false });
+  const s = (stats[host] ||= { needed: 0, found: 0, none: 0, fromFile: 0, rejected: 0, blocked: false });
   s.needed++;
   const c = cache[link];
   if (c && c.image) { s.found++; continue; }
@@ -287,7 +224,7 @@ async function worker(host, links) {
           s.rejected++;
           await sleep(DELAY_MS);
         }
-        if (!image) { image = await pdfFallback(link, html, host, s); }
+        if (!image) { image = await fileFallback(link, html, host, s); }
       } else {
         continue; // transient failure: leave uncached
       }
