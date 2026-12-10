@@ -24,6 +24,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { curlFetchJson } from './curl-fetch.mjs';
+import { BazarakiClosed } from './bazaraki-gate.mjs';
 
 export const DISTRICTS = [
   { city: 12, name: 'Limassol' },
@@ -36,7 +37,8 @@ export const DISTRICTS = [
 const STATE_PATH = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../src/data/bazaraki-walk-state.json');
 const PACE_MS = Number(process.env.BAZARAKI_PACE_MS ?? 2000);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const isBlock = (err) => /HTTP (403|429)\b/.test(err.message);
+// BazarakiClosed: the gate refuses full loads, so this walk stops before it starts.
+const isBlock = (err) => /HTTP (403|429)\b/.test(err.message) || err instanceof BazarakiClosed;
 
 export function readWalkState() { return readState(); }
 function readState() {

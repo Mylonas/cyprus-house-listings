@@ -49,7 +49,7 @@ function geo(coords) {
   const ok = lat >= CY_BOX.minLat && lat <= CY_BOX.maxLat && lng >= CY_BOX.minLng && lng <= CY_BOX.maxLng;
   return ok ? { lat, lng } : { lat: null, lng: null };
 }
-function mapItem(raw, districtName) {
+export function mapItem(raw, districtName) {
   const a = raw.attrs || {};
   const created = raw.created_dt ? new Date(raw.created_dt) : null;
   const validCreated = created && !Number.isNaN(created.getTime()) ? created : null;

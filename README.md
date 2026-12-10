@@ -304,6 +304,11 @@ currently unresolved, all from sources that publish no location whatsoever.
 
 ## Bazaraki and Zyprus: why they only refresh locally
 
+> **Bazaraki since 2026-12-10:** paused until 2026-12-17, then new ads only, at most 40 requests a day
+> (shared with deals-blog), and one refusal stops it for a week. Full loads are switched off. The rules
+> live in `scripts/lib/bazaraki-gate.mjs`; tests: `node --test tests/bazaraki-batch.test.mjs`.
+> The older notes below describe how the full loads used to work.
+
 Both sit behind Cloudflare, and both return zero from GitHub Actions. **The block
 is by IP reputation, not by client.** This was measured, not guessed — probing
 from an Actions runner (Azure IP `13.87.231.101`) with five different clients:

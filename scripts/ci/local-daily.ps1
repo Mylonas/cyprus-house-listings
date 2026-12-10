@@ -2,8 +2,8 @@
 # Runs in its own clone so it never touches the working checkout. ASCII only
 # (Windows PowerShell 5.1 misreads BOM-less UTF-8).
 #
-# Bazaraki is walked slowly and stops at the first 403/429 with progress saved;
-# SINCE is three days back, so the next day carries on with the districts left.
+# Bazaraki: new ads only, in one small batch (paused and capped by
+# scripts/lib/bazaraki-gate.mjs).
 $ErrorActionPreference = 'Continue'
 $repo = 'C:\Users\mikmy\cyprus-house-listings-daily'
 $log = Join-Path $env:LOCALAPPDATA 'cyprus-house-listings-daily.log'
@@ -21,10 +21,9 @@ Run { git reset --hard origin/dev }
 Run { npm install --no-audit --no-fund }
 if ($LASTEXITCODE -ne 0) { Log 'npm install failed'; exit 1 }
 
-$env:SINCE = (Get-Date).ToUniversalTime().AddDays(-3).ToString('yyyy-MM-ddTHH:mm:ssZ')
 Run { node scripts/refresh-bazaraki.mjs }
 $bazaraki = $LASTEXITCODE
-Log "Bazaraki exit $bazaraki (3 = blocked, progress kept)"
+Log "Bazaraki exit $bazaraki (0 = done or paused, 3 = refused)"
 
 $env:ONLY = 'Giovani Homes'
 Run { npm run scrape }

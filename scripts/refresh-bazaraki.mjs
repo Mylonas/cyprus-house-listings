@@ -1,80 +1,97 @@
 #!/usr/bin/env node
 /**
  * refresh-bazaraki.mjs
- * Slow, resumable Bazaraki walk for flats, plots and houses, saving to disk
- * after every district so partial progress is always deployable.
+ * Collects Bazaraki's NEW ads in one small daily batch: newest first across the
+ * whole island, stopping as soon as a page holds nothing new. There is no full
+ * load any more; see lib/bazaraki-gate.mjs for the pause and the daily limit.
  *
- * Order: flats, plots, then houses (Larnaca, Paphos, Famagusta, Nicosia,
- * Limassol). Each district is walked on its own (~2s/page, see
- * lib/bazaraki-walk.mjs). Rows for a district that reached its natural end
- * replace the old ones; an incomplete district is unioned over the old rows by
- * link. The Bazaraki status entry stays 'partial' (lastSuccess untouched) until
- * every district of that kind has completed since SINCE.
+ * Ads already on file stay there untouched. Nothing here can tell whether an
+ * old ad was sold, so the source's lastSuccess is not advanced and the page's
+ * stale-ads filter goes by each ad's own `seenAt`.
  *
- * On HTTP 403/429 the whole run stops at once with exit code 3. Nothing is
- * rotated or worked around: wait, then rerun with the same SINCE — districts
- * already completed since then are skipped, so it resumes where it stopped.
- *
- * Env:  SINCE=ISO  campaign start (default: 6h ago)
- *       ONLY_KINDS=flat,plot,house
+ * Exit codes: 0 done, or nothing allowed today; 3 refused by Bazaraki.
  */
 import { writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
-import { scrapeBazaraki } from './scrape-bazaraki.mjs';
-import { flatsRubric } from './lib/bazaraki-rubric.mjs';
-import { scrapeBazarakiPlots } from './scrape-bazaraki-plots.mjs';
-import { readWalkState } from './lib/bazaraki-walk.mjs';
+import { mapItem as mapHome } from './scrape-bazaraki.mjs';
+import { mapItem as mapPlot } from './scrape-bazaraki-plots.mjs';
+import { DISTRICTS } from './lib/bazaraki-walk.mjs';
+import { findFlatsRubric, savedFlatsRubric } from './lib/bazaraki-rubric.mjs';
+import { curlFetchJson } from './lib/curl-fetch.mjs';
+import { BazarakiClosed, gate } from './lib/bazaraki-gate.mjs';
 import { mergePartial, mergeStatus, readJson } from './lib/aggregate.mjs';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SINCE = process.env.SINCE || new Date(Date.now() - 6 * 3600e3).toISOString();
-const ALL = ['Limassol', 'Nicosia', 'Larnaca', 'Paphos', 'Famagusta'];
-const JOBS = [
-  { kind: 'flat', file: 'flats', order: ALL, scrape: (d) => scrapeBazaraki('flat', d) },
-  { kind: 'plot', file: 'plots', order: ALL, scrape: (d) => scrapeBazarakiPlots(d) },
-  { kind: 'house', file: 'listings', order: ['Larnaca', 'Paphos', 'Famagusta', 'Nicosia', 'Limassol'], scrape: (d) => scrapeBazaraki('house', d) },
-].filter((j) => !process.env.ONLY_KINDS || process.env.ONLY_KINDS.split(',').includes(j.kind));
+// 30 requests at most (flats add up to 3 until their category is known), which
+// leaves 10 of the shared daily 40 for the deals-blog cars job.
+export const PAGES = { house: 10, plot: 7, flat: 10 };
+const cityName = new Map(DISTRICTS.map((d) => [d.city, d.name]));
+const adId = (link) => (String(link).match(/\/adv\/(\d+)_/) || [])[1];
 
-const done = (kind, d) => (readWalkState()[kind]?.[d] || '') >= SINCE;
-let blocked = false;
-let haveFlats = false;
-if (JOBS.some((j) => j.kind === 'flat')) {
-  try {
-    haveFlats = !!(await flatsRubric());
-    if (!haveFlats) console.error('Flats category id not found on the page: skipping flats.');
-  } catch (err) {
-    console.error(`Flats category lookup: ${err.message}`);
-    // Refused: stop here instead of sending more requests.
-    if (/HTTP (403|429)\b/.test(err.message)) { console.error('BLOCKED: stopped before walking anything.'); process.exit(3); }
+/** Newest-first pages until one has no unknown ad, or the page cap. */
+export async function collectNew({ rubric, maxPages, known, map, getPage }) {
+  const rows = [];
+  const seen = new Set();
+  let added = 0, pages = 0, caughtUp = false, error = null;
+  while (pages < maxPages && !caughtUp) {
+    let data;
+    try { data = await getPage(`rubric=${rubric}&page=${pages + 1}&ordering=-created_dt`); } catch (err) { error = err; break; }
+    pages++;
+    const results = Array.isArray(data?.results) ? data.results : [];
+    let fresh = 0;
+    for (const raw of results) {
+      const id = String(raw.id);
+      if (seen.has(id)) continue;
+      seen.add(id);
+      if (!known.has(id)) fresh++;
+      rows.push(map(raw, cityName.get(Number(raw.city)) ?? null));
+    }
+    added += fresh;
+    caughtUp = !fresh || !data.next;
   }
+  return { rows, added, pages, caughtUp, error };
 }
 
-for (const job of JOBS) {
-  if (job.kind === 'flat' && !haveFlats) continue;
-  const dataPath = path.join(root, `src/data/${job.file}.json`);
-  const statusPath = path.join(root, `src/data/${job.file === 'listings' ? 'listings' : job.file}-status.json`);
-  for (const d of job.order) {
-    if (done(job.kind, d)) { console.log(`${job.kind} ${d}: already complete since ${SINCE}, skipping`); continue; }
-    console.log(`${job.kind} ${d}: walking...`);
-    const fresh = await job.scrape([d]);
-    const rows = readJson(dataPath, []);
-    const old = rows.filter((l) => l.source === 'Bazaraki');
-    const others = rows.filter((l) => l.source !== 'Bazaraki');
-    const merged = mergePartial(old, fresh, fresh.meta);
-    writeFileSync(dataPath, JSON.stringify([...others, ...merged], null, 1), 'utf-8');
-    const allDone = ALL.every((x) => done(job.kind, x));
-    mergeStatus(statusPath, [{
-      source: 'Bazaraki', count: merged.length,
-      status: allDone ? 'fresh' : 'partial',
-      ...(allDone ? { lastSuccess: new Date().toISOString(), error: null } : { error: `partial: ${ALL.filter((x) => !done(job.kind, x)).join(', ')} not yet complete${fresh.meta.blocked ? ' (blocked HTTP 403/429)' : ''}` }),
-    }]);
-    console.log(`  ${job.kind} ${d}: ${fresh.length} fetched (${fresh.meta.complete[d] ? 'complete' : 'INCOMPLETE'}); Bazaraki ${job.kind} rows now ${merged.length}`);
-    if (fresh.meta.blocked) { blocked = true; break; }
+async function main() {
+  try { gate.check(); } catch (err) {
+    if (err instanceof BazarakiClosed) { console.log(err.message); return 0; }
+    throw err;
   }
-  if (blocked) break;
+  const data = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/data');
+  let first = true;
+  const getPage = async (query) => {
+    if (!first) await new Promise((r) => setTimeout(r, 8000 + Math.random() * 7000));
+    first = false;
+    return curlFetchJson(`https://www.bazaraki.com/api/items/?${query}`, { bazarakiBatch: true });
+  };
+  const stop = (err) => {
+    console.error(err.message);
+    return /HTTP (403|429)\b/.test(err.message) ? 3 : err instanceof BazarakiClosed ? 0 : null;
+  };
+
+  for (const { kind, file, map } of [
+    { kind: 'house', file: 'listings', map: mapHome },
+    { kind: 'plot', file: 'plots', map: mapPlot },
+    { kind: 'flat', file: 'flats', map: (r, d) => ({ ...mapHome(r, d), kind: 'flat' }) },
+  ]) {
+    let rubric = { house: 678, plot: 141 }[kind] ?? savedFlatsRubric();
+    if (!rubric) {
+      try { rubric = await findFlatsRubric(getPage); } catch (err) { const code = stop(err); if (code !== null) return code; }
+      if (!rubric) { console.error('Flats category not found today, trying again tomorrow.'); continue; }
+    }
+    const dataPath = path.join(data, `${file}.json`);
+    const all = readJson(dataPath, []);
+    const old = all.filter((l) => l.source === 'Bazaraki');
+    const r = await collectNew({ rubric, maxPages: PAGES[kind], known: new Set(old.map((l) => adId(l.link))), map, getPage });
+    if (r.rows.length) {
+      const merged = mergePartial(old, r.rows, { complete: {} });
+      writeFileSync(dataPath, JSON.stringify([...all.filter((l) => l.source !== 'Bazaraki'), ...merged], null, 1));
+      mergeStatus(path.join(data, `${file}-status.json`), [{ source: 'Bazaraki', count: merged.length, status: 'partial', error: 'new ads only, older ads are not re-checked' }]);
+    }
+    console.log(`${kind}: ${r.added} new ads in ${r.pages} requests${r.caughtUp ? '' : ' (stopped before catching up)'}`);
+    if (r.error) { const code = stop(r.error); if (code !== null) return code; }
+  }
+  return 0;
 }
 
-if (blocked) { console.error('BLOCKED (403/429): stopped, progress saved. Wait 60+ min and rerun with the same SINCE.'); process.exit(3); }
-console.log('Bazaraki walk finished.');
-process.exit(0);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(await main());

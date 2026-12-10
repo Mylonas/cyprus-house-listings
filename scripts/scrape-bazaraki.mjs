@@ -29,7 +29,7 @@
  *   BAZARAKI_PAGES - cap on API pages (10 listings each) per district (default: no cap)
  */
 import { walkBazaraki } from './lib/bazaraki-walk.mjs';
-import { flatsRubric } from './lib/bazaraki-rubric.mjs';
+import { savedFlatsRubric } from './lib/bazaraki-rubric.mjs';
 
 const PAGES = Number(process.env.BAZARAKI_PAGES ?? 0) || Infinity;
 
@@ -54,7 +54,7 @@ function geo(coords) {
   const ok = lat >= CY_BOX.minLat && lat <= CY_BOX.maxLat && lng >= CY_BOX.minLng && lng <= CY_BOX.maxLng;
   return ok ? { lat, lng } : { lat: null, lng: null };
 }
-function mapItem(raw, districtName) {
+export function mapItem(raw, districtName) {
   const a = raw.attrs || {};
   const created = raw.created_dt ? new Date(raw.created_dt) : null;
   const validCreated = created && !Number.isNaN(created.getTime()) ? created : null;
@@ -93,7 +93,7 @@ function mapItem(raw, districtName) {
 // The flats category id is looked up once, see lib/bazaraki-rubric.mjs.
 export async function scrapeBazaraki(kind = 'house', districts = null) {
   const flat = kind === 'flat';
-  const rubric = flat ? await flatsRubric() : HOUSES_RUBRIC;
+  const rubric = flat ? savedFlatsRubric() : HOUSES_RUBRIC;
   if (!rubric) throw new Error('Bazaraki flats category id not found');
   return walkBazaraki({
     rubric,

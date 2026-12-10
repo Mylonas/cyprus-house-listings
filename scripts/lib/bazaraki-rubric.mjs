@@ -2,49 +2,51 @@
  * bazaraki-rubric.mjs
  * Finds the numeric category ("rubric") Bazaraki uses for apartments for sale.
  *
- * The id was never known when the flats feed was written because Bazaraki was
- * refusing us, so it is looked up on the first run that gets through: candidate
- * ids come from the public category page, and one is accepted only when the API
- * returns rows for it that really are flats for sale. The answer is saved, so
- * this costs a handful of requests once.
+ * It was never known, because Bazaraki was refusing us when the flats feed was
+ * written. It is read off the newest ads across all categories: an ad titled as
+ * a flat at a sale price names its own category, which is then confirmed with
+ * one request. Only the JSON API is used: the normal category pages sit behind
+ * a bot check, and a refusal there would close Bazaraki for a week.
  *
- * Throws on HTTP 403/429 so the caller stops, like every other Bazaraki call.
+ * Costs at most 3 requests a day until found, then none (the id is saved).
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { curlFetch, curlFetchJson } from './curl-fetch.mjs';
 
 const FILE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../src/data/bazaraki-rubric.json');
-const PAGE = 'https://www.bazaraki.com/real-estate-for-sale/apartments-flats/';
-const MAX_TRIES = 6;
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const FLAT = /apartment|flat|studio|penthouse/i;
+const priceOf = (r) => Number(String(r.price ?? '').replace(/[^\d.]/g, '')) || 0;
+const rubricOf = (r) => Number(r.rubric?.id ?? r.rubric ?? r.rubric_id ?? r.category?.id ?? r.category) || 0;
 
-/** Ids named as a rubric/category in the page, most frequent first. */
-export function candidates(html) {
+/** Categories of ads that read like flats for sale, most frequent first. */
+export function candidates(results) {
   const n = new Map();
-  for (const m of html.matchAll(/(?:rubric|category)(?:[-_]?id)?["'\]\s]*[=:]\s*["']?(\d{1,6})\b/gi)) n.set(+m[1], (n.get(+m[1]) ?? 0) + 1);
-  return [...n].sort((a, b) => b[1] - a[1]).map(([id]) => id).filter((id) => id > 0 && id !== 678 && id !== 141);
+  for (const r of results ?? []) {
+    const id = rubricOf(r);
+    if (id && id !== 678 && id !== 141 && priceOf(r) >= 40000 && FLAT.test(`${r.title} ${r.slug}`)) n.set(id, (n.get(id) ?? 0) + 1);
+  }
+  return [...n].sort((a, b) => b[1] - a[1]).map(([id]) => id);
 }
 
 /** Mostly flats by title, at sale prices: rentals share the same wording. */
 export function looksLikeFlatsForSale(results) {
   if (!Array.isArray(results) || results.length < 5) return false;
-  const flat = results.filter((r) => /apartment|flat|studio|penthouse/i.test(`${r.title} ${r.slug}`)).length;
-  const prices = results.map((r) => Number(String(r.price ?? '').replace(/[^\d.]/g, ''))).filter(Boolean).sort((a, b) => a - b);
-  return flat / results.length >= 0.8 && prices[prices.length >> 1] >= 40000;
+  const prices = results.map(priceOf).filter(Boolean).sort((a, b) => a - b);
+  return results.filter((r) => FLAT.test(`${r.title} ${r.slug}`)).length / results.length >= 0.8 && prices[prices.length >> 1] >= 40000;
 }
 
-export async function flatsRubric() {
-  if (process.env.BAZARAKI_FLATS_RUBRIC) return Number(process.env.BAZARAKI_FLATS_RUBRIC);
-  try { const id = JSON.parse(readFileSync(FILE, 'utf-8')).flats; if (id) return id; } catch { /* not found yet */ }
+export function savedFlatsRubric(file = FILE) {
+  try { return JSON.parse(readFileSync(file, 'utf-8')).flats || 0; } catch { return 0; }
+}
 
-  for (const id of candidates(await curlFetch(PAGE)).slice(0, MAX_TRIES)) {
-    await sleep(2500);
-    const d = await curlFetchJson(`https://www.bazaraki.com/api/items/?rubric=${id}&city=12&page=1&ordering=-created_dt`);
-    if (!looksLikeFlatsForSale(d?.results)) continue;
-    writeFileSync(FILE, JSON.stringify({ flats: id, foundAt: new Date().toISOString() }, null, 1));
-    console.log(`Bazaraki flats rubric is ${id}.`);
+/** @param {(query:string)=>Promise<any>} getPage paced request for /api/items/ */
+export async function findFlatsRubric(getPage, file = FILE) {
+  for (let page = 1; page <= 2; page++) {
+    const [id] = candidates((await getPage(`page=${page}&ordering=-created_dt`))?.results);
+    if (!id) continue;
+    if (!looksLikeFlatsForSale((await getPage(`rubric=${id}&page=1&ordering=-created_dt`))?.results)) return 0;
+    writeFileSync(file, JSON.stringify({ flats: id, foundAt: new Date().toISOString() }, null, 1));
     return id;
   }
   return 0;
