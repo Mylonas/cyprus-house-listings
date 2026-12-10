@@ -294,7 +294,7 @@ function renderChips(){
   sources.forEach(s => {
     const chip = document.createElement('div');
     chip.className = 'chip' + (state.sources.has(s) ? ' active' : '');
-    chip.textContent = s + ' (' + sourceCounts.get(s) + ')';
+    chip.textContent = s + ' (' + (sourceCounts.get(s) || 0) + ')';
     chip.onclick = () => {
       if (state.sources.has(s)) state.sources.delete(s); else state.sources.add(s);
       renderChips(); applyFilters();
@@ -611,8 +611,7 @@ document.getElementById('resetBtn').addEventListener('click', () => {
 });
 window.addEventListener('scroll', fillViewport, { passive: true });
 
-renderStats();
-renderChips();
+setStale('5');
 fillSelect('districtFilter', districts);
 fillSelect('typeFilter', plotTypes);
 buildZoneFilter();
