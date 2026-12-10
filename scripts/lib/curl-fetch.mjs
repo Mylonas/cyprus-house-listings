@@ -15,6 +15,7 @@
  */
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { gate, isBazaraki } from './bazaraki-gate.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -27,7 +28,8 @@ const UA =
  * @returns {Promise<string>} response body
  */
 export async function curlFetch(url, opts = {}) {
-  const { headers = {}, timeoutMs = 60000, maxBuffer = 64 * 1024 * 1024 } = opts;
+  const { headers = {}, timeoutMs = 60000, maxBuffer = 64 * 1024 * 1024, bazarakiBatch = false } = opts;
+  const gated = isBazaraki(url);
 
   const args = [
     '-s',
@@ -56,6 +58,7 @@ export async function curlFetch(url, opts = {}) {
   // used to cost a whole district — Larnaca came back empty exactly this way.
   let lastStatus = '?';
   for (let attempt = 1; attempt <= 3; attempt++) {
+    if (gated) gate.spend(bazarakiBatch); // throws while paused or over the daily limit
     let stdout;
     try {
       ({ stdout } = await execFileAsync('curl', args, { maxBuffer, encoding: 'utf-8' }));
@@ -68,6 +71,7 @@ export async function curlFetch(url, opts = {}) {
     if (/^2\d\d$/.test(status)) return stdout.slice(0, nl);
 
     lastStatus = status || '000';
+    if (gated && /^(403|429)$/.test(lastStatus)) gate.refused(lastStatus);
     if (lastStatus !== '000') break; // a real HTTP status — do not retry
     if (attempt < 3) await new Promise((r) => setTimeout(r, attempt * 1500));
   }
