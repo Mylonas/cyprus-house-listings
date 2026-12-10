@@ -37,7 +37,7 @@ Remove-Item Env:ONLY
 Run { npm run build:homes }
 if ($LASTEXITCODE -ne 0) { Log 'build failed, nothing pushed'; exit 1 }
 Run { npm run build:plots }
-Run { git add src/data public/homes.html public/data public/plots.html public/faq.html }
+Run { git add src/data }
 git diff --cached --quiet
 if ($LASTEXITCODE -eq 0) { Log 'No change.'; exit 0 }
 Run { git commit -m 'chore: daily laptop refresh (dev)' }

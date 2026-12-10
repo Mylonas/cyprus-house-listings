@@ -3,3 +3,7 @@ node_modules/
 *.log
 .DS_Store
 .wrangler/
+
+# Built in CI on every dev deploy; committing 17 MB a night would bloat the repo.
+public/data/
+public/homes.html

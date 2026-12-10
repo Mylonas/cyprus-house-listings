@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { slim, embed, inject } from './lib/payload.mjs';
+import { photoFor, isPastAuction } from './lib/photos.mjs';
 import { zoneCodes, wordGroups, groupOf } from './lib/zones.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -28,7 +29,9 @@ const FIELDS = [
   'density', 'coverage',
 ];
 
-const listings = JSON.parse(readFileSync(dataPath, 'utf-8'));
+const listings = JSON.parse(readFileSync(dataPath, 'utf-8'))
+  .filter((l) => !isPastAuction(l))
+  .map((l) => ({ ...l, image: photoFor(l) }));
 const template = readFileSync(templatePath, 'utf-8');
 
 /**

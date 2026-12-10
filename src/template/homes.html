@@ -226,6 +226,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
 }[c]));
 // Scraped URLs are untrusted: only http(s) may reach an href or src.
 const safeUrl = u => (typeof u === 'string' && /^https?:\/\//i.test(u)) ? u : '';
+const imgSrc = u => (typeof u === 'string' && /^\/(eauction-photos|ad-photos)\/[\w.-]+$/.test(u)) ? u : safeUrl(u);
 const STALE_DAYS = 7;
 
 let LISTINGS = [], sources = [], districts = [], sourceCounts = new Map(), META = { sources: [] };
@@ -297,7 +298,7 @@ function fmtPerSqm(v){
 }
 
 function cardHtml(l){
-  const imgUrl = safeUrl(l.image), href = safeUrl(l.link);
+  const imgUrl = imgSrc(l.image), href = safeUrl(l.link);
   const img = imgUrl
     ? `<img class="card-img" src="${esc(imgUrl)}" loading="lazy" decoding="async" width="270" height="170" onerror="this.outerHTML='<div class=\\'card-img placeholder\\'>No photo available<\\/div>'">`
     : `<div class="card-img placeholder">${l.source === 'eAuction Cyprus' ? 'No photo published<br>(auction listing)' : 'No photo available'}</div>`;
@@ -389,7 +390,7 @@ function popupHtml(l){
   if (l.houseSqm != null) bits.push(l.houseSqm + " m²");
   if (l.plotSqm != null) bits.push("plot " + l.plotSqm + " m²");
   return [
-    safeUrl(l.image) ? '<img src="' + esc(safeUrl(l.image)) + '" alt="" loading="lazy">' : "",
+    imgSrc(l.image) ? '<img src="' + esc(imgSrc(l.image)) + '" alt="" loading="lazy">' : "",
     "<b>" + esc(l.priceDisplay || "Price on request") + "</b><br>",
     esc(l.title || ""), "<br>",
     bits.length ? '<span style="color:#6b7280">' + esc(bits.join(" · ")) + "</span><br>" : "",

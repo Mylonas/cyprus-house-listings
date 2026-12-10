@@ -50,6 +50,8 @@ const isHomeForSale = (l) => {
   return true;
 };
 
+import { photoFor, isPastAuction } from './lib/photos.mjs';
+
 // Untrusted scrape output: only http(s) URLs survive.
 const httpUrl = (u) => (typeof u === 'string' && /^https?:\/\/\S+$/i.test(u.trim()) ? u.trim() : null);
 
@@ -64,9 +66,9 @@ const seen = new Set();
 const all = [];
 const add = (l, kind) => {
   const link = httpUrl(l.link);
-  if (!link || seen.has(link) || !isHomeForSale(l)) return;
+  if (!link || seen.has(link) || isPastAuction(l) || !isHomeForSale(l)) return;
   seen.add(link);
-  all.push({ ...l, title: unescapeU(l.title), link, image: httpUrl(l.image), kind });
+  all.push({ ...l, title: unescapeU(l.title), link, image: photoFor(l), kind });
 };
 // Flats first so an explicit flat record wins a link clash with a house row.
 for (const l of flatsRaw) add(l, 'flat');
