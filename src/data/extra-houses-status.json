@@ -1,37 +1,37 @@
 [
  {
-  "source": "Danos",
-  "count": 18,
+  "source": "Cyprus Estate Agency",
+  "count": 60,
   "status": "fresh",
-  "lastSuccess": "2026-12-11T09:07:35.565Z",
+  "lastSuccess": "2026-12-11T18:44:09.400Z",
   "error": null
  },
  {
   "source": "Galaxia Estates",
-  "count": 817,
+  "count": 832,
   "status": "fresh",
-  "lastSuccess": "2026-12-10T18:15:02.280Z",
+  "lastSuccess": "2026-12-11T18:44:09.400Z",
   "error": null
  },
  {
   "source": "Gordian",
   "count": 25,
   "status": "fresh",
-  "lastSuccess": "2026-12-10T18:15:02.280Z",
+  "lastSuccess": "2026-12-11T18:44:09.400Z",
   "error": null
  },
  {
   "source": "Altia",
-  "count": 21,
+  "count": 23,
   "status": "fresh",
-  "lastSuccess": "2026-12-10T18:15:02.280Z",
+  "lastSuccess": "2026-12-11T18:44:09.400Z",
   "error": null
  },
  {
-  "source": "Cyprus Estate Agency",
-  "count": 53,
+  "source": "Danos",
+  "count": 18,
   "status": "carried",
-  "lastSuccess": "2026-12-09T22:46:22.537Z",
+  "lastSuccess": "2026-12-11T09:07:35.565Z",
   "error": "returned no listings"
  }
 ]

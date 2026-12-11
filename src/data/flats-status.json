@@ -1,66 +1,115 @@
 [
  {
-  "source": "Giovani Homes",
-  "count": 139,
-  "status": "fresh",
-  "lastSuccess": "2026-12-11T09:07:35.327Z",
-  "error": null
- },
- {
-  "source": "Danos",
-  "count": 33,
-  "status": "fresh",
-  "lastSuccess": "2026-12-11T09:07:35.327Z",
-  "error": null
- },
- {
   "source": "Zyprus",
-  "count": 3812,
+  "count": 3784,
   "status": "fresh",
-  "lastSuccess": "2026-12-10T18:11:45.754Z",
+  "lastSuccess": "2026-12-11T18:41:24.394Z",
   "error": null
  },
  {
   "source": "Altamira Real Estate",
-  "count": 37,
+  "count": 38,
   "status": "fresh",
-  "lastSuccess": "2026-12-10T18:11:45.754Z",
+  "lastSuccess": "2026-12-11T18:41:24.394Z",
   "error": null
  },
  {
   "source": "BidX1",
-  "count": 3,
+  "count": 5,
   "status": "fresh",
-  "lastSuccess": "2026-12-10T18:11:45.754Z",
+  "lastSuccess": "2026-12-11T18:41:24.394Z",
+  "error": null
+ },
+ {
+  "source": "FOX Realty",
+  "count": 4583,
+  "status": "fresh",
+  "lastSuccess": "2026-12-11T18:41:24.394Z",
+  "error": null
+ },
+ {
+  "source": "A Place in the Sun",
+  "count": 592,
+  "status": "fresh",
+  "lastSuccess": "2026-12-11T18:41:24.394Z",
   "error": null
  },
  {
   "source": "Kadis Estates",
-  "count": 4946,
+  "count": 4967,
   "status": "fresh",
-  "lastSuccess": "2026-12-10T18:11:45.754Z",
+  "lastSuccess": "2026-12-11T18:41:24.394Z",
+  "error": null
+ },
+ {
+  "source": "DOM real estate",
+  "count": 14083,
+  "status": "fresh",
+  "lastSuccess": "2026-12-11T18:41:24.394Z",
   "error": null
  },
  {
   "source": "Pafilia",
-  "count": 9,
+  "count": 10,
   "status": "fresh",
-  "lastSuccess": "2026-12-10T18:11:45.754Z",
+  "lastSuccess": "2026-12-11T18:41:24.394Z",
   "error": null
+ },
+ {
+  "source": "Cyprus-Real.Estate",
+  "count": 17862,
+  "status": "fresh",
+  "lastSuccess": "2026-12-11T18:41:24.394Z",
+  "error": null
+ },
+ {
+  "source": "Cyprus Estate Agency",
+  "count": 54,
+  "status": "fresh",
+  "lastSuccess": "2026-12-11T18:41:24.394Z",
+  "error": null
+ },
+ {
+  "source": "Galaxia Estates",
+  "count": 1909,
+  "status": "fresh",
+  "lastSuccess": "2026-12-11T18:41:24.394Z",
+  "error": null
+ },
+ {
+  "source": "Gordian",
+  "count": 33,
+  "status": "fresh",
+  "lastSuccess": "2026-12-11T18:41:24.394Z",
+  "error": null
+ },
+ {
+  "source": "Altia",
+  "count": 33,
+  "status": "fresh",
+  "lastSuccess": "2026-12-11T18:41:24.394Z",
+  "error": null
+ },
+ {
+  "source": "Giovani Homes",
+  "count": 46,
+  "status": "carried",
+  "lastSuccess": "2026-12-11T09:07:35.327Z",
+  "error": "returned no listings"
  },
  {
   "source": "Kazo Real Estate",
   "count": 1015,
-  "status": "fresh",
+  "status": "carried",
   "lastSuccess": "2026-12-10T18:11:45.754Z",
-  "error": null
+  "error": "shrink guard: scraped 31 < 40% of previous 1015; kept previous rows"
  },
  {
   "source": "Cyprus Properties",
   "count": 422,
-  "status": "fresh",
+  "status": "carried",
   "lastSuccess": "2026-12-10T18:11:45.754Z",
-  "error": null
+  "error": "returned no listings"
  },
  {
   "source": "NCH Real Estate",
@@ -70,59 +119,17 @@
   "error": null
  },
  {
-  "source": "DOM real estate",
-  "count": 4196,
-  "status": "fresh",
-  "lastSuccess": "2026-12-10T18:11:45.754Z",
-  "error": null
- },
- {
-  "source": "FOX Realty",
-  "count": 1308,
-  "status": "fresh",
-  "lastSuccess": "2026-12-10T18:11:45.754Z",
-  "error": null
- },
- {
-  "source": "A Place in the Sun",
-  "count": 591,
-  "status": "fresh",
-  "lastSuccess": "2026-12-10T18:11:45.754Z",
-  "error": null
- },
- {
-  "source": "Cyprus-Real.Estate",
-  "count": 4589,
-  "status": "fresh",
-  "lastSuccess": "2026-12-10T18:11:45.754Z",
-  "error": null
- },
- {
-  "source": "Galaxia Estates",
-  "count": 675,
-  "status": "fresh",
-  "lastSuccess": "2026-12-10T18:11:45.754Z",
-  "error": null
- },
- {
-  "source": "Gordian",
-  "count": 12,
-  "status": "fresh",
-  "lastSuccess": "2026-12-10T18:11:45.754Z",
-  "error": null
- },
- {
-  "source": "Altia",
-  "count": 6,
-  "status": "fresh",
-  "lastSuccess": "2026-12-10T18:11:45.754Z",
-  "error": null
- },
- {
-  "source": "Cyprus Estate Agency",
+  "source": "Danos",
   "count": 24,
   "status": "carried",
-  "lastSuccess": "2026-12-09T22:45:32.159Z",
+  "lastSuccess": "2026-12-11T09:07:35.327Z",
+  "error": "returned no listings"
+ },
+ {
+  "source": "EstateBud-WP agencies",
+  "count": 0,
+  "status": "failed",
+  "lastSuccess": null,
   "error": "returned no listings"
  }
 ]
