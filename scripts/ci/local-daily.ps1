@@ -33,10 +33,16 @@ $env:ONLY = 'Giovani Homes,Danos'
 Run { npm run scrape:flats }
 Remove-Item Env:ONLY
 
+# New ads only: swap a drawing or map shown first for a real photo of the same ad.
+$audit = Join-Path $env:USERPROFILE '.house-photo-audit.jsonl'
+Run { node scripts/audit-photos.mjs $audit }
+Run { node scripts/replace-drawings.mjs $audit }
+
 Run { npm run build:homes }
 if ($LASTEXITCODE -ne 0) { Log 'build failed, nothing pushed'; exit 1 }
 Run { npm run build:plots }
 Run { git add src/data }
+if (Test-Path public/ad-photos) { Run { git add public/ad-photos } }
 git diff --cached --quiet
 if ($LASTEXITCODE -eq 0) { Log 'No change.'; exit 0 }
 Run { git commit -m 'chore: daily laptop refresh (dev)' }

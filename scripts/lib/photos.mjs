@@ -33,8 +33,12 @@ const clean = (u) => {
   return s[0] === '/' && !existsSync(path.join(root, 'public', s)) ? null : s;
 };
 
+// Set by replace-drawings.mjs. Holds only while the ad still leads with the same
+// drawing; if the agency changes its first picture, theirs is shown again.
+const better = (l) => { const f = found[l.link]; return f?.replaces && f.replaces === l.image ? clean(f.image) : null; };
+
 export const photoFor = (l) =>
-  clean(l.image) ?? clean(l.source === 'eAuction Cyprus' ? auction[l.ref] : null) ?? clean(found[l.link]?.image);
+  better(l) ?? clean(l.image) ?? clean(l.source === 'eAuction Cyprus' ? auction[l.ref] : null) ?? clean(found[l.link]?.image);
 
 export function isPastAuction(l) {
   const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(l.auctionDate || '');
