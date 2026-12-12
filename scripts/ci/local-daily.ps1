@@ -37,6 +37,8 @@ Remove-Item Env:ONLY
 $audit = Join-Path $env:USERPROFILE '.house-photo-audit.jsonl'
 Run { node scripts/audit-photos.mjs $audit }
 Run { node scripts/replace-drawings.mjs $audit }
+# Auction files the user saved in Documents\Auction photo drop.
+Run { node scripts/auction-drop.mjs }
 
 Run { npm run build:homes }
 if ($LASTEXITCODE -ne 0) { Log 'build failed, nothing pushed'; exit 1 }

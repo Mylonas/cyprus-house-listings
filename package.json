@@ -38,7 +38,8 @@
     "build:homes": "node scripts/build-homes-page.mjs",
     "dev": "npx serve public",
     "check:encoding": "node scripts/check-encoding.mjs",
-    "prepare": "git config core.hooksPath .githooks || true"
+    "prepare": "git config core.hooksPath .githooks || true",
+    "auction:drop": "node scripts/auction-drop.mjs"
   },
   "dependencies": {
     "pdfjs-dist": "^6.2.108",
