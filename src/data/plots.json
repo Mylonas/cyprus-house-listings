@@ -242526,30 +242526,6 @@
  },
  {
   "source": "Kazo Real Estate",
-  "title": "Residential Field in Pissouri, Limassol",
-  "price": 527000,
-  "priceDisplay": "€527,000",
-  "location": "Limassol",
-  "district": "Limassol",
-  "image": "https://estbd.io/1:0e5c2d14/33811/thumb/6b1bb8ccc60dd.jpg",
-  "images": [
-   "https://estbd.io/1:0e5c2d14/33811/thumb/6b1bb8ccc60dd.jpg"
-  ],
-  "link": "https://kazo.com.cy/properties/residential-field-in-pissouri-limassol-33811",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "33811",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 7693,
-  "plotType": "Residential",
-  "zone": null
- },
- {
-  "source": "Kazo Real Estate",
   "title": "Large Residential Land in Doros (7239 m2)",
   "price": 550000,
   "priceDisplay": "€550,000",
@@ -243290,30 +243266,6 @@
   "houseSqm": null,
   "plotSqm": 40952,
   "plotType": "Agricultural",
-  "zone": null
- },
- {
-  "source": "Kazo Real Estate",
-  "title": "Touristic Zoned Field in Pissouri, Limassol",
-  "price": 1150000,
-  "priceDisplay": "€1,150,000",
-  "location": "Limassol",
-  "district": "Limassol",
-  "image": "https://estbd.io/1:0e5c2d14/23320/thumb/6b1bb8cc80339.jpg",
-  "images": [
-   "https://estbd.io/1:0e5c2d14/23320/thumb/6b1bb8cc80339.jpg"
-  ],
-  "link": "https://kazo.com.cy/properties/touristic-zoned-field-in-pissouri-limassol-23320",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "23320",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 46489,
-  "plotType": "Tourist",
   "zone": null
  },
  {
