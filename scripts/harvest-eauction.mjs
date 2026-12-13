@@ -24,9 +24,9 @@
  * under public/eauction-photos/.
  *
  * Access: the site sits behind Imperva. The ad list comes from the unprotected
- * XHR endpoint; the detail pages and attachments do not, so a stealth browser
- * clears the challenge once and every download is made same-origin from that
- * cleared page. Deliberately serial and slow — parallel workers are what
+ * XHR endpoint; the detail pages and attachments are behind a bot check that a
+ * plain browser may not pass. Nothing is disguised: if the check refuses us,
+ * those ads simply keep no photo (the user's drop folder covers them). Deliberately serial and slow — parallel workers are what
  * triggered an Imperva IP block the last time.
  *
  * Env:
@@ -41,8 +41,7 @@
  *   EAUCTION_DELAY_MS       pause between ads (default 3000; see the constant)
  *   EAUCTION_CODES          comma-separated auction codes to harvest (repair/debug)
  */
-import { chromium } from 'playwright-extra';
-import stealth from 'puppeteer-extra-plugin-stealth';
+import { chromium } from 'playwright';
 import { getDocument, OPS } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import sharp from 'sharp';
 import { createHash } from 'node:crypto';
@@ -52,8 +51,6 @@ import path from 'node:path';
 import { readDocument } from './lib/documents.mjs';
 import { extractFacts, mergeFacts } from './lib/property-facts.mjs';
 import { listAds, SUBTYPES, BIDDABLE_STATUSES, BASE } from './lib/eauction-list.mjs';
-
-chromium.use(stealth());
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
