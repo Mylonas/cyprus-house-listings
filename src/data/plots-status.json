@@ -1,9 +1,58 @@
 [
  {
-  "source": "Danos",
-  "count": 72,
+  "source": "Kadis Estates",
+  "count": 1427,
   "status": "fresh",
-  "lastSuccess": "2026-12-14T09:04:47.923Z",
+  "lastSuccess": "2026-12-14T17:24:33.760Z",
+  "error": null
+ },
+ {
+  "source": "Kazo Real Estate",
+  "count": 785,
+  "status": "fresh",
+  "lastSuccess": "2026-12-14T17:24:33.760Z",
+  "error": null
+ },
+ {
+  "source": "Cyprus Properties",
+  "count": 1334,
+  "status": "fresh",
+  "lastSuccess": "2026-12-14T17:24:33.760Z",
+  "error": null
+ },
+ {
+  "source": "NCH Real Estate",
+  "count": 308,
+  "status": "fresh",
+  "lastSuccess": "2026-12-14T17:24:33.760Z",
+  "error": null
+ },
+ {
+  "source": "Cyprus Estate Agency",
+  "count": 91,
+  "status": "fresh",
+  "lastSuccess": "2026-12-14T17:24:33.760Z",
+  "error": null
+ },
+ {
+  "source": "Galaxia Estates",
+  "count": 706,
+  "status": "fresh",
+  "lastSuccess": "2026-12-14T17:24:33.760Z",
+  "error": null
+ },
+ {
+  "source": "Gordian",
+  "count": 274,
+  "status": "fresh",
+  "lastSuccess": "2026-12-14T17:24:33.760Z",
+  "error": null
+ },
+ {
+  "source": "Altia",
+  "count": 240,
+  "status": "fresh",
+  "lastSuccess": "2026-12-14T17:24:33.760Z",
   "error": null
  },
  {
@@ -21,59 +70,10 @@
   "error": "returned no listings"
  },
  {
-  "source": "Kadis Estates",
-  "count": 1041,
-  "status": "fresh",
-  "lastSuccess": "2026-12-13T15:49:20.825Z",
-  "error": null
- },
- {
-  "source": "Kazo Real Estate",
-  "count": 405,
-  "status": "fresh",
-  "lastSuccess": "2026-12-13T15:49:20.825Z",
-  "error": null
- },
- {
-  "source": "Cyprus Properties",
-  "count": 958,
-  "status": "fresh",
-  "lastSuccess": "2026-12-13T15:49:20.825Z",
-  "error": null
- },
- {
-  "source": "NCH Real Estate",
-  "count": 96,
+  "source": "Danos",
+  "count": 60,
   "status": "carried",
-  "lastSuccess": "2026-12-13T15:49:20.825Z",
-  "error": null
- },
- {
-  "source": "Cyprus Estate Agency",
-  "count": 69,
-  "status": "fresh",
-  "lastSuccess": "2026-12-13T15:49:20.825Z",
-  "error": null
- },
- {
-  "source": "Galaxia Estates",
-  "count": 650,
-  "status": "fresh",
-  "lastSuccess": "2026-12-13T15:49:20.825Z",
-  "error": null
- },
- {
-  "source": "Gordian",
-  "count": 8,
-  "status": "fresh",
-  "lastSuccess": "2026-12-13T15:49:20.825Z",
-  "error": null
- },
- {
-  "source": "Altia",
-  "count": 77,
-  "status": "fresh",
-  "lastSuccess": "2026-12-13T15:49:20.825Z",
-  "error": null
+  "lastSuccess": "2026-12-14T09:04:47.923Z",
+  "error": "returned no listings"
  }
 ]
