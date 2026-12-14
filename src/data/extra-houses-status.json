@@ -1,5 +1,12 @@
 [
  {
+  "source": "Danos",
+  "count": 18,
+  "status": "fresh",
+  "lastSuccess": "2026-12-14T09:07:41.485Z",
+  "error": null
+ },
+ {
   "source": "Cyprus Estate Agency",
   "count": 60,
   "status": "fresh",
@@ -8,7 +15,7 @@
  },
  {
   "source": "Galaxia Estates",
-  "count": 832,
+  "count": 812,
   "status": "fresh",
   "lastSuccess": "2026-12-13T16:37:51.312Z",
   "error": null
@@ -22,16 +29,9 @@
  },
  {
   "source": "Altia",
-  "count": 23,
+  "count": 20,
   "status": "fresh",
   "lastSuccess": "2026-12-13T16:37:51.312Z",
   "error": null
- },
- {
-  "source": "Danos",
-  "count": 18,
-  "status": "carried",
-  "lastSuccess": "2026-12-13T09:05:51.124Z",
-  "error": "returned no listings"
  }
 ]
