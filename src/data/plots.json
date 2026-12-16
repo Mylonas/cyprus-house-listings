@@ -230159,6 +230159,30 @@
  },
  {
   "source": "Cyprus Properties",
+  "title": "35% Building Density Residential Building Plot in Oroklini, Larnaca",
+  "price": 205000,
+  "priceDisplay": "€205,000",
+  "location": "Cyprus",
+  "district": "Larnaca",
+  "image": "https://estbd.io/1:8ff481ee/44152/thumb/6b2244bf3abfe.jpg",
+  "images": [
+   "https://estbd.io/1:8ff481ee/44152/thumb/6b2244bf3abfe.jpg"
+  ],
+  "link": "https://www.cyprusproperties.com.cy/property/44152",
+  "beds": null,
+  "baths": null,
+  "posted": null,
+  "postedTs": null,
+  "buildYear": null,
+  "ref": "44152",
+  "kind": "plot",
+  "houseSqm": null,
+  "plotSqm": 829,
+  "plotType": "Residential",
+  "zone": null
+ },
+ {
+  "source": "Cyprus Properties",
   "title": "Field - Agios Theodoros, Larnaca",
   "price": 35000,
   "priceDisplay": "€35,000",
