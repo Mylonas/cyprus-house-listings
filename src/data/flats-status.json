@@ -3,112 +3,105 @@
   "source": "Zyprus",
   "count": 3765,
   "status": "fresh",
-  "lastSuccess": "2026-12-16T14:32:11.854Z",
+  "lastSuccess": "2026-12-17T09:10:26.111Z",
   "error": null
  },
  {
   "source": "Altamira Real Estate",
   "count": 32,
   "status": "fresh",
-  "lastSuccess": "2026-12-16T14:32:11.854Z",
+  "lastSuccess": "2026-12-17T09:10:26.111Z",
   "error": null
  },
  {
   "source": "BidX1",
-  "count": 7,
+  "count": 10,
   "status": "fresh",
-  "lastSuccess": "2026-12-16T14:32:11.854Z",
+  "lastSuccess": "2026-12-17T09:10:26.111Z",
   "error": null
  },
  {
   "source": "FOX Realty",
-  "count": 4578,
+  "count": 4584,
   "status": "fresh",
-  "lastSuccess": "2026-12-16T14:32:11.854Z",
-  "error": null
- },
- {
-  "source": "A Place in the Sun",
-  "count": 592,
-  "status": "fresh",
-  "lastSuccess": "2026-12-16T14:32:11.854Z",
+  "lastSuccess": "2026-12-17T09:10:26.111Z",
   "error": null
  },
  {
   "source": "Kadis Estates",
-  "count": 4983,
+  "count": 4988,
   "status": "fresh",
-  "lastSuccess": "2026-12-16T14:32:11.854Z",
+  "lastSuccess": "2026-12-17T09:10:26.111Z",
   "error": null
  },
  {
   "source": "Kazo Real Estate",
-  "count": 2562,
+  "count": 2551,
   "status": "fresh",
-  "lastSuccess": "2026-12-16T14:32:11.854Z",
+  "lastSuccess": "2026-12-17T09:10:26.111Z",
   "error": null
  },
  {
   "source": "Cyprus Properties",
-  "count": 1338,
+  "count": 1337,
   "status": "fresh",
-  "lastSuccess": "2026-12-16T14:32:11.854Z",
+  "lastSuccess": "2026-12-17T09:10:26.111Z",
   "error": null
  },
  {
   "source": "NCH Real Estate",
-  "count": 1362,
+  "count": 1367,
   "status": "fresh",
-  "lastSuccess": "2026-12-16T14:32:11.854Z",
+  "lastSuccess": "2026-12-17T09:10:26.111Z",
   "error": null
  },
  {
   "source": "DOM real estate",
-  "count": 14062,
+  "count": 9696,
   "status": "fresh",
-  "lastSuccess": "2026-12-16T14:32:11.854Z",
+  "lastSuccess": "2026-12-17T09:10:26.111Z",
   "error": null
  },
  {
   "source": "Pafilia",
   "count": 10,
   "status": "fresh",
-  "lastSuccess": "2026-12-16T14:32:11.854Z",
+  "lastSuccess": "2026-12-17T09:10:26.111Z",
   "error": null
  },
  {
   "source": "Cyprus-Real.Estate",
-  "count": 18055,
+  "count": 18052,
   "status": "fresh",
-  "lastSuccess": "2026-12-16T14:32:11.854Z",
+  "lastSuccess": "2026-12-17T09:10:26.111Z",
   "error": null
  },
  {
   "source": "Cyprus Estate Agency",
   "count": 54,
   "status": "fresh",
-  "lastSuccess": "2026-12-16T14:32:11.854Z",
+  "lastSuccess": "2026-12-17T09:10:26.111Z",
   "error": null
  },
  {
   "source": "Galaxia Estates",
   "count": 1915,
   "status": "fresh",
-  "lastSuccess": "2026-12-16T14:32:11.854Z",
+  "lastSuccess": "2026-12-17T09:10:26.111Z",
   "error": null
  },
  {
   "source": "Gordian",
   "count": 33,
   "status": "fresh",
-  "lastSuccess": "2026-12-16T14:32:11.854Z",
+  "lastSuccess": "2026-12-17T09:10:26.111Z",
   "error": null
  },
  {
   "source": "Altia",
   "count": 36,
   "status": "fresh",
-  "lastSuccess": "2026-12-16T14:32:11.854Z",
+  "lastSuccess": "2026-12-17T09:10:26.111Z",
   "error": null
  },
  {
@@ -119,8 +112,15 @@
   "error": "returned no listings"
  },
  {
+  "source": "A Place in the Sun",
+  "count": 592,
+  "status": "carried",
+  "lastSuccess": "2026-12-16T14:32:11.854Z",
+  "error": "returned no listings"
+ },
+ {
   "source": "Danos",
-  "count": 26,
+  "count": 25,
   "status": "carried",
   "lastSuccess": "2026-12-16T09:08:16.674Z",
   "error": "returned no listings"

@@ -244785,6 +244785,30 @@
  },
  {
   "source": "Kazo Real Estate",
+  "title": "Prime Perivolia Development Land, Residential & Tourist",
+  "price": 5350000,
+  "priceDisplay": "€5,350,000",
+  "location": "Larnaca",
+  "district": "Larnaca",
+  "image": "https://estbd.io/1:0e5c2d14/32847/thumb/6aa150d66d201.jpg",
+  "images": [
+   "https://estbd.io/1:0e5c2d14/32847/thumb/6aa150d66d201.jpg"
+  ],
+  "link": "https://kazo.com.cy/properties/prime-perivolia-development-land-residential---tourist-32847",
+  "beds": null,
+  "baths": null,
+  "posted": null,
+  "postedTs": null,
+  "buildYear": null,
+  "ref": "32847",
+  "kind": "plot",
+  "houseSqm": null,
+  "plotSqm": 70662,
+  "plotType": "Residential",
+  "zone": null
+ },
+ {
+  "source": "Kazo Real Estate",
   "title": "Land in Asomatos with planning permit for plot division",
   "price": 5500000,
   "priceDisplay": "€5,500,000",
@@ -245356,30 +245380,6 @@
   "kind": "plot",
   "houseSqm": null,
   "plotSqm": 5352,
-  "plotType": null,
-  "zone": null
- },
- {
-  "source": "Cyprus Properties",
-  "title": "Field - Peristerona, Paphos",
-  "price": 76000,
-  "priceDisplay": "€76,000",
-  "location": "Cyprus",
-  "district": "Paphos",
-  "image": "https://estbd.io/1:8ff481ee/44127/thumb/6b1aa639e3c08.jpg",
-  "images": [
-   "https://estbd.io/1:8ff481ee/44127/thumb/6b1aa639e3c08.jpg"
-  ],
-  "link": "https://www.cyprusproperties.com.cy/property/44127",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "44127",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": null,
   "plotType": null,
   "zone": null
  },
@@ -246705,30 +246705,6 @@
  },
  {
   "source": "Cyprus Properties",
-  "title": "Field - Tsada, Paphos",
-  "price": 75000,
-  "priceDisplay": "€75,000",
-  "location": "Cyprus",
-  "district": "Paphos",
-  "image": "https://estbd.io/1:8ff481ee/43536/thumb/6ad83c854f45b.jpg",
-  "images": [
-   "https://estbd.io/1:8ff481ee/43536/thumb/6ad83c854f45b.jpg"
-  ],
-  "link": "https://www.cyprusproperties.com.cy/property/43536",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "43536",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 10703,
-  "plotType": null,
-  "zone": null
- },
- {
-  "source": "Cyprus Properties",
   "title": "6% Building Density Agricultural Field in Maroni, Larnaca",
   "price": 240000,
   "priceDisplay": "€240,000",
@@ -247905,30 +247881,6 @@
  },
  {
   "source": "Cyprus Properties",
-  "title": "Field - Ergates, Nicosia",
-  "price": 60000,
-  "priceDisplay": "€60,000",
-  "location": "Cyprus",
-  "district": "Nicosia",
-  "image": "https://estbd.io/1:8ff481ee/42978/thumb/6a9794f008c08.jpg",
-  "images": [
-   "https://estbd.io/1:8ff481ee/42978/thumb/6a9794f008c08.jpg"
-  ],
-  "link": "https://www.cyprusproperties.com.cy/property/42978",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "42978",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 5398,
-  "plotType": null,
-  "zone": null
- },
- {
-  "source": "Cyprus Properties",
   "title": "Field - Alona, Nicosia",
   "price": 145000,
   "priceDisplay": "€145,000",
@@ -248285,30 +248237,6 @@
   "houseSqm": null,
   "plotSqm": 2193,
   "plotType": "Tourist",
-  "zone": null
- },
- {
-  "source": "Cyprus Properties",
-  "title": "Field - Frenaros, Famagusta",
-  "price": 89000,
-  "priceDisplay": "€89,000",
-  "location": "Cyprus",
-  "district": "Famagusta",
-  "image": "https://estbd.io/1:8ff481ee/42754/thumb/6a73308b3faf0.jpg",
-  "images": [
-   "https://estbd.io/1:8ff481ee/42754/thumb/6a73308b3faf0.jpg"
-  ],
-  "link": "https://www.cyprusproperties.com.cy/property/42754",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "42754",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 3939,
-  "plotType": null,
   "zone": null
  },
  {
@@ -253611,30 +253539,6 @@
   "houseSqm": null,
   "plotSqm": 639,
   "plotType": "Residential",
-  "zone": null
- },
- {
-  "source": "Cyprus Properties",
-  "title": "Field - Klirou Nicosia",
-  "price": 32000,
-  "priceDisplay": "€32,000",
-  "location": "Cyprus",
-  "district": "Nicosia",
-  "image": "https://estbd.io/1:8ff481ee/38961/thumb/68f8da661e6d4.jpg",
-  "images": [
-   "https://estbd.io/1:8ff481ee/38961/thumb/68f8da661e6d4.jpg"
-  ],
-  "link": "https://www.cyprusproperties.com.cy/property/38961",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "38961",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 744,
-  "plotType": null,
   "zone": null
  },
  {
