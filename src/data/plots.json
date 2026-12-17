@@ -210084,6 +210084,32 @@
  {
   "source": "Kadis Estates",
   "kind": "plot",
+  "title": "Development Land in Ormidia, Larnaca",
+  "price": 2500000,
+  "priceDisplay": "€2,500,000",
+  "location": "Larnaca, Ormidia",
+  "district": "Larnaca",
+  "image": "https://estbd.io/1:3cc426e5/23498/thumb/6b23f77782289.jpg",
+  "images": [
+   "https://estbd.io/1:3cc426e5/23498/thumb/6b23f77782289.jpg",
+   "https://estbd.io/1:3cc426e5/23498/thumb/6b23f7778e83a.jpg",
+   "https://estbd.io/1:3cc426e5/23498/thumb/6b23f77795b75.jpg"
+  ],
+  "link": "https://kadis.com.cy/property-23498/development-land-in-ormidia-larnaca",
+  "houseSqm": null,
+  "plotSqm": 29330,
+  "plotType": null,
+  "zone": null,
+  "beds": null,
+  "baths": null,
+  "posted": null,
+  "postedTs": null,
+  "buildYear": null,
+  "ref": "23498"
+ },
+ {
+  "source": "Kadis Estates",
+  "kind": "plot",
   "title": "Two Residential Plots in Monagrouli",
   "price": 268000,
   "priceDisplay": "€268,000",
@@ -220129,54 +220155,6 @@
   "ref": "11742"
  },
  {
-  "source": "Kadis Estates",
-  "kind": "plot",
-  "title": "Residential Land in Kornos, Supermarket Galaxy area",
-  "price": null,
-  "priceDisplay": null,
-  "location": "Larnaca, Kornos",
-  "district": "Larnaca",
-  "image": "https://estbd.io/1:3cc426e5/11571/thumb/68089f65aecc1.jpg",
-  "images": [
-   "https://estbd.io/1:3cc426e5/11571/thumb/68089f65aecc1.jpg"
-  ],
-  "link": "https://kadis.com.cy/property-11571/residential-land-in-kornos-supermarket-galaxy-area",
-  "houseSqm": null,
-  "plotSqm": 2527,
-  "plotType": "Residential",
-  "zone": null,
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "11571"
- },
- {
-  "source": "Kadis Estates",
-  "kind": "plot",
-  "title": "Residential Land in Pera Chorio/Nisou, Vasilika area",
-  "price": null,
-  "priceDisplay": null,
-  "location": "Nicosia, Pera Chorio / Nisou",
-  "district": "Nicosia",
-  "image": "https://estbd.io/1:3cc426e5/11567/thumb/68089403350fc.jpg",
-  "images": [
-   "https://estbd.io/1:3cc426e5/11567/thumb/68089403350fc.jpg"
-  ],
-  "link": "https://kadis.com.cy/property-11567/residential-land-in-pera-chorionisou-vasilika-area",
-  "houseSqm": null,
-  "plotSqm": 3754,
-  "plotType": "Residential",
-  "zone": null,
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "11567"
- },
- {
   "source": "Kazo Real Estate",
   "title": "(Share) Agricultural Field in Vavatsinia, Larnaca",
   "price": 2000,
@@ -227018,6 +226996,30 @@
  },
  {
   "source": "Kazo Real Estate",
+  "title": "Expansive Agricultural Field in Pyrgos",
+  "price": 370000,
+  "priceDisplay": "€370,000",
+  "location": "Limassol",
+  "district": "Limassol",
+  "image": "https://estbd.io/1:0e5c2d14/33989/thumb/6b240a5129ab7.jpg",
+  "images": [
+   "https://estbd.io/1:0e5c2d14/33989/thumb/6b240a5129ab7.jpg"
+  ],
+  "link": "https://kazo.com.cy/properties/expansive-agricultural-field-in-pyrgos-33989",
+  "beds": null,
+  "baths": null,
+  "posted": null,
+  "postedTs": null,
+  "buildYear": null,
+  "ref": "33989",
+  "kind": "plot",
+  "houseSqm": null,
+  "plotSqm": 13961,
+  "plotType": "Agricultural",
+  "zone": null
+ },
+ {
+  "source": "Kazo Real Estate",
   "title": "Large Agricultural Field in Foinikaria",
   "price": 380000,
   "priceDisplay": "€380,000",
@@ -227230,6 +227232,30 @@
   "houseSqm": null,
   "plotSqm": 5128,
   "plotType": "Residential",
+  "zone": null
+ },
+ {
+  "source": "Kazo Real Estate",
+  "title": "Expansive Agricultural Field in Peaceful Apesia",
+  "price": 410000,
+  "priceDisplay": "€410,000",
+  "location": "Limassol",
+  "district": "Limassol",
+  "image": "https://estbd.io/1:0e5c2d14/33988/thumb/6b2408af3f8b0.jpg",
+  "images": [
+   "https://estbd.io/1:0e5c2d14/33988/thumb/6b2408af3f8b0.jpg"
+  ],
+  "link": "https://kazo.com.cy/properties/expansive-agricultural-field-in-peaceful-apesia-33988",
+  "beds": null,
+  "baths": null,
+  "posted": null,
+  "postedTs": null,
+  "buildYear": null,
+  "ref": "33988",
+  "kind": "plot",
+  "houseSqm": null,
+  "plotSqm": 30685,
+  "plotType": "Agricultural",
   "zone": null
  },
  {
@@ -227738,30 +227764,6 @@
  },
  {
   "source": "Kazo Real Estate",
-  "title": "Residential Development Land in Latsia, Nicosia",
-  "price": 645000,
-  "priceDisplay": "€645,000",
-  "location": "Nicosia",
-  "district": "Nicosia",
-  "image": "https://estbd.io/1:0e5c2d14/30176/thumb/6b17702ac594e.jpg",
-  "images": [
-   "https://estbd.io/1:0e5c2d14/30176/thumb/6b17702ac594e.jpg"
-  ],
-  "link": "https://kazo.com.cy/properties/residential-development-land-in-latsia-nicosia-30176",
-  "beds": null,
-  "baths": null,
-  "posted": null,
-  "postedTs": null,
-  "buildYear": null,
-  "ref": "30176",
-  "kind": "plot",
-  "houseSqm": null,
-  "plotSqm": 6136,
-  "plotType": "Residential",
-  "zone": null
- },
- {
-  "source": "Kazo Real Estate",
   "title": "(Share) Investment Opportunity in a Residential field in Pyla, Larnaca",
   "price": 650000,
   "priceDisplay": "€650,000",
@@ -227829,6 +227831,30 @@
   "kind": "plot",
   "houseSqm": null,
   "plotSqm": 194,
+  "plotType": "Residential",
+  "zone": null
+ },
+ {
+  "source": "Kazo Real Estate",
+  "title": "Residential Development Land in Latsia, Nicosia",
+  "price": 705000,
+  "priceDisplay": "€705,000",
+  "location": "Nicosia",
+  "district": "Nicosia",
+  "image": "https://estbd.io/1:0e5c2d14/30176/thumb/6b17702ac594e.jpg",
+  "images": [
+   "https://estbd.io/1:0e5c2d14/30176/thumb/6b17702ac594e.jpg"
+  ],
+  "link": "https://kazo.com.cy/properties/residential-development-land-in-latsia-nicosia-30176",
+  "beds": null,
+  "baths": null,
+  "posted": null,
+  "postedTs": null,
+  "buildYear": null,
+  "ref": "30176",
+  "kind": "plot",
+  "houseSqm": null,
+  "plotSqm": 6136,
   "plotType": "Residential",
   "zone": null
  },
@@ -230206,6 +230232,30 @@
   "houseSqm": null,
   "plotSqm": 17815,
   "plotType": "Commercial",
+  "zone": null
+ },
+ {
+  "source": "Cyprus Properties",
+  "title": "Building Plot in Acropolis",
+  "price": 390000,
+  "priceDisplay": "€390,000",
+  "location": "Cyprus",
+  "district": null,
+  "image": "https://estbd.io/1:8ff481ee/44185/thumb/6b23b7667789d.jpg",
+  "images": [
+   "https://estbd.io/1:8ff481ee/44185/thumb/6b23b7667789d.jpg"
+  ],
+  "link": "https://www.cyprusproperties.com.cy/property/44185",
+  "beds": null,
+  "baths": null,
+  "posted": null,
+  "postedTs": null,
+  "buildYear": null,
+  "ref": "44185",
+  "kind": "plot",
+  "houseSqm": null,
+  "plotSqm": 521,
+  "plotType": null,
   "zone": null
  },
  {
