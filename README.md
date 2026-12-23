@@ -22,7 +22,7 @@ A companion **[Plots & Land](https://cyprus-house-listings.pages.dev/plots.html)
 | **Sortable** | Price (asc/desc), house size, plot size, most recently posted |
 | **Photos where published** | 15,018/15,073 listings (99.6%) include a photo. eAuction Cyprus was the long-standing gap — a bank-foreclosure archive that publishes legal notices rather than listing photos — and the full ad harvest now recovers its images from the PDF and Word attachments themselves |
 | **Fast on a large dataset** | Cards render in chunks as you scroll and the inlined payload carries only the fields the templates read, so both pages open in about a second despite 15k+ listings |
-| **Scheduled refresh** | GitHub Actions re-scrapes all seventeen sources every 6 hours, deduplicates, rebuilds the static page, and deploys to Cloudflare Pages |
+| **Scheduled refresh** | GitHub Actions re-scrapes all seventeen sources once a day (16:00 UTC), deduplicates, rebuilds the static page, and deploys to Cloudflare Pages |
 | **Map view** | Grid/Map toggle on both pages. Only listings with real per-listing coordinates are plotted — Bazaraki publishes them, most sources do not — and the map states its own coverage against the active filter rather than inventing positions from town names |
 | **Buildable allowance** | Where Bazaraki publishes it (~half of plots), each plot card shows the building coefficient and what it comes to in floor area — **Build 90% · 450 m²** — plus maximum coverage. Filter by minimum build %, sort by buildable floor area or price per buildable m² |
 | **Planning zones FAQ** | `public/faq.html` explains what a zone code such as `Η2`, `Κα6` or `Γ3` permits, with the official coefficient/coverage/floors/height figures transcribed from the Department of Town Planning's own legend, plus how many listings carry each code |
@@ -109,7 +109,7 @@ cyprus-house-listings/
 │   └── vendor/                   # Leaflet + markercluster, vendored (no CDN at runtime)
 └── .github/workflows/
     ├── deploy.yml               # Build & deploy public/ to Cloudflare Pages on push to master
-    ├── update-listings.yml      # Cron: every 6 hours — re-scrape, rebuild, commit if changed
+    ├── update-listings.yml      # Cron: daily 16:00 UTC — re-scrape, rebuild, commit if changed
     ├── harvest-eauction.yml     # Cron: Sundays 02:40 UTC — eAuction detail harvest (blocked on CI IPs; see below)
     ├── snapshot-history.yml     # Cron: weekly — records a history/ snapshot and its diff
     └── watchdog.yml             # Cron: every 12h — re-triggers stale scrapes, opens an Issue after ~30h stale
@@ -198,7 +198,7 @@ All workflows that commit back to the repo use `[skip ci]` on their commits to a
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `deploy.yml` | Push to `master` | Deploys `public/` to Cloudflare Pages |
-| `update-listings.yml` | Every 6 hours | Runs all 17 scrapers, dedupes across sources, rebuilds `public/index.html`, `plots.html` and `faq.html`, commits if changed, deploys to Cloudflare Pages |
+| `update-listings.yml` | Daily 16:00 UTC | Runs all 17 scrapers, dedupes across sources, rebuilds `public/index.html`, `plots.html` and `faq.html`, commits if changed, deploys to Cloudflare Pages |
 | `harvest-eauction.yml` | Sundays 02:40 UTC, or dispatch | Harvests every eAuction ad's detail page, documents and photos into the enrichment cache. **A GitHub-hosted runner cannot render eAuction detail pages** (Imperva refuses datacenter IPs), so the job warns and skips the commit rather than failing weekly or writing an empty cache; the real refresh is `npm run harvest:eauction` from the laptop. Kept scheduled so it resumes by itself if the block lifts |
 | `snapshot-history.yml` | Weekly, Mon 05:30 UTC | Records `history/<date>/` and its diff against the previous snapshot, commits if changed |
 | `watchdog.yml` | Every 12 hours | Checks `src/data/listings.json` freshness; re-triggers `update-listings.yml` if stale; opens a GitHub Issue if still stale after ~30h |
@@ -328,7 +328,7 @@ these two scrapers back to `fetch()`**, it will look cleaner and return 403s.
 
 What this means in practice:
 
-- The 6-hourly CI refresh covers 15 of the 17 sources and always will.
+- The daily CI refresh covers 15 of the 17 sources and always will.
 - **`scrape-all.mjs` and `scrape-plots.mjs` carry over any source that scraped
   nothing**, rather than rewriting the file without it. This is what makes the
   laptop refresh stick: without it the next CI run silently deleted the work,
