@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { embed, inject } from './lib/payload.mjs';
 import { normalise, zoneCodes } from './lib/zones.mjs';
+import { houseRules, plotRules } from './lib/page-rules.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -31,8 +32,12 @@ const official = new Set(ref.zones.map(z => normalise(z.code)));
 const codesIn = raw =>
   new Set([...zoneCodes(raw)].filter(c => official.has(normalise(c))));
 
-const rows = ['src/data/plots.json', 'src/data/listings.json']
-  .flatMap(f => JSON.parse(readFileSync(path.join(root, f), 'utf-8')));
+// Count only what the listing pages show.
+const read = f => JSON.parse(readFileSync(path.join(root, f), 'utf-8'));
+const rows = [
+  ...plotRules(read('src/data/plots.json')).kept,
+  ...houseRules(read('src/data/listings.json')).kept,
+];
 
 const counts = {};
 let withZone = 0, matched = 0;

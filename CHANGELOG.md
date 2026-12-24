@@ -4,6 +4,12 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ## [Unreleased]
 
+### Fixed
+- **Passed eAuction sales are no longer shown.** Both listing pages now leave out lots whose auction date is over; upcoming ones, and rows with no auction date, stay.
+- **Flats are off the houses page.** Titles saying apartment, flat, studio or penthouse are left out unless they also name a house or villa.
+- **Areas 100 times too big.** The EstateBud scraper (Kazo) no longer strips the decimal point (`86.70 m2` had become 8,670). Until the next scrape, the houses page blanks sizes that are not believable.
+- **Impossible values.** Build years outside 1800 to six years ahead are blanked, and plots priced at €100M or more are left out. The rules live in `scripts/lib/page-rules.mjs`; `src/data/*.json` is unchanged, and the FAQ counts only what the pages show.
+
 ### Added
 - **Buildable allowance on plots — how much you may actually build, not just how big the parcel is.** Bazaraki publishes `attrs__density` and `attrs__coverage` for the specific parcel on roughly half its plots, and the scraper was throwing both away. Cards now carry a **Build 90% · 450 m²** chip (the coefficient, and what it comes to against this plot's area) and a **Cover 50%** chip; there is a **Min build %** filter, and two sorts that use it: *buildable floor area, largest first* (`plotSqm × density`) and *price per buildable m², low to high*. The second is closer to what a developer pays per sellable square metre than price per plot m² is, and the first is the honest comparator between a big plot in a restrictive zone and a small one in a permissive zone — price per plot m² gets that backwards.
 - Like every other planning field here the values are free text, arriving in every notation the trade uses for one quantity: `60`, `60%`, `0.5`, `0,50:1`, `1,40:1`, `90% (Μέγιστο Εμβαδό: 468,9 τ.μ.)`. `buildingPercent()` in `lib/zones.mjs` normalises them to a percent. The one judgement call: a bare number below 5 is read as a ratio (`0.1` is Γ3's 0,10:1 — 10%) and 5 or above as an already-stated percentage, which is unambiguous because no Cyprus zone states a bare ratio between 5 and 500. Coverage above 100% is rejected as a parse artefact.

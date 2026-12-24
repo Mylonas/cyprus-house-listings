@@ -22,6 +22,7 @@
  */
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
+import { parseArea } from './lib/area.mjs';
 
 const PAGES = Number(process.env.ESTATEBUD_PAGES ?? 250);
 // Per-agency wall-clock cap for the SPA walk (default 12 min, comfortably under
@@ -108,7 +109,7 @@ function parseCard(c, kind, source) {
   const price = priceM ? Number(priceM[1].replace(/[.,]/g, '')) : null;
   // Area is written "93 m²" or "272sqm"/"272 m2" across themes.
   const areaM = txt.match(/([\d.,]+)\s*(?:m²|m2|sqm)/i);
-  const area = areaM ? Math.round(Number(areaM[1].replace(/[.,]/g, ''))) : null;
+  const area = areaM ? parseArea(areaM[1]) : null;
   // Beds/baths: labelled ("3 Beds 2 Baths") on some themes; on others they are
   // two bare integers sitting between the price and the area ("… € 5 5 272sqm").
   let beds = (txt.match(/(\d+)\s*(?:Beds?|bed)/i) || [])[1];

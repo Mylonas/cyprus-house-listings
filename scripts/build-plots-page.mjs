@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { slim, embed, inject } from './lib/payload.mjs';
 import { zoneCodes, wordGroups, groupOf } from './lib/zones.mjs';
+import { plotRules, describe } from './lib/page-rules.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -28,7 +29,7 @@ const FIELDS = [
   'density', 'coverage',
 ];
 
-const listings = JSON.parse(readFileSync(dataPath, 'utf-8'));
+const { kept: listings, left } = plotRules(JSON.parse(readFileSync(dataPath, 'utf-8')));
 const template = readFileSync(templatePath, 'utf-8');
 
 /**
@@ -55,3 +56,4 @@ writeFileSync(outPath, html, 'utf-8');
 const mb = (Buffer.byteLength(html) / 1048576).toFixed(1);
 console.log(`Built public/plots.html with ${listings.length} plots (${mb} MB).`);
 console.log(`  zone filter: ${resolved} of ${withZone} plots with a zone resolved to a code or use.`);
+console.log(`  left out: ${describe(left)}.`);
