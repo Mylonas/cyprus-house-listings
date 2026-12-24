@@ -1,5 +1,12 @@
 [
  {
+  "source": "Danos",
+  "count": 35,
+  "status": "fresh",
+  "lastSuccess": "2026-12-24T18:31:55.424Z",
+  "error": null
+ },
+ {
   "source": "Zyprus",
   "count": 3774,
   "status": "fresh",
@@ -117,12 +124,5 @@
   "status": "fresh",
   "lastSuccess": "2026-12-24T18:20:25.115Z",
   "error": null
- },
- {
-  "source": "Danos",
-  "count": 26,
-  "status": "carried",
-  "lastSuccess": "2026-12-24T16:48:09.934Z",
-  "error": "returned no listings"
  }
 ]

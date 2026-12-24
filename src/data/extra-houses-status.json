@@ -1,5 +1,12 @@
 [
  {
+  "source": "Danos",
+  "count": 18,
+  "status": "fresh",
+  "lastSuccess": "2026-12-24T18:31:55.494Z",
+  "error": null
+ },
+ {
   "source": "Cyprus Estate Agency",
   "count": 60,
   "status": "fresh",
@@ -26,12 +33,5 @@
   "status": "fresh",
   "lastSuccess": "2026-12-24T18:22:04.819Z",
   "error": null
- },
- {
-  "source": "Danos",
-  "count": 18,
-  "status": "carried",
-  "lastSuccess": "2026-12-24T16:48:10.003Z",
-  "error": "returned no listings"
  }
 ]
