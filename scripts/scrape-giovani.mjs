@@ -13,6 +13,7 @@
  *   GIOVANI_CONCURRENCY - parallel detail-page fetches (default 8)
  */
 import { pathToFileURL } from 'node:url';
+import { fetchPage, httpAttempt } from './lib/fetch-page.mjs';
 
 const ORIGIN = 'https://www.giovani.com.cy';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
@@ -28,11 +29,10 @@ const CITY_DISTRICT = {
   Famagusta: 'Famagusta', Larnaca: 'Larnaca', Aradippou: 'Larnaca', Nicosia: 'Nicosia',
 };
 
-async function getJson(url) {
-  const res = await fetch(url, { headers: { 'User-Agent': UA } });
-  if (!res.ok) throw new Error(`${res.status} for ${url}`);
-  return res.json();
-}
+const getJson = (url, page) => fetchPage({
+  source: 'Giovani Homes', page, parse: JSON.parse,
+  attempt: httpAttempt(url, { headers: { 'User-Agent': UA } }),
+});
 
 function parseDetail(html) {
   const block = label =>
@@ -50,16 +50,13 @@ function parseDetail(html) {
 
 export async function scrapeGiovani(kind = 'house') {
   const cityName = {};
-  for (const c of await getJson(`${ORIGIN}/wp-json/wp/v2/property_city?per_page=100`)) {
+  for (const c of await getJson(`${ORIGIN}/wp-json/wp/v2/property_city?per_page=100`, 1)) {
     cityName[c.id] = c.name;
   }
 
   const posts = [];
   for (let page = 1; page <= 20; page++) {
-    let batch;
-    try {
-      batch = await getJson(`${ORIGIN}/wp-json/wp/v2/estate_property?per_page=100&page=${page}&_embed=wp:featuredmedia`);
-    } catch { break; }
+    const batch = await getJson(`${ORIGIN}/wp-json/wp/v2/estate_property?per_page=100&page=${page}&_embed=wp:featuredmedia`, page);
     if (!Array.isArray(batch) || batch.length === 0) break;
     posts.push(...batch);
     if (batch.length < 100) break;

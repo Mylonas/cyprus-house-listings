@@ -14,6 +14,7 @@
  * status term is excluded). Price-on-request units are skipped.
  */
 import { pathToFileURL } from 'node:url';
+import { fetchPage, httpAttempt } from './lib/fetch-page.mjs';
 
 const ORIGIN = 'https://www.pafilia.com';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
@@ -29,26 +30,22 @@ const CITY_DISTRICT = {
   Nicosia: 'Nicosia', Ammochostos: 'Famagusta',
 };
 
-async function getJson(url) {
-  const res = await fetch(url, { headers: { 'User-Agent': UA } });
-  if (!res.ok) throw new Error(`${res.status} for ${url}`);
-  return { json: await res.json(), total: Number(res.headers.get('x-wp-total') || 0) };
-}
+const getJson = (url, page) => fetchPage({
+  source: 'Pafilia', page, parse: JSON.parse,
+  attempt: httpAttempt(url, { headers: { 'User-Agent': UA } }),
+});
 
 export async function scrapePafilia(kind = 'house') {
   // property_city term id -> name, to keep Cyprus stock and derive districts.
   const cityName = {};
-  const { json: cities } = await getJson(`${ORIGIN}/wp-json/wp/v2/property_city?per_page=100`);
+  const cities = await getJson(`${ORIGIN}/wp-json/wp/v2/property_city?per_page=100`, 1);
   for (const c of cities) cityName[c.id] = c.name;
 
   const all = [];
   for (let page = 1; page <= 20; page++) {
-    let batch;
-    try {
-      ({ json: batch } = await getJson(
-        `${ORIGIN}/wp-json/wp/v2/properties?per_page=100&page=${page}&_embed=wp:featuredmedia`,
-      ));
-    } catch { break; } // WP returns 400 past the last page
+    const batch = await getJson(
+      `${ORIGIN}/wp-json/wp/v2/properties?per_page=100&page=${page}&_embed=wp:featuredmedia`, page,
+    ); // null: WP returns 400 past the last page
     if (!Array.isArray(batch) || batch.length === 0) break;
 
     for (const p of batch) {

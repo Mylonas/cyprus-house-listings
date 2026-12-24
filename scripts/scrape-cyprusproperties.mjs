@@ -18,6 +18,7 @@
  *   CYPROP_MAX_PAGES - hard page cap per type (12/page, default 400)
  */
 import { pathToFileURL } from 'node:url';
+import { fetchPage, httpAttempt } from './lib/fetch-page.mjs';
 
 const MAX_PAGES = Number(process.env.CYPROP_MAX_PAGES ?? 400);
 const ORIGIN = 'https://www.cyprusproperties.com.cy';
@@ -80,12 +81,11 @@ async function scrapeType(type, kind) {
   const seen = new Set();
   for (let pg = 1; pg <= MAX_PAGES; pg++) {
     const url = `${ORIGIN}/properties?p=${pg}&searchview=hide&reference=&area_1[]=CY&category=buy&type=${type}&sort=latest`;
-    let fragment;
-    try {
-      const res = await fetch(url, { headers: { 'User-Agent': UA, 'X-Requested-With': 'XMLHttpRequest' } });
-      if (!res.ok) break;
-      fragment = await res.text();
-    } catch { break; }
+    const fragment = await fetchPage({
+      source: `Cyprus Properties (${type})`, page: pg,
+      attempt: httpAttempt(url, { headers: { 'User-Agent': UA, 'X-Requested-With': 'XMLHttpRequest' } }),
+    });
+    if (fragment === null) break;
     const cards = parseCards(fragment, kind);
     if (cards.length === 0) break;
     let added = 0;

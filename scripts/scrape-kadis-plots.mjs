@@ -11,6 +11,7 @@
  */
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
+import { fetchPage, gotoAttempt } from './lib/fetch-page.mjs';
 
 const MAX_PAGES = Number(process.env.KADIS_PLOTS_PAGES ?? 400);
 const LAND_TYPES = ['land', 'plot', 'field', 'agricultural', 'ground'].join(',');
@@ -66,44 +67,44 @@ export async function scrapeKadisPlots() {
     if (m && !nonce) nonce = m[1];
   });
 
-  await page.goto('https://kadis.com.cy/properties/property-for-sale-nicosia/', { waitUntil: 'domcontentloaded' });
-  try {
-    await page.waitForSelector('.estatebud-property', { timeout: 35000 });
-  } catch {
-    await browser.close();
-    return [];
-  }
-  for (let i = 0; i < 10 && !nonce; i++) await page.waitForTimeout(500);
-  if (!nonce) { await browser.close(); return []; }
-
   const all = [];
-  const seen = new Set();
-  for (let pg = 0; pg < MAX_PAGES; pg++) {
-    const offset = pg * 16;
-    const url =
-      `/wp-admin/admin-ajax.php?action=estatebud_get_listing&is_favorites=&lang=en_US` +
-      `&security=${nonce}&sort=published&sort_type=DESC&offset=${offset}&limit=16` +
-      `&category=land&area_1[]=CY&type=${encodeURIComponent(LAND_TYPES)}`;
-    let html;
-    try {
-      html = await page.evaluate(async (u) => {
-        const r = await fetch(u, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
-        return r.ok ? r.text() : '';
-      }, url);
-    } catch { break; }
-    const cards = parseCards(html || '');
-    if (cards.length === 0) break;
-    let added = 0;
-    for (const c of cards) {
-      if (c.id && seen.has(c.id)) continue;
-      if (c.id) seen.add(c.id);
-      all.push(c);
-      added++;
+  try {
+    await fetchPage({
+      source: 'Kadis Estates plots', page: 1,
+      attempt: gotoAttempt(page, 'https://kadis.com.cy/properties/property-for-sale-nicosia/', '.estatebud-property', 35000),
+    });
+    for (let i = 0; i < 10 && !nonce; i++) await page.waitForTimeout(500);
+    if (!nonce) throw new Error('Kadis Estates plots: page 1 failed (HTTP 200, no AJAX nonce seen)');
+
+    const seen = new Set();
+    for (let pg = 0; pg < MAX_PAGES; pg++) {
+      const offset = pg * 16;
+      const url =
+        `/wp-admin/admin-ajax.php?action=estatebud_get_listing&is_favorites=&lang=en_US` +
+        `&security=${nonce}&sort=published&sort_type=DESC&offset=${offset}&limit=16` +
+        `&category=land&area_1[]=CY&type=${encodeURIComponent(LAND_TYPES)}`;
+      const html = await fetchPage({
+        source: 'Kadis Estates plots', page: pg + 1,
+        attempt: () => page.evaluate(async (u) => {
+          const r = await fetch(u, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+          return { status: r.status, body: await r.text() };
+        }, url),
+      });
+      const cards = parseCards(html || '');
+      if (cards.length === 0) break;
+      let added = 0;
+      for (const c of cards) {
+        if (c.id && seen.has(c.id)) continue;
+        if (c.id) seen.add(c.id);
+        all.push(c);
+        added++;
+      }
+      if (added === 0) break;
+      await page.waitForTimeout(500);
     }
-    if (added === 0) break;
-    await page.waitForTimeout(500);
+  } finally {
+    await browser.close();
   }
-  await browser.close();
 
   return all.map((c) => ({
     source: 'Kadis Estates',

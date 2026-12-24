@@ -12,6 +12,8 @@
  *   APITS_MAX_PAGES - result pages to walk, 28 listings/page (default 10)
  */
 
+import { fetchPage, httpAttempt } from './lib/fetch-page.mjs';
+
 const MAX_PAGES = Number(process.env.APITS_MAX_PAGES ?? 200);
 const BASE = 'https://www.aplaceinthesun.com';
 const UA =
@@ -26,11 +28,11 @@ export async function scrapeAPITS(kind = 'house') {
   let totalPages = maxPages;
 
   for (let p = 1; p <= Math.min(maxPages, totalPages); p++) {
-    const res = await fetch(`${BASE}/property/cyprus${section}/page/${p}`, {
-      headers: { 'User-Agent': UA },
+    const doc = await fetchPage({
+      source: 'A Place in the Sun', page: p,
+      attempt: httpAttempt(`${BASE}/property/cyprus${section}/page/${p}`, { headers: { 'User-Agent': UA } }),
     });
-    if (!res.ok) break;
-    const doc = await res.text();
+    if (doc === null) break;
 
     const tp = doc.match(/data-total-num-pages="(\d+)"/);
     if (tp) totalPages = parseInt(tp[1], 10);

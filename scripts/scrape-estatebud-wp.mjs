@@ -22,6 +22,7 @@
  */
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
+import { fetchPage, gotoAttempt } from './lib/fetch-page.mjs';
 
 const PAGES = Number(process.env.ESTATEBUD_WP_PAGES ?? 500);
 
@@ -101,16 +102,13 @@ async function scrapeAgencyKind(page, agency, kind) {
     if (/estatebud_get_listing(_map)?/.test(u) && /security=[a-f0-9]+/.test(u) && !ajaxUrl) ajaxUrl = u;
   };
   page.on('request', onReq);
-  try {
-    await page.goto(agency.archive, { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('.estatebud-property', { timeout: 25000 });
-  } catch {
-    page.off('request', onReq);
-    return [];
-  }
+  await fetchPage({
+    source: agency.source, page: 1,
+    attempt: gotoAttempt(page, agency.archive, '.estatebud-property', 25000),
+  });
   for (let i = 0; i < 12 && !ajaxUrl; i++) await page.waitForTimeout(500);
   page.off('request', onReq);
-  if (!ajaxUrl) return [];
+  if (!ajaxUrl) throw new Error(`${agency.source}: page 1 failed (HTTP 200, no listing AJAX call seen)`);
 
   // Force our category and reset offset on the captured URL.
   const setParam = (url, key, val) =>
@@ -123,13 +121,13 @@ async function scrapeAgencyKind(page, agency, kind) {
   const seen = new Set();
   for (let pg = 0; pg < PAGES; pg++) {
     const url = setParam(base, 'offset', String(pg * 18)).replace(/^https?:\/\/[^/]+/, '');
-    let payload;
-    try {
-      payload = await page.evaluate(async (u) => {
+    const payload = await fetchPage({
+      source: `${agency.source} (${kind})`, page: pg + 1,
+      attempt: () => page.evaluate(async (u) => {
         const r = await fetch(u, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
-        return r.ok ? r.text() : '';
-      }, url);
-    } catch { break; }
+        return { status: r.status, body: await r.text() };
+      }, url),
+    });
     if (!payload) break;
     let cardHtml = payload;
     try { const j = JSON.parse(payload); cardHtml = j.html || j.listing || ''; } catch { /* raw html */ }
@@ -178,16 +176,15 @@ export async function scrapeEstateBudWp(kind = 'house') {
   const browser = await chromium.launch();
   const page = await browser.newPage();
   const all = [];
-  for (const agency of WP_AGENCIES) {
-    try {
+  try {
+    for (const agency of WP_AGENCIES) {
       const items = await scrapeAgencyKind(page, agency, kind);
       console.error(`  ${agency.source} (${kind}): ${items.length}`);
       all.push(...items);
-    } catch (err) {
-      console.error(`  ${agency.source} (${kind}) failed: ${err.message}`);
     }
+  } finally {
+    await browser.close();
   }
-  await browser.close();
   return all;
 }
 

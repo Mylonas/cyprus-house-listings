@@ -14,9 +14,10 @@
  *
  * Env:
  *   DOM_MAX_PAGES - hard page cap (default 400; the walk stops early when a
- *                   page returns no cards)
+ *                   page has no cards or no ad not already seen)
  */
 import { pathToFileURL } from 'node:url';
+import { fetchPage, httpAttempt } from './lib/fetch-page.mjs';
 
 const MAX_PAGES = Number(process.env.DOM_MAX_PAGES ?? 1000);
 const ORIGIN = 'https://dom.com.cy';
@@ -73,10 +74,8 @@ export async function scrapeDom(kind = 'house') {
     for (let p = start; p < start + CONCURRENCY && p <= MAX_PAGES; p++) {
       const url = `${ORIGIN}/en/catalog/sale/${type}/${p === 1 ? '' : `?page=${p}`}`;
       batch.push(
-        fetch(url, { headers: { 'User-Agent': UA } })
-          .then(r => (r.ok ? r.text() : ''))
-          .then(parseCards)
-          .catch(() => []),
+        fetchPage({ source: 'DOM real estate', page: p, attempt: httpAttempt(url, { headers: { 'User-Agent': UA } }) })
+          .then(html => parseCards(html ?? '')),
       );
     }
     for (const cards of await Promise.all(batch)) {
@@ -85,8 +84,8 @@ export async function scrapeDom(kind = 'house') {
       for (const c of cards) {
         if (seen.has(c.id)) continue;
         seen.add(c.id);
+        added++; // any new ad is progress: whole pages can be price-on-request
         if (c.price == null) continue; // price-on-request
-        added++;
         all.push({
           source: 'DOM real estate',
           ...(kind === 'flat' ? { kind: 'flat' } : {}),

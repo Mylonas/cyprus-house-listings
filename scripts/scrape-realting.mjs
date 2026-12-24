@@ -12,6 +12,8 @@
  *   REALTING_MAX_PAGES - result pages to walk, 30 listings/page (default 12)
  */
 
+import { fetchPage, httpAttempt } from './lib/fetch-page.mjs';
+
 const MAX_PAGES = Number(process.env.REALTING_MAX_PAGES ?? 20);
 const BASE = 'https://realting.com';
 const UA =
@@ -68,9 +70,8 @@ export async function scrapeRealting() {
 
   for (let p = 1; p <= MAX_PAGES; p++) {
     const url = `${BASE}/cyprus/houses?currency=EUR${p > 1 ? `&page=${p}` : ''}`;
-    const res = await fetch(url, { headers: { 'User-Agent': UA } });
-    if (!res.ok) break;
-    const doc = await res.text();
+    const doc = await fetchPage({ source: 'Realting', page: p, attempt: httpAttempt(url, { headers: { 'User-Agent': UA } }) });
+    if (doc === null) break;
 
     let added = 0;
     for (const card of doc.split(/teaser-tile/).slice(1)) {

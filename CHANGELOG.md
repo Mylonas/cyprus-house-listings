@@ -4,6 +4,12 @@ All notable changes to this project are documented here. Format loosely follows 
 
 ## [Unreleased]
 
+### Fixed
+- **Scrapers no longer lose ads silently.** The DOM walk stopped at page 183 of 235 because that page is all "price on request" and only priced ads counted as progress; any ad not yet seen counts now.
+- **A failed page is no longer taken for the end of the list.** The paginated scrapers share `scripts/lib/fetch-page.mjs`: two retries, then an error naming the source, page and HTTP status, so the previous rows are kept and the status file records it. 403, 429 and bot challenges are not retried; 400/404 from page 2 on is still the normal end.
+- **Danos prices holding the rent too** (`€465,000 For Sale, €2750 For Rent`) were run together into one number (4,650,002,750). Only the sale price is read, and anything of 100 million or more is skipped.
+- **Impossible build years** (before 1800 or more than six years ahead, mostly 300 from Bazaraki) are left blank on the homes page.
+
 ### Added
 - **Buildable allowance on plots — how much you may actually build, not just how big the parcel is.** Bazaraki publishes `attrs__density` and `attrs__coverage` for the specific parcel on roughly half its plots, and the scraper was throwing both away. Cards now carry a **Build 90% · 450 m²** chip (the coefficient, and what it comes to against this plot's area) and a **Cover 50%** chip; there is a **Min build %** filter, and two sorts that use it: *buildable floor area, largest first* (`plotSqm × density`) and *price per buildable m², low to high*. The second is closer to what a developer pays per sellable square metre than price per plot m² is, and the first is the honest comparator between a big plot in a restrictive zone and a small one in a permissive zone — price per plot m² gets that backwards.
 - Like every other planning field here the values are free text, arriving in every notation the trade uses for one quantity: `60`, `60%`, `0.5`, `0,50:1`, `1,40:1`, `90% (Μέγιστο Εμβαδό: 468,9 τ.μ.)`. `buildingPercent()` in `lib/zones.mjs` normalises them to a percent. The one judgement call: a bare number below 5 is read as a ratio (`0.1` is Γ3's 0,10:1 — 10%) and 5 or above as an already-stated percentage, which is unambiguous because no Cyprus zone states a bare ratio between 5 and 500. Coverage above 100% is rejected as a parse artefact.

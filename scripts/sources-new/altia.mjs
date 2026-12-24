@@ -2,6 +2,7 @@
 // terms contain no scraping ban. The list endpoint returns {html} fragments, 10 cards per page:
 //   /properties/buy/residential?p=N  (houses + apartments, split by title)   /properties/buy/land?p=N
 import { sleep, UA, decode, districtOf, num, kindFromText, plotTypeFromText, finish, row } from './_util.mjs';
+import { fetchPage, httpAttempt } from '../lib/fetch-page.mjs';
 
 const ORIGIN = 'https://www.altia.com.cy';
 const cache = {};
@@ -10,12 +11,11 @@ async function walk(path) {
   const cards = [];
   const seen = new Set();
   for (let p = 1; p <= 80; p++) {
-    let html;
-    try {
-      const r = await fetch(`${ORIGIN}/properties/buy/${path}?p=${p}`, { headers: { 'User-Agent': UA, 'X-Requested-With': 'XMLHttpRequest' }, signal: AbortSignal.timeout(45000) });
-      if (!r.ok) break;
-      html = (await r.json()).html || '';
-    } catch { break; }
+    const html = await fetchPage({
+      source: `Altia (${path})`, page: p, parse: b => JSON.parse(b).html || '',
+      attempt: httpAttempt(`${ORIGIN}/properties/buy/${path}?p=${p}`, () => ({ headers: { 'User-Agent': UA, 'X-Requested-With': 'XMLHttpRequest' }, signal: AbortSignal.timeout(45000) })),
+    });
+    if (html === null) break;
     const items = html.split('<div class="item">').slice(1).filter(b => b.includes('class="whole"'));
     let added = 0;
     for (const b of items) {

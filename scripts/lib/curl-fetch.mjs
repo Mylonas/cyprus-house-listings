@@ -28,7 +28,7 @@ const UA =
  * @returns {Promise<string>} response body
  */
 export async function curlFetch(url, opts = {}) {
-  const { headers = {}, timeoutMs = 60000, maxBuffer = 64 * 1024 * 1024, bazarakiBatch = false } = opts;
+  const { headers = {}, timeoutMs = 60000, maxBuffer = 64 * 1024 * 1024, bazarakiBatch = false, attempts = 3 } = opts;
   const gated = isBazaraki(url);
 
   const args = [
@@ -57,7 +57,8 @@ export async function curlFetch(url, opts = {}) {
   // the scrapers stop walking a district on error, so one dropped connection
   // used to cost a whole district — Larnaca came back empty exactly this way.
   let lastStatus = '?';
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  let lastBody = '';
+  for (let attempt = 1; attempt <= attempts; attempt++) {
     if (gated) gate.spend(bazarakiBatch); // throws while paused or over the daily limit
     let stdout;
     try {
@@ -71,12 +72,13 @@ export async function curlFetch(url, opts = {}) {
     if (/^2\d\d$/.test(status)) return stdout.slice(0, nl);
 
     lastStatus = status || '000';
+    lastBody = stdout.slice(0, Math.max(nl, 0));
     if (gated && /^(403|429)$/.test(lastStatus)) gate.refused(lastStatus);
     if (lastStatus !== '000') break; // a real HTTP status — do not retry
-    if (attempt < 3) await new Promise((r) => setTimeout(r, attempt * 1500));
+    if (attempt < attempts) await new Promise((r) => setTimeout(r, attempt * 1500));
   }
 
-  throw new Error(`HTTP ${lastStatus} for ${url}`);
+  throw Object.assign(new Error(`HTTP ${lastStatus} for ${url}`), { status: lastStatus, body: lastBody });
 }
 
 export async function curlFetchJson(url, opts = {}) {

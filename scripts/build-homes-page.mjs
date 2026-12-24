@@ -66,13 +66,16 @@ if (!flatsRaw.length) console.warn('src/data/flats.json missing or empty: buildi
 // Cyprus Properties titles arrive with literal \uXXXX sequences.
 const unescapeU = (t) => (typeof t === 'string' ? t.replace(/\\u([0-9a-f]{4})/gi, (_, h) => String.fromCharCode(parseInt(h, 16))) : t);
 
+const MAX_YEAR = new Date().getFullYear() + 6; // next year + 5, for off-plan
+const saneYear = (y) => (y >= 1800 && y <= MAX_YEAR ? y : null);
+
 const seen = new Set();
 const all = [];
 const add = (l, kind) => {
   const link = httpUrl(l.link);
   if (!link || seen.has(link) || isPastAuction(l) || !isHomeForSale(l)) return;
   seen.add(link);
-  all.push({ ...l, title: unescapeU(l.title), link, image: photoFor(l), houseSqm: homeArea(l, kind), kind });
+  all.push({ ...l, title: unescapeU(l.title), link, image: photoFor(l), houseSqm: homeArea(l, kind), buildYear: saneYear(l.buildYear), kind });
 };
 // Flats first so an explicit flat record wins a link clash with a house row.
 for (const l of flatsRaw) add(l, 'flat');

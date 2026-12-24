@@ -21,6 +21,7 @@
  *                     safety cap — 250 covers Kazo's full ~240-page inventory)
  */
 import { parseArea } from './lib/area.mjs';
+import { fetchPage, gotoAttempt } from './lib/fetch-page.mjs';
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
 
@@ -160,13 +161,17 @@ function parseCard(c, kind, source) {
 async function scrapeAgency(page, agency) {
   const all = [];
   const seen = new Set();
-  try {
-    await page.goto(agency.base, { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('img[src*="estbd.io"]', { timeout: 20000 });
-    await page.waitForTimeout(1500);
-  } catch {
-    return all;
-  }
+  const source = `${agency.source} (${agency.kind})`;
+  // A refused pager call leaves the old cards in place, so watch for it.
+  let refused = null;
+  const host = new URL(agency.base).host;
+  const onResponse = (r) => {
+    if ([403, 429].includes(r.status()) && new URL(r.url()).host === host
+      && ['document', 'xhr', 'fetch'].includes(r.request().resourceType())) refused = r.status();
+  };
+  page.on('response', onResponse);
+  await fetchPage({ source, page: 1, attempt: gotoAttempt(page, agency.base, 'img[src*="estbd.io"]', 20000) });
+  await page.waitForTimeout(1500);
 
   const collect = async () => {
     const cards = await page.evaluate(extractCards);
@@ -193,23 +198,36 @@ async function scrapeAgency(page, agency) {
     if (Date.now() > deadline) break;
     const firstBefore = await page.evaluate(() => (document.querySelector('img[src*="estbd.io"]')?.src.match(/estbd\.io\/[^/]+\/(\d+)\//) || [])[1]);
     // Click the pager element whose visible text is exactly this page number.
-    const clicked = await page.evaluate((n) => {
+    const click = () => page.evaluate((n) => {
       const el = [...document.querySelectorAll('[class*="pag"] a, [class*="pag"] button, nav a, nav button, li a')]
         .find(e => (e.innerText || '').trim() === String(n));
       if (el) { el.click(); return true; }
       return false;
     }, pg);
-    if (!clicked) break; // no such page -> end of results
-    // Wait for the card set to change.
-    try {
-      await page.waitForFunction(
-        (prev) => (document.querySelector('img[src*="estbd.io"]')?.src.match(/estbd\.io\/[^/]+\/(\d+)\//) || [])[1] !== prev,
-        firstBefore, { timeout: 12000 }
-      );
-    } catch { break; }
+    if (!(await click())) break; // no such page -> end of results
+    await fetchPage({
+      source, page: pg,
+      attempt: async (i) => {
+        if (i > 0) await click();
+        // Wait for the card set to change.
+        try {
+          await page.waitForFunction(
+            (prev) => {
+              const id = (document.querySelector('img[src*="estbd.io"]')?.src.match(/estbd\.io\/[^/]+\/(\d+)\//) || [])[1];
+              return id && id !== prev;
+            },
+            firstBefore, { timeout: 12000 }
+          );
+        } catch (err) {
+          if (!refused) throw err;
+        }
+        return { status: refused ?? 200 };
+      },
+    });
     await page.waitForTimeout(800);
     if ((await collect()) === 0) break;
   }
+  page.off('response', onResponse);
   return all;
 }
 
@@ -217,18 +235,17 @@ export async function scrapeEstateBud(kind = null, sourceName = null) {
   const browser = await chromium.launch();
   const page = await browser.newPage();
   const all = [];
-  for (const agency of AGENCIES) {
-    if (kind && agency.kind !== kind) continue;
-    if (sourceName && agency.source !== sourceName) continue;
-    try {
+  try {
+    for (const agency of AGENCIES) {
+      if (kind && agency.kind !== kind) continue;
+      if (sourceName && agency.source !== sourceName) continue;
       const items = await scrapeAgency(page, agency);
       console.error(`  ${agency.source} (${agency.kind}): ${items.length}`);
       all.push(...items);
-    } catch (err) {
-      console.error(`  ${agency.source} (${agency.kind}) failed: ${err.message}`);
     }
+  } finally {
+    await browser.close();
   }
-  await browser.close();
   return all;
 }
 

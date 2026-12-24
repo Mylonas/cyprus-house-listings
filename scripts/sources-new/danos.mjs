@@ -4,17 +4,33 @@ import { get, sleep, decode, districtOf, num, kindFromText, plotTypeFromText, fi
 const ORIGIN = 'https://www.danos.com.cy/wp-json/wp/v2';
 const SALE = 25, RENT = 24, TYPE_HOUSE = 95, TYPE_FLAT = 61, TYPE_PLOT = 57;
 
+// The price field is free text and can carry the rent too:
+// "€465,000 For Sale, €2750 For Rent", "Sale Price: €300,000 or Rental Price: €1,500 per month".
+// Only the sale figure is read; anything ambiguous or absurd is dropped.
+export function salePrice(raw) {
+  const s = String(raw ?? '');
+  const amounts = s.match(/\d[\d.,]*/g) || [];
+  let amount = amounts[0];
+  if (amounts.length > 1) {
+    amount = s.match(/sale\s*price\s*:?\s*€?\s*(\d[\d.,]*)/i)?.[1]
+      ?? s.match(/(\d[\d.,]*)\s*€?\s*for\s+sale/i)?.[1];
+  }
+  const price = num(amount);
+  return price && price < 100_000_000 ? price : null;
+}
+
 let postsCache; // one fetch serves all kinds; the server is slow on big pages, so 40 per page
 async function fetchAll() {
   const posts = [];
-  let fails = 0;
-  for (let page = 1; page <= 20 && fails < 3; page++) {
+  for (let page = 1; page <= 20; page++) {
     try {
       const batch = await get(`${ORIGIN}/properties?per_page=40&page=${page}&_embed=wp:featuredmedia,wp:term`, { json: true, tries: 4 });
-      fails = 0;
       posts.push(...batch);
       if (batch.length < 40) break;
-    } catch (e) { if (/HTTP 400/.test(e.message)) break; fails++; } // 400 = past the last page
+    } catch (e) {
+      if (page > 1 && /HTTP 400/.test(e.message)) break; // past the last page
+      throw new Error(`Danos: page ${page} failed (${e.message})`); // keep the previous rows, not a partial list
+    }
     await sleep(300);
   }
   return posts;
@@ -31,7 +47,7 @@ export async function scrapeDanos(kind) {
       const types = p.property_type || [];
       let k = types.includes(TYPE_PLOT) ? 'plot' : types.includes(TYPE_HOUSE) ? 'house' : types.includes(TYPE_FLAT) ? 'flat' : types.length ? null : kindFromText(title);
       if (k !== kind) continue;
-      const price = num(m.fave_property_price);
+      const price = salePrice(m.fave_property_price);
       if (!price || price < (kind === 'plot' ? 1000 : 20000)) continue;
       const terms = (p._embedded?.['wp:term'] || []).flat();
       const city = terms.find(t => t.taxonomy === 'property_city')?.name;

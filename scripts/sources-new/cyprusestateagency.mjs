@@ -1,6 +1,7 @@
 // Cyprus Estate Agency (cyprusestateagency.com) — WP MyHome theme; POST /myhome/v1/estates returns price + attributes.
 import { parseArea } from '../lib/area.mjs';
-import { get, sleep, decode, districtOf, num, finish, row, plotTypeFromText } from './_util.mjs';
+import { fetchPage, httpAttempt } from '../lib/fetch-page.mjs';
+import { UA, sleep, decode, districtOf, num, finish, row, plotTypeFromText } from './_util.mjs';
 
 const API = 'https://cyprusestateagency.com/wp-json/myhome/v1/estates';
 const TYPES = { house: ['Houses - Villas'], flat: ['Apartments - Flats'], plot: ['Land and Building Plots', 'Agricultural'] };
@@ -9,10 +10,15 @@ export async function scrapeCyprusEstateAgency(kind) {
   const rows = [];
   const limit = 50;
   for (let page = 1; page <= 30; page++) {
-    let r;
-    try { r = await get(API, { json: true, method: 'POST', body: { limit, page, 'offer-type': ['sale'] } }); }
-    catch { break; }
-    if (!r.results?.length) break;
+    const r = await fetchPage({
+      source: 'Cyprus Estate Agency', page, parse: JSON.parse,
+      attempt: httpAttempt(API, () => ({
+        method: 'POST', body: JSON.stringify({ limit, page, 'offer-type': ['sale'] }),
+        headers: { 'User-Agent': UA, Accept: 'application/json', 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(45000),
+      })),
+    });
+    if (!r?.results?.length) break;
     for (const e of r.results) {
       const a = Object.fromEntries(e.attributes.map(x => [x.slug, x.values.map(v => decode(v.value)).join(', ')]));
       if (!TYPES[kind].includes(a['property-type'])) continue;

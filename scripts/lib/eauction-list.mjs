@@ -13,6 +13,8 @@
  * scrape-eauction-plots.mjs (plots/land) and harvest-eauction.mjs (details).
  */
 
+import { fetchPage, httpAttempt } from './fetch-page.mjs';
+
 export const BASE = 'https://www.eauction-cy.com';
 
 const UA =
@@ -133,9 +135,9 @@ export async function listAds({
   for (const subTypeId of subTypeIds) {
     for (const statusId of statusIds) {
       for (let p = 1; p <= maxPages; p++) {
-        let res;
-        try {
-          res = await fetch(`${BASE}/Home/HomeListAuctions`, {
+        const html = await fetchPage({
+          source: `eAuction Cyprus (subtype ${subTypeId}, status ${statusId})`, page: p,
+          attempt: httpAttempt(`${BASE}/Home/HomeListAuctions`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json; charset=UTF-8',
@@ -144,13 +146,11 @@ export async function listAds({
               Referer: `${BASE}/en/Home/HlektronikoiPleistiriasmoi?type=${subTypeId}`,
             },
             body: body(p, statusId, subTypeId),
-          });
-        } catch {
-          break;
-        }
-        if (!res.ok) break;
+          }),
+        });
+        if (html === null) break;
 
-        const blocks = (await res.text()).split(/AList-BoxContainer/).slice(1);
+        const blocks = html.split(/AList-BoxContainer/).slice(1);
         if (blocks.length === 0) break;
 
         let added = 0;

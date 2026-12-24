@@ -21,6 +21,7 @@
  */
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
+import { fetchPage, gotoAttempt } from './lib/fetch-page.mjs';
 
 const MAX_PAGES = Number(process.env.KADIS_MAX_PAGES ?? 400);
 const HOUSE_TYPES = [
@@ -87,51 +88,46 @@ export async function scrapeKadis(kind = 'house') {
     if (m && !nonce) nonce = m[1];
   });
 
-  await page.goto('https://kadis.com.cy/properties/property-for-sale-nicosia/', {
-    waitUntil: 'domcontentloaded',
-  });
-  try {
-    await page.waitForSelector('.estatebud-property', { timeout: 25000 });
-  } catch {
-    await browser.close();
-    return [];
-  }
-  // Give the page a moment to fire its own AJAX call so we capture the nonce.
-  for (let i = 0; i < 10 && !nonce; i++) await page.waitForTimeout(500);
-  if (!nonce) { await browser.close(); return []; }
-
   const all = [];
-  const seen = new Set();
-  for (let pg = 0; pg < MAX_PAGES; pg++) {
-    const offset = pg * 16;
-    const url =
-      `/wp-admin/admin-ajax.php?action=estatebud_get_listing&is_favorites=&lang=en_US` +
-      `&security=${nonce}&sort=published&sort_type=DESC&offset=${offset}&limit=16` +
-      `&category=res_sale&area_1[]=CY&type=${encodeURIComponent(types)}`;
-    let html;
-    try {
-      html = await page.evaluate(async (u) => {
-        const r = await fetch(u, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
-        return r.ok ? r.text() : '';
-      }, url);
-    } catch {
-      break;
-    }
-    const cards = parseCards(html || '');
-    if (cards.length === 0) break;
-    let added = 0;
-    for (const c of cards) {
-      if (c.id && seen.has(c.id)) continue;
-      if (c.id) seen.add(c.id);
-      all.push(c);
-      added++;
-    }
-    if (added === 0) break;
-    // Deliberately gentle — this agency site is small and we are polite.
-    await page.waitForTimeout(500);
-  }
+  try {
+    await fetchPage({
+      source: 'Kadis Estates', page: 1,
+      attempt: gotoAttempt(page, 'https://kadis.com.cy/properties/property-for-sale-nicosia/', '.estatebud-property', 25000),
+    });
+    // Give the page a moment to fire its own AJAX call so we capture the nonce.
+    for (let i = 0; i < 10 && !nonce; i++) await page.waitForTimeout(500);
+    if (!nonce) throw new Error('Kadis Estates: page 1 failed (HTTP 200, no AJAX nonce seen)');
 
-  await browser.close();
+    const seen = new Set();
+    for (let pg = 0; pg < MAX_PAGES; pg++) {
+      const offset = pg * 16;
+      const url =
+        `/wp-admin/admin-ajax.php?action=estatebud_get_listing&is_favorites=&lang=en_US` +
+        `&security=${nonce}&sort=published&sort_type=DESC&offset=${offset}&limit=16` +
+        `&category=res_sale&area_1[]=CY&type=${encodeURIComponent(types)}`;
+      const html = await fetchPage({
+        source: 'Kadis Estates', page: pg + 1,
+        attempt: () => page.evaluate(async (u) => {
+          const r = await fetch(u, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+          return { status: r.status, body: await r.text() };
+        }, url),
+      });
+      const cards = parseCards(html || '');
+      if (cards.length === 0) break;
+      let added = 0;
+      for (const c of cards) {
+        if (c.id && seen.has(c.id)) continue;
+        if (c.id) seen.add(c.id);
+        all.push(c);
+        added++;
+      }
+      if (added === 0) break;
+      // Deliberately gentle — this agency site is small and we are polite.
+      await page.waitForTimeout(500);
+    }
+  } finally {
+    await browser.close();
+  }
 
   if (kind !== 'flat') await enrichPlots(all); // flats have no plot
 

@@ -18,8 +18,9 @@
  * Env:
  *   ZYPRUS_MAX_PAGES - result pages to walk, ~24 listings/page (default 15)
  */
-import { curlFetch, isChallenge } from './lib/curl-fetch.mjs';
+import { curlFetch } from './lib/curl-fetch.mjs';
 import { resolveDistrict } from './lib/districts.mjs';
+import { fetchPage } from './lib/fetch-page.mjs';
 
 const MAX_PAGES = Number(process.env.ZYPRUS_MAX_PAGES ?? 400);
 const BASE = 'https://www.zyprus.com';
@@ -84,17 +85,18 @@ export async function scrapeZyprus(kind = 'house') {
 
   for (let p = 1; p <= maxPages; p++) {
     const url = `${BASE}/search/sale/grid?type_top%5B%5D=${typeTop}&page=${p}`;
-    let html;
-    try {
-      html = await curlFetch(url);
-    } catch (err) {
-      console.error(`  Zyprus p${p} fetch failed: ${err.message}`);
-      break;
-    }
-    if (isChallenge(html)) {
-      console.error(`  Zyprus p${p} served a Cloudflare challenge — stopping.`);
-      break;
-    }
+    const html = await fetchPage({
+      source: 'Zyprus', page: p,
+      attempt: async () => {
+        try {
+          return { status: 200, body: await curlFetch(url, { attempts: 1 }) };
+        } catch (err) {
+          if (!err.status || err.status === '000') throw err;
+          return { status: Number(err.status), body: err.body };
+        }
+      },
+    });
+    if (html === null) break;
 
     const cards = parseCards(html, kind);
     if (cards.length === 0) break;
