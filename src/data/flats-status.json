@@ -8,7 +8,7 @@
  },
  {
   "source": "Altamira Real Estate",
-  "count": 47,
+  "count": 45,
   "status": "fresh",
   "lastSuccess": "2026-12-24T18:20:25.115Z",
   "error": null
@@ -21,71 +21,8 @@
   "error": null
  },
  {
-  "source": "FOX Realty",
-  "count": 3856,
-  "status": "fresh",
-  "lastSuccess": "2026-12-24T18:20:25.115Z",
-  "error": null
- },
- {
   "source": "Kadis Estates",
-  "count": 5009,
-  "status": "fresh",
-  "lastSuccess": "2026-12-24T18:20:25.115Z",
-  "error": null
- },
- {
-  "source": "Kazo Real Estate",
-  "count": 2536,
-  "status": "fresh",
-  "lastSuccess": "2026-12-24T18:20:25.115Z",
-  "error": null
- },
- {
-  "source": "Cyprus Properties",
-  "count": 1345,
-  "status": "fresh",
-  "lastSuccess": "2026-12-24T18:20:25.115Z",
-  "error": null
- },
- {
-  "source": "NCH Real Estate",
-  "count": 1361,
-  "status": "fresh",
-  "lastSuccess": "2026-12-24T18:20:25.115Z",
-  "error": null
- },
- {
-  "source": "Cyprus-Real.Estate",
-  "count": 18215,
-  "status": "fresh",
-  "lastSuccess": "2026-12-24T18:20:25.115Z",
-  "error": null
- },
- {
-  "source": "Cyprus Estate Agency",
-  "count": 54,
-  "status": "fresh",
-  "lastSuccess": "2026-12-24T18:20:25.115Z",
-  "error": null
- },
- {
-  "source": "Galaxia Estates",
-  "count": 1924,
-  "status": "fresh",
-  "lastSuccess": "2026-12-24T18:20:25.115Z",
-  "error": null
- },
- {
-  "source": "Gordian",
-  "count": 33,
-  "status": "fresh",
-  "lastSuccess": "2026-12-24T18:20:25.115Z",
-  "error": null
- },
- {
-  "source": "Altia",
-  "count": 30,
+  "count": 4943,
   "status": "fresh",
   "lastSuccess": "2026-12-24T18:20:25.115Z",
   "error": null
@@ -105,11 +42,39 @@
   "error": "returned no listings"
  },
  {
+  "source": "Kazo Real Estate",
+  "count": 1023,
+  "status": "fresh",
+  "lastSuccess": "2026-12-24T18:20:25.115Z",
+  "error": null
+ },
+ {
+  "source": "Cyprus Properties",
+  "count": 429,
+  "status": "fresh",
+  "lastSuccess": "2026-12-24T18:20:25.115Z",
+  "error": null
+ },
+ {
+  "source": "NCH Real Estate",
+  "count": 202,
+  "status": "carried",
+  "lastSuccess": "2026-12-24T18:20:25.115Z",
+  "error": null
+ },
+ {
   "source": "DOM real estate",
   "count": 8200,
   "status": "carried",
   "lastSuccess": "2026-12-23T09:25:51.747Z",
-  "error": "shrink guard: scraped 1540 < 40% of previous 8200; kept previous rows"
+  "error": "DOM real estate: page 388 failed (HTTP 429)"
+ },
+ {
+  "source": "FOX Realty",
+  "count": 1067,
+  "status": "fresh",
+  "lastSuccess": "2026-12-24T18:20:25.115Z",
+  "error": null
  },
  {
   "source": "A Place in the Sun",
@@ -117,6 +82,41 @@
   "status": "carried",
   "lastSuccess": "2026-12-16T14:32:11.854Z",
   "error": "returned no listings"
+ },
+ {
+  "source": "Cyprus-Real.Estate",
+  "count": 4478,
+  "status": "fresh",
+  "lastSuccess": "2026-12-24T18:20:25.115Z",
+  "error": null
+ },
+ {
+  "source": "Cyprus Estate Agency",
+  "count": 18,
+  "status": "fresh",
+  "lastSuccess": "2026-12-24T18:20:25.115Z",
+  "error": null
+ },
+ {
+  "source": "Galaxia Estates",
+  "count": 611,
+  "status": "fresh",
+  "lastSuccess": "2026-12-24T18:20:25.115Z",
+  "error": null
+ },
+ {
+  "source": "Gordian",
+  "count": 11,
+  "status": "fresh",
+  "lastSuccess": "2026-12-24T18:20:25.115Z",
+  "error": null
+ },
+ {
+  "source": "Altia",
+  "count": 5,
+  "status": "fresh",
+  "lastSuccess": "2026-12-24T18:20:25.115Z",
+  "error": null
  },
  {
   "source": "Danos",
