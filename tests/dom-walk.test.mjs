@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { scrapeDom } from '../scripts/scrape-dom.mjs';
+import { scrapeDom, PACE } from '../scripts/scrape-dom.mjs';
 import { RETRY } from '../scripts/lib/fetch-page.mjs';
 
 RETRY.delays = [0, 0];
+PACE.ms = 0;
 const card = (id, price) => `<div class="w-full property-card"><a href="/en/catalog/sale/${id}/"></a>`
   + `<h3 class="card-title">House in Limassol</h3><span class="price-amount">${price ? '€ 100,000' : 'Price on request'}</span></div>`;
 

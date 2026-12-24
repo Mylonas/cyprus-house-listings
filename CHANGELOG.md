@@ -5,7 +5,7 @@ All notable changes to this project are documented here. Format loosely follows 
 ## [Unreleased]
 
 ### Fixed
-- **Scrapers no longer lose ads silently.** The DOM walk stopped at page 183 of 235 because that page is all "price on request" and only priced ads counted as progress; any ad not yet seen counts now.
+- **Scrapers no longer lose ads silently.** The DOM walk stopped at page 183 of 235 because that page is all "price on request" and only priced ads counted as progress; any ad not yet seen counts now. DOM is also read one page at a time with a pause, because the faster walk was refused (HTTP 429) half way through its flats.
 - **A failed page is no longer taken for the end of the list.** The paginated scrapers share `scripts/lib/fetch-page.mjs`: two retries, then an error naming the source, page and HTTP status, so the previous rows are kept and the status file records it. 403, 429 and bot challenges are not retried; 400/404 from page 2 on is still the normal end.
 - **Danos prices holding the rent too** (`€465,000 For Sale, €2750 For Rent`) were run together into one number (4,650,002,750). Only the sale price is read, and anything of 100 million or more is skipped.
 - **Impossible build years** (before 1800 or more than six years ahead, mostly 300 from Bazaraki) are left blank on the homes page.

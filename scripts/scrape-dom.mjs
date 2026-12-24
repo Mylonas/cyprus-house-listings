@@ -22,7 +22,10 @@ import { fetchPage, httpAttempt } from './lib/fetch-page.mjs';
 const MAX_PAGES = Number(process.env.DOM_MAX_PAGES ?? 1000);
 const ORIGIN = 'https://dom.com.cy';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
-const CONCURRENCY = 3;
+// One page at a time with a pause: three at once with none got us refused
+// (HTTP 429) part way through the 845 pages of flats.
+const CONCURRENCY = 1;
+export const PACE = { ms: 500 }; // tests set this to 0
 
 const DISTRICTS = ['Nicosia', 'Limassol', 'Larnaca', 'Paphos', 'Famagusta'];
 
@@ -107,6 +110,7 @@ export async function scrapeDom(kind = 'house') {
       }
       if (added === 0) done = true; // pager past the end repeats content
     }
+    if (!done) await new Promise((r) => setTimeout(r, PACE.ms));
   }
   return all;
 }
