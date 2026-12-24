@@ -11,6 +11,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { slim, embed, inject } from './lib/payload.mjs';
+import { houseRules, describe } from './lib/page-rules.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -31,7 +32,7 @@ const FIELDS = [
   'posted', 'postedTs', 'lat', 'lng',
 ];
 
-const listings = JSON.parse(readFileSync(dataPath, 'utf-8'));
+const { kept: listings, left } = houseRules(JSON.parse(readFileSync(dataPath, 'utf-8')));
 const template = readFileSync(templatePath, 'utf-8');
 
 const html = inject(template, embed(slim(listings, FIELDS)));
@@ -39,3 +40,4 @@ writeFileSync(outPath, html, 'utf-8');
 
 const mb = (Buffer.byteLength(html) / 1048576).toFixed(1);
 console.log(`Built public/index.html with ${listings.length} listings (${mb} MB).`);
+console.log(`  left out: ${describe(left)}.`);
