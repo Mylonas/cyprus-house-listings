@@ -1,9 +1,9 @@
 [
  {
-  "source": "Danos",
-  "count": 35,
+  "source": "DOM real estate",
+  "count": 14171,
   "status": "fresh",
-  "lastSuccess": "2026-12-24T18:31:55.424Z",
+  "lastSuccess": "2026-12-24T18:48:56.442Z",
   "error": null
  },
  {
@@ -70,13 +70,6 @@
   "error": null
  },
  {
-  "source": "DOM real estate",
-  "count": 8200,
-  "status": "carried",
-  "lastSuccess": "2026-12-23T09:25:51.747Z",
-  "error": "DOM real estate: page 388 failed (HTTP 429)"
- },
- {
   "source": "FOX Realty",
   "count": 1067,
   "status": "fresh",
@@ -95,6 +88,13 @@
   "count": 4478,
   "status": "fresh",
   "lastSuccess": "2026-12-24T18:20:25.115Z",
+  "error": null
+ },
+ {
+  "source": "Danos",
+  "count": 26,
+  "status": "fresh",
+  "lastSuccess": "2026-12-24T18:31:55.424Z",
   "error": null
  },
  {
