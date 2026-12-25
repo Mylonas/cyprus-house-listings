@@ -3,56 +3,56 @@
   "source": "Kadis Estates",
   "count": 1440,
   "status": "fresh",
-  "lastSuccess": "2026-12-24T17:39:15.061Z",
+  "lastSuccess": "2026-12-25T08:58:09.153Z",
   "error": null
  },
  {
   "source": "Kazo Real Estate",
   "count": 799,
   "status": "fresh",
-  "lastSuccess": "2026-12-24T17:39:15.061Z",
+  "lastSuccess": "2026-12-25T08:58:09.153Z",
   "error": null
  },
  {
   "source": "Cyprus Properties",
   "count": 1323,
   "status": "fresh",
-  "lastSuccess": "2026-12-24T17:39:15.061Z",
+  "lastSuccess": "2026-12-25T08:58:09.153Z",
   "error": null
  },
  {
   "source": "NCH Real Estate",
   "count": 307,
   "status": "fresh",
-  "lastSuccess": "2026-12-24T17:39:15.061Z",
+  "lastSuccess": "2026-12-25T08:58:09.153Z",
   "error": null
  },
  {
   "source": "Cyprus Estate Agency",
   "count": 91,
   "status": "fresh",
-  "lastSuccess": "2026-12-24T17:39:15.061Z",
+  "lastSuccess": "2026-12-25T08:58:09.153Z",
   "error": null
  },
  {
   "source": "Galaxia Estates",
   "count": 706,
   "status": "fresh",
-  "lastSuccess": "2026-12-24T17:39:15.061Z",
+  "lastSuccess": "2026-12-25T08:58:09.153Z",
   "error": null
  },
  {
   "source": "Gordian",
   "count": 273,
   "status": "fresh",
-  "lastSuccess": "2026-12-24T17:39:15.061Z",
+  "lastSuccess": "2026-12-25T08:58:09.153Z",
   "error": null
  },
  {
   "source": "Altia",
   "count": 249,
   "status": "fresh",
-  "lastSuccess": "2026-12-24T17:39:15.061Z",
+  "lastSuccess": "2026-12-25T08:58:09.153Z",
   "error": null
  },
  {
@@ -67,13 +67,13 @@
   "count": 498,
   "status": "carried",
   "lastSuccess": null,
-  "error": "returned no listings"
+  "error": "eAuction Cyprus (subtype 12, status 3): page 1 failed (HTTP 500)"
  },
  {
   "source": "Danos",
   "count": 61,
   "status": "carried",
   "lastSuccess": "2026-12-24T16:46:11.170Z",
-  "error": "returned no listings"
+  "error": "Danos: page 1 failed (HTTP 403 https://www.danos.com.cy/wp-json/wp/v2/properties?per_page=40&page=1&_embed=wp:featuredmedia,wp:term)"
  }
 ]

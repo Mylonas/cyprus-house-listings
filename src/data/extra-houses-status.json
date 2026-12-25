@@ -1,37 +1,37 @@
 [
  {
-  "source": "Danos",
-  "count": 18,
-  "status": "fresh",
-  "lastSuccess": "2026-12-24T18:31:55.494Z",
-  "error": null
- },
- {
   "source": "Cyprus Estate Agency",
   "count": 60,
   "status": "fresh",
-  "lastSuccess": "2026-12-24T18:22:04.819Z",
+  "lastSuccess": "2026-12-25T09:56:20.326Z",
   "error": null
  },
  {
   "source": "Galaxia Estates",
-  "count": 813,
+  "count": 833,
   "status": "fresh",
-  "lastSuccess": "2026-12-24T18:22:04.819Z",
+  "lastSuccess": "2026-12-25T09:56:20.326Z",
   "error": null
  },
  {
   "source": "Gordian",
   "count": 26,
   "status": "fresh",
-  "lastSuccess": "2026-12-24T18:22:04.819Z",
+  "lastSuccess": "2026-12-25T09:56:20.326Z",
   "error": null
  },
  {
   "source": "Altia",
-  "count": 18,
+  "count": 20,
   "status": "fresh",
-  "lastSuccess": "2026-12-24T18:22:04.819Z",
+  "lastSuccess": "2026-12-25T09:56:20.326Z",
   "error": null
+ },
+ {
+  "source": "Danos",
+  "count": 18,
+  "status": "carried",
+  "lastSuccess": "2026-12-24T18:31:55.494Z",
+  "error": "Danos: page 1 failed (HTTP 403 https://www.danos.com.cy/wp-json/wp/v2/properties?per_page=40&page=1&_embed=wp:featuredmedia,wp:term)"
  }
 ]
