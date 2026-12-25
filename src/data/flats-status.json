@@ -1,5 +1,19 @@
 [
  {
+  "source": "Giovani Homes",
+  "count": 139,
+  "status": "fresh",
+  "lastSuccess": "2026-12-25T10:06:58.106Z",
+  "error": null
+ },
+ {
+  "source": "Danos",
+  "count": 35,
+  "status": "fresh",
+  "lastSuccess": "2026-12-25T10:06:58.106Z",
+  "error": null
+ },
+ {
   "source": "Zyprus",
   "count": 3774,
   "status": "fresh",
@@ -8,7 +22,7 @@
  },
  {
   "source": "Altamira Real Estate",
-  "count": 47,
+  "count": 45,
   "status": "fresh",
   "lastSuccess": "2026-12-25T09:55:29.605Z",
   "error": null
@@ -21,78 +35,8 @@
   "error": null
  },
  {
-  "source": "FOX Realty",
-  "count": 3856,
-  "status": "fresh",
-  "lastSuccess": "2026-12-25T09:55:29.605Z",
-  "error": null
- },
- {
   "source": "Kadis Estates",
-  "count": 5009,
-  "status": "fresh",
-  "lastSuccess": "2026-12-25T09:55:29.605Z",
-  "error": null
- },
- {
-  "source": "Kazo Real Estate",
-  "count": 2489,
-  "status": "fresh",
-  "lastSuccess": "2026-12-25T09:55:29.605Z",
-  "error": null
- },
- {
-  "source": "Cyprus Properties",
-  "count": 1345,
-  "status": "fresh",
-  "lastSuccess": "2026-12-25T09:55:29.605Z",
-  "error": null
- },
- {
-  "source": "NCH Real Estate",
-  "count": 1361,
-  "status": "fresh",
-  "lastSuccess": "2026-12-25T09:55:29.605Z",
-  "error": null
- },
- {
-  "source": "DOM real estate",
-  "count": 14171,
-  "status": "fresh",
-  "lastSuccess": "2026-12-25T09:55:29.605Z",
-  "error": null
- },
- {
-  "source": "Cyprus-Real.Estate",
-  "count": 18055,
-  "status": "fresh",
-  "lastSuccess": "2026-12-25T09:55:29.605Z",
-  "error": null
- },
- {
-  "source": "Cyprus Estate Agency",
-  "count": 54,
-  "status": "fresh",
-  "lastSuccess": "2026-12-25T09:55:29.605Z",
-  "error": null
- },
- {
-  "source": "Galaxia Estates",
-  "count": 1924,
-  "status": "fresh",
-  "lastSuccess": "2026-12-25T09:55:29.605Z",
-  "error": null
- },
- {
-  "source": "Gordian",
-  "count": 33,
-  "status": "fresh",
-  "lastSuccess": "2026-12-25T09:55:29.605Z",
-  "error": null
- },
- {
-  "source": "Altia",
-  "count": 30,
+  "count": 4943,
   "status": "fresh",
   "lastSuccess": "2026-12-25T09:55:29.605Z",
   "error": null
@@ -105,11 +49,39 @@
   "error": "Pafilia: page 1 failed (HTTP 200, unreadable body: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON)"
  },
  {
-  "source": "Giovani Homes",
-  "count": 47,
+  "source": "Kazo Real Estate",
+  "count": 993,
+  "status": "fresh",
+  "lastSuccess": "2026-12-25T09:55:29.605Z",
+  "error": null
+ },
+ {
+  "source": "Cyprus Properties",
+  "count": 429,
+  "status": "fresh",
+  "lastSuccess": "2026-12-25T09:55:29.605Z",
+  "error": null
+ },
+ {
+  "source": "NCH Real Estate",
+  "count": 202,
   "status": "carried",
-  "lastSuccess": "2026-12-24T16:48:09.934Z",
-  "error": "returned no listings"
+  "lastSuccess": "2026-12-25T09:55:29.605Z",
+  "error": null
+ },
+ {
+  "source": "DOM real estate",
+  "count": 10626,
+  "status": "fresh",
+  "lastSuccess": "2026-12-25T09:55:29.605Z",
+  "error": null
+ },
+ {
+  "source": "FOX Realty",
+  "count": 1005,
+  "status": "fresh",
+  "lastSuccess": "2026-12-25T09:55:29.605Z",
+  "error": null
  },
  {
   "source": "A Place in the Sun",
@@ -119,10 +91,38 @@
   "error": "A Place in the Sun: page 1 failed (HTTP 403, bot challenge)"
  },
  {
-  "source": "Danos",
-  "count": 26,
-  "status": "carried",
-  "lastSuccess": "2026-12-24T18:31:55.424Z",
-  "error": "Danos: page 1 failed (HTTP 403 https://www.danos.com.cy/wp-json/wp/v2/properties?per_page=40&page=1&_embed=wp:featuredmedia,wp:term)"
+  "source": "Cyprus-Real.Estate",
+  "count": 4308,
+  "status": "fresh",
+  "lastSuccess": "2026-12-25T09:55:29.605Z",
+  "error": null
+ },
+ {
+  "source": "Cyprus Estate Agency",
+  "count": 18,
+  "status": "fresh",
+  "lastSuccess": "2026-12-25T09:55:29.605Z",
+  "error": null
+ },
+ {
+  "source": "Galaxia Estates",
+  "count": 580,
+  "status": "fresh",
+  "lastSuccess": "2026-12-25T09:55:29.605Z",
+  "error": null
+ },
+ {
+  "source": "Gordian",
+  "count": 11,
+  "status": "fresh",
+  "lastSuccess": "2026-12-25T09:55:29.605Z",
+  "error": null
+ },
+ {
+  "source": "Altia",
+  "count": 5,
+  "status": "fresh",
+  "lastSuccess": "2026-12-25T09:55:29.605Z",
+  "error": null
  }
 ]
