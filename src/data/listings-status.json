@@ -1,9 +1,72 @@
 [
  {
-  "source": "Giovani Homes",
-  "count": 348,
+  "source": "Altamira Real Estate",
+  "count": 127,
   "status": "fresh",
-  "lastSuccess": "2026-12-25T10:02:00.694Z",
+  "lastSuccess": "2026-12-26T08:32:37.207Z",
+  "error": null
+ },
+ {
+  "source": "Zyprus",
+  "count": 1320,
+  "status": "fresh",
+  "lastSuccess": "2026-12-26T08:32:37.207Z",
+  "error": null
+ },
+ {
+  "source": "BidX1",
+  "count": 5,
+  "status": "fresh",
+  "lastSuccess": "2026-12-26T08:32:37.207Z",
+  "error": null
+ },
+ {
+  "source": "FOX Realty",
+  "count": 1989,
+  "status": "fresh",
+  "lastSuccess": "2026-12-26T08:32:37.207Z",
+  "error": null
+ },
+ {
+  "source": "Kadis Estates",
+  "count": 1724,
+  "status": "fresh",
+  "lastSuccess": "2026-12-26T08:32:37.207Z",
+  "error": null
+ },
+ {
+  "source": "Kazo Real Estate",
+  "count": 3316,
+  "status": "fresh",
+  "lastSuccess": "2026-12-26T08:32:37.207Z",
+  "error": null
+ },
+ {
+  "source": "Cyprus Properties",
+  "count": 2157,
+  "status": "fresh",
+  "lastSuccess": "2026-12-26T08:32:37.207Z",
+  "error": null
+ },
+ {
+  "source": "NCH Real Estate",
+  "count": 1759,
+  "status": "fresh",
+  "lastSuccess": "2026-12-26T08:32:37.207Z",
+  "error": null
+ },
+ {
+  "source": "DOM real estate",
+  "count": 4012,
+  "status": "fresh",
+  "lastSuccess": "2026-12-26T08:32:37.207Z",
+  "error": null
+ },
+ {
+  "source": "Cyprus-Real.Estate",
+  "count": 6043,
+  "status": "fresh",
+  "lastSuccess": "2026-12-26T08:32:37.207Z",
   "error": null
  },
  {
@@ -14,38 +77,10 @@
   "error": null
  },
  {
-  "source": "Zyprus",
-  "count": 1320,
-  "status": "fresh",
-  "lastSuccess": "2026-12-25T08:51:11.209Z",
-  "error": null
- },
- {
-  "source": "Altamira Real Estate",
-  "count": 94,
-  "status": "fresh",
-  "lastSuccess": "2026-12-25T08:51:11.209Z",
-  "error": null
- },
- {
   "source": "eAuction Cyprus",
   "count": 48,
   "status": "carried",
   "lastSuccess": null,
-  "error": null
- },
- {
-  "source": "BidX1",
-  "count": 4,
-  "status": "fresh",
-  "lastSuccess": "2026-12-25T08:51:11.209Z",
-  "error": null
- },
- {
-  "source": "Kadis Estates",
-  "count": 345,
-  "status": "fresh",
-  "lastSuccess": "2026-12-25T08:51:11.209Z",
   "error": null
  },
  {
@@ -56,45 +91,17 @@
   "error": "Pafilia: page 1 failed (HTTP 200, unreadable body: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON)"
  },
  {
-  "source": "Kazo Real Estate",
-  "count": 2201,
-  "status": "fresh",
-  "lastSuccess": "2026-12-25T08:51:11.209Z",
-  "error": null
- },
- {
-  "source": "Cyprus Properties",
-  "count": 755,
-  "status": "fresh",
-  "lastSuccess": "2026-12-25T08:51:11.209Z",
-  "error": null
- },
- {
-  "source": "NCH Real Estate",
-  "count": 434,
+  "source": "Giovani Homes",
+  "count": 239,
   "status": "carried",
-  "lastSuccess": "2026-12-25T08:51:11.209Z",
-  "error": null
- },
- {
-  "source": "DOM real estate",
-  "count": 1634,
-  "status": "fresh",
-  "lastSuccess": "2026-12-25T08:51:11.209Z",
-  "error": null
+  "lastSuccess": "2026-12-25T10:02:00.694Z",
+  "error": "returned no listings"
  },
  {
   "source": "home.cy",
   "count": 13,
   "status": "carried",
   "lastSuccess": null,
-  "error": null
- },
- {
-  "source": "FOX Realty",
-  "count": 422,
-  "status": "fresh",
-  "lastSuccess": "2026-12-25T08:51:11.209Z",
   "error": null
  },
  {
@@ -110,12 +117,5 @@
   "status": "carried",
   "lastSuccess": "2026-12-16T13:34:07.549Z",
   "error": "A Place in the Sun: page 1 failed (HTTP 403, bot challenge)"
- },
- {
-  "source": "Cyprus-Real.Estate",
-  "count": 1867,
-  "status": "fresh",
-  "lastSuccess": "2026-12-25T08:51:11.209Z",
-  "error": null
  }
 ]
