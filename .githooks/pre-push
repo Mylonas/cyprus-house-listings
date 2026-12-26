@@ -4,3 +4,11 @@ node scripts/check-encoding.mjs || {
   echo "pre-push: fix with 'node scripts/check-encoding.mjs --fix', commit, then push again." >&2
   exit 1
 }
+
+# Leaked-secret scan of the outgoing commits. The shared script lives in
+# claude-config (git-hooks/) and is skipped where it is not installed.
+# Keep this last: it reads the pushed refs from stdin.
+secret_scan="$HOME/.config/git/hooks/pre-push"
+if [ -x "$secret_scan" ]; then
+  SECRET_SCAN_NO_CHAIN=1 "$secret_scan" "$@" || exit 1
+fi
