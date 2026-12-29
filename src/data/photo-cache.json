@@ -2247,5 +2247,10 @@
  "https://cyprus-real.estate/property/o58340/": {
   "image": null,
   "checkedAt": "2026-12-17T09:13:43.170Z"
+ },
+ "https://nchrealestate.com/property-59331/plot-for-sale-in-kiti-larnaca": {
+  "image": "https://estbd.io/1:1e4b4ca5/59331/thumb/6ae4d8067475c.jpg",
+  "replaces": "https://estbd.io/1:1e4b4ca5/59696/thumb/497b82a37a58cc90.jpg",
+  "checkedAt": "2026-12-29T10:57:03.104Z"
  }
 }
