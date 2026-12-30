@@ -1,87 +1,108 @@
 [
  {
-  "source": "Giovani Homes",
-  "count": 139,
-  "status": "fresh",
-  "lastSuccess": "2026-12-29T10:56:50.923Z",
-  "error": null
- },
- {
-  "source": "Danos",
-  "count": 35,
-  "status": "fresh",
-  "lastSuccess": "2026-12-29T10:56:50.923Z",
-  "error": null
- },
- {
   "source": "Zyprus",
-  "count": 3774,
+  "count": 3775,
   "status": "fresh",
-  "lastSuccess": "2026-12-29T10:39:13.697Z",
+  "lastSuccess": "2026-12-30T10:09:21.777Z",
   "error": null
  },
  {
   "source": "Altamira Real Estate",
-  "count": 45,
+  "count": 29,
   "status": "fresh",
-  "lastSuccess": "2026-12-29T10:39:13.697Z",
+  "lastSuccess": "2026-12-30T10:09:21.777Z",
   "error": null
  },
  {
   "source": "BidX1",
   "count": 11,
   "status": "fresh",
-  "lastSuccess": "2026-12-29T10:39:13.697Z",
-  "error": null
- },
- {
-  "source": "Kadis Estates",
-  "count": 4920,
-  "status": "fresh",
-  "lastSuccess": "2026-12-29T10:39:13.697Z",
-  "error": null
- },
- {
-  "source": "Pafilia",
-  "count": 9,
-  "status": "carried",
-  "lastSuccess": "2026-12-28T10:41:45.201Z",
-  "error": "Pafilia: page 1 failed (HTTP 200, unreadable body: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON)"
- },
- {
-  "source": "Kazo Real Estate",
-  "count": 993,
-  "status": "fresh",
-  "lastSuccess": "2026-12-29T10:39:13.697Z",
-  "error": null
- },
- {
-  "source": "Cyprus Properties",
-  "count": 428,
-  "status": "fresh",
-  "lastSuccess": "2026-12-29T10:39:13.697Z",
-  "error": null
- },
- {
-  "source": "NCH Real Estate",
-  "count": 200,
-  "status": "carried",
-  "lastSuccess": "2026-12-29T10:39:13.697Z",
-  "error": null
- },
- {
-  "source": "DOM real estate",
-  "count": 10627,
-  "status": "fresh",
-  "lastSuccess": "2026-12-29T10:39:13.697Z",
+  "lastSuccess": "2026-12-30T10:09:21.777Z",
   "error": null
  },
  {
   "source": "FOX Realty",
-  "count": 1003,
+  "count": 4640,
   "status": "fresh",
-  "lastSuccess": "2026-12-29T10:39:13.697Z",
+  "lastSuccess": "2026-12-30T10:09:21.777Z",
   "error": null
+ },
+ {
+  "source": "Kadis Estates",
+  "count": 4977,
+  "status": "fresh",
+  "lastSuccess": "2026-12-30T10:09:21.777Z",
+  "error": null
+ },
+ {
+  "source": "NCH Real Estate",
+  "count": 1354,
+  "status": "fresh",
+  "lastSuccess": "2026-12-30T10:09:21.777Z",
+  "error": null
+ },
+ {
+  "source": "DOM real estate",
+  "count": 14140,
+  "status": "fresh",
+  "lastSuccess": "2026-12-30T10:09:21.777Z",
+  "error": null
+ },
+ {
+  "source": "Pafilia",
+  "count": 10,
+  "status": "fresh",
+  "lastSuccess": "2026-12-30T10:09:21.777Z",
+  "error": null
+ },
+ {
+  "source": "Cyprus-Real.Estate",
+  "count": 18116,
+  "status": "fresh",
+  "lastSuccess": "2026-12-30T10:09:21.777Z",
+  "error": null
+ },
+ {
+  "source": "Cyprus Estate Agency",
+  "count": 54,
+  "status": "fresh",
+  "lastSuccess": "2026-12-30T10:09:21.777Z",
+  "error": null
+ },
+ {
+  "source": "Galaxia Estates",
+  "count": 1924,
+  "status": "fresh",
+  "lastSuccess": "2026-12-30T10:09:21.777Z",
+  "error": null
+ },
+ {
+  "source": "Gordian",
+  "count": 33,
+  "status": "fresh",
+  "lastSuccess": "2026-12-30T10:09:21.777Z",
+  "error": null
+ },
+ {
+  "source": "Giovani Homes",
+  "count": 47,
+  "status": "carried",
+  "lastSuccess": "2026-12-29T10:56:50.923Z",
+  "error": "returned no listings"
+ },
+ {
+  "source": "Kazo Real Estate",
+  "count": 993,
+  "status": "carried",
+  "lastSuccess": "2026-12-29T10:39:13.697Z",
+  "error": "Kazo Real Estate (flat): page 1 failed (network error: page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://kazo.com.cy/real-estate?category=residential&main_category=sale&type=residential_apartment&area_1[]=CY\", waiting until \"domcontentloaded\"\n)"
+ },
+ {
+  "source": "Cyprus Properties",
+  "count": 428,
+  "status": "carried",
+  "lastSuccess": "2026-12-29T10:39:13.697Z",
+  "error": "Cyprus Properties (apartment): page 1 failed (network error: fetch failed)"
  },
  {
   "source": "A Place in the Sun",
@@ -91,38 +112,17 @@
   "error": "A Place in the Sun: page 1 failed (HTTP 403, bot challenge)"
  },
  {
-  "source": "Cyprus-Real.Estate",
-  "count": 4347,
-  "status": "fresh",
-  "lastSuccess": "2026-12-29T10:39:13.697Z",
-  "error": null
- },
- {
-  "source": "Cyprus Estate Agency",
-  "count": 18,
-  "status": "fresh",
-  "lastSuccess": "2026-12-29T10:39:13.697Z",
-  "error": null
- },
- {
-  "source": "Galaxia Estates",
-  "count": 579,
-  "status": "fresh",
-  "lastSuccess": "2026-12-29T10:39:13.697Z",
-  "error": null
- },
- {
-  "source": "Gordian",
-  "count": 11,
-  "status": "fresh",
-  "lastSuccess": "2026-12-29T10:39:13.697Z",
-  "error": null
+  "source": "Danos",
+  "count": 26,
+  "status": "carried",
+  "lastSuccess": "2026-12-29T10:56:50.923Z",
+  "error": "Danos: page 1 failed (HTTP 403 https://www.danos.com.cy/wp-json/wp/v2/properties?per_page=40&page=1&_embed=wp:featuredmedia,wp:term)"
  },
  {
   "source": "Altia",
   "count": 5,
-  "status": "fresh",
+  "status": "carried",
   "lastSuccess": "2026-12-29T10:39:13.697Z",
-  "error": null
+  "error": "Altia (residential): page 1 failed (network error: fetch failed)"
  }
 ]

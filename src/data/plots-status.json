@@ -1,58 +1,37 @@
 [
  {
   "source": "Kadis Estates",
-  "count": 1437,
+  "count": 1433,
   "status": "fresh",
-  "lastSuccess": "2026-12-29T09:38:35.295Z",
-  "error": null
- },
- {
-  "source": "Kazo Real Estate",
-  "count": 799,
-  "status": "fresh",
-  "lastSuccess": "2026-12-29T09:38:35.295Z",
-  "error": null
- },
- {
-  "source": "Cyprus Properties",
-  "count": 1319,
-  "status": "fresh",
-  "lastSuccess": "2026-12-29T09:38:35.295Z",
+  "lastSuccess": "2026-12-30T09:18:25.120Z",
   "error": null
  },
  {
   "source": "NCH Real Estate",
   "count": 308,
   "status": "fresh",
-  "lastSuccess": "2026-12-29T09:38:35.295Z",
+  "lastSuccess": "2026-12-30T09:18:25.120Z",
   "error": null
  },
  {
   "source": "Cyprus Estate Agency",
   "count": 91,
   "status": "fresh",
-  "lastSuccess": "2026-12-29T09:38:35.295Z",
+  "lastSuccess": "2026-12-30T09:18:25.120Z",
   "error": null
  },
  {
   "source": "Galaxia Estates",
   "count": 706,
   "status": "fresh",
-  "lastSuccess": "2026-12-29T09:38:35.295Z",
+  "lastSuccess": "2026-12-30T09:18:25.120Z",
   "error": null
  },
  {
   "source": "Gordian",
   "count": 273,
   "status": "fresh",
-  "lastSuccess": "2026-12-29T09:38:35.295Z",
-  "error": null
- },
- {
-  "source": "Altia",
-  "count": 248,
-  "status": "fresh",
-  "lastSuccess": "2026-12-29T09:38:35.295Z",
+  "lastSuccess": "2026-12-30T09:18:25.120Z",
   "error": null
  },
  {
@@ -68,6 +47,27 @@
   "status": "carried",
   "lastSuccess": null,
   "error": "eAuction Cyprus (subtype 12, status 3): page 1 failed (HTTP 500)"
+ },
+ {
+  "source": "Kazo Real Estate",
+  "count": 419,
+  "status": "carried",
+  "lastSuccess": "2026-12-29T09:38:35.295Z",
+  "error": "Kazo Real Estate (plot): page 1 failed (network error: page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://kazo.com.cy/real-estate?category=land&main_category=sale&area_1[]=CY\", waiting until \"domcontentloaded\"\n)"
+ },
+ {
+  "source": "Cyprus Properties",
+  "count": 941,
+  "status": "carried",
+  "lastSuccess": "2026-12-29T09:38:35.295Z",
+  "error": "Cyprus Properties (land): page 1 failed (network error: fetch failed)"
+ },
+ {
+  "source": "Altia",
+  "count": 87,
+  "status": "carried",
+  "lastSuccess": "2026-12-29T09:38:35.295Z",
+  "error": "Altia (land): page 1 failed (network error: fetch failed)"
  },
  {
   "source": "Danos",

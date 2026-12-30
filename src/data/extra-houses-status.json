@@ -1,37 +1,37 @@
 [
  {
-  "source": "Danos",
-  "count": 18,
-  "status": "fresh",
-  "lastSuccess": "2026-12-29T10:56:51.001Z",
-  "error": null
- },
- {
   "source": "Cyprus Estate Agency",
-  "count": 60,
+  "count": 61,
   "status": "fresh",
-  "lastSuccess": "2026-12-29T10:41:34.081Z",
+  "lastSuccess": "2026-12-30T10:10:59.533Z",
   "error": null
  },
  {
   "source": "Galaxia Estates",
-  "count": 813,
+  "count": 833,
   "status": "fresh",
-  "lastSuccess": "2026-12-29T10:41:34.081Z",
+  "lastSuccess": "2026-12-30T10:10:59.533Z",
   "error": null
  },
  {
   "source": "Gordian",
   "count": 25,
   "status": "fresh",
-  "lastSuccess": "2026-12-29T10:41:34.081Z",
+  "lastSuccess": "2026-12-30T10:10:59.533Z",
   "error": null
+ },
+ {
+  "source": "Danos",
+  "count": 18,
+  "status": "carried",
+  "lastSuccess": "2026-12-29T10:56:51.001Z",
+  "error": "Danos: page 1 failed (HTTP 403 https://www.danos.com.cy/wp-json/wp/v2/properties?per_page=40&page=1&_embed=wp:featuredmedia,wp:term)"
  },
  {
   "source": "Altia",
   "count": 18,
-  "status": "fresh",
+  "status": "carried",
   "lastSuccess": "2026-12-29T10:41:34.081Z",
-  "error": null
+  "error": "Altia (residential): page 1 failed (network error: fetch failed)"
  }
 ]
