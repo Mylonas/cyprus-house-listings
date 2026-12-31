@@ -1,9 +1,37 @@
 [
  {
-  "source": "Danos",
-  "count": 73,
+  "source": "Kadis Estates",
+  "count": 1430,
   "status": "fresh",
-  "lastSuccess": "2026-12-30T10:18:52.802Z",
+  "lastSuccess": "2026-12-31T09:18:50.381Z",
+  "error": null
+ },
+ {
+  "source": "NCH Real Estate",
+  "count": 308,
+  "status": "fresh",
+  "lastSuccess": "2026-12-31T09:18:50.381Z",
+  "error": null
+ },
+ {
+  "source": "Cyprus Estate Agency",
+  "count": 91,
+  "status": "fresh",
+  "lastSuccess": "2026-12-31T09:18:50.381Z",
+  "error": null
+ },
+ {
+  "source": "Galaxia Estates",
+  "count": 706,
+  "status": "fresh",
+  "lastSuccess": "2026-12-31T09:18:50.381Z",
+  "error": null
+ },
+ {
+  "source": "Gordian",
+  "count": 273,
+  "status": "fresh",
+  "lastSuccess": "2026-12-31T09:18:50.381Z",
   "error": null
  },
  {
@@ -21,13 +49,6 @@
   "error": "eAuction Cyprus (subtype 12, status 3): page 1 failed (HTTP 500)"
  },
  {
-  "source": "Kadis Estates",
-  "count": 1050,
-  "status": "fresh",
-  "lastSuccess": "2026-12-30T09:18:25.120Z",
-  "error": null
- },
- {
   "source": "Kazo Real Estate",
   "count": 419,
   "status": "carried",
@@ -42,32 +63,11 @@
   "error": "Cyprus Properties (land): page 1 failed (network error: fetch failed)"
  },
  {
-  "source": "NCH Real Estate",
-  "count": 98,
+  "source": "Danos",
+  "count": 61,
   "status": "carried",
-  "lastSuccess": "2026-12-30T09:18:25.120Z",
-  "error": null
- },
- {
-  "source": "Cyprus Estate Agency",
-  "count": 69,
-  "status": "fresh",
-  "lastSuccess": "2026-12-30T09:18:25.120Z",
-  "error": null
- },
- {
-  "source": "Galaxia Estates",
-  "count": 706,
-  "status": "fresh",
-  "lastSuccess": "2026-12-30T09:18:25.120Z",
-  "error": null
- },
- {
-  "source": "Gordian",
-  "count": 10,
-  "status": "fresh",
-  "lastSuccess": "2026-12-30T09:18:25.120Z",
-  "error": null
+  "lastSuccess": "2026-12-30T10:18:52.802Z",
+  "error": "Danos: page 1 failed (HTTP 403 https://www.danos.com.cy/wp-json/wp/v2/properties?per_page=40&page=1&_embed=wp:featuredmedia,wp:term)"
  },
  {
   "source": "Altia",
