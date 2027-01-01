@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { parseOfferCards } from '../scripts/sources-new/offer.mjs';
+import { parseMyreCards } from '../scripts/sources-new/myrealestate.mjs';
+
+test('Offer card: dotted price, plot and covered area, place', () => {
+  const [c] = parseOfferCards(`<article class="list-item"> <img src="/web_images/a.jpg" class="b_r_6 img-responsive js-gallery-img" />
+    <span class="cat-name"> Location: Agios Tychonas, Limassol district</span>
+    <h3 class="cls-title title-a"> <a href="/en/new-villa/21-864017/" aria-label="x"> New Villa </a> </h3>
+    <li class="beds" title="Bedrooms">3</li> <li class="plot" title="Plot Area">650 <span>m²</span></li>
+    <li class="covered" title="Covered Area">230 <span>m²</span></li><p class="price mf_s_d">&euro;1.790.000</p></article>`);
+  assert.deepEqual([c.ref, c.price, c.plot, c.covered, c.beds, c.place], ['864017', 1790000, 650, 230, 3, 'Agios Tychonas, Limassol']);
+});
+const myre = (status) => `<div class='qobrix-property property-status-${status} property-item'> <a href='https://myrealestatecyprus.com/property/field-in-anafotida/1852/' class="x">
+  <img src="data:x" title="Field in Anafotida, Larnaca" data-lazy-src="https://x/featured_photo/large"><noscript><img title="y"></noscript>
+  <div class="et_pb_text_inner">€235,000</div><div class="et_pb_text_inner"><p>Field in Anafotida, Larnaca</p></div><div class="et_pb_text_inner"><p>Larnaca, Anafotida</p></div>
+  <span class='feature-image'><img alt="land_type" data-lazy-src="/a.png"><noscript><img alt="land_type"></noscript> </span> <span class='feature-value'> Field </span>
+  <span class='feature-image'><img alt="plot_area_amount" data-lazy-src="/a.png"> </span> <span class='feature-value'> 16,389m² </span></div>`;
+test('My Real Estate card: land is told by its land_type field', () => {
+  const [c] = parseMyreCards(myre('available'));
+  assert.deepEqual([c.kind, c.price, c.place, c.field.plot_area_amount, c.ref], ['plot', 235000, 'Larnaca, Anafotida', '16,389m²', '1852']);
+});
+test('My Real Estate card: sold ads are left out', () => assert.equal(parseMyreCards(myre('sold')).length, 0));
