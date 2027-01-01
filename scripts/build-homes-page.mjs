@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
  * build-homes-page.mjs
- * Combined "Houses & Flats" page (dev only).
+ * Combined houses, flats and plots page (dev only).
  *
  * Reads src/data/listings.json (houses; rows whose title clearly says
  * apartment/flat/studio/penthouse are reclassified as flats) and the optional
- * src/data/flats.json (flats). Dedupes by link, writes the page shell to
+ * src/data/flats.json (flats) and src/data/plots.json (plots). Dedupes by link, writes the page shell to
  * public/homes.html and the data to public/data/homes.json, fetched at runtime.
  * If the JSON would approach Cloudflare Pages' 25 MB per-file limit it is split
  * into public/data/homes-N.json parts, with homes.json acting as a manifest.
@@ -28,6 +28,7 @@ const FIELDS = [
   'price', 'priceDisplay', 'beds', 'baths', 'houseSqm', 'plotSqm',
   'buildYear', 'propertyType', 'share', 'auctionDate',
   'posted', 'postedTs', 'lat', 'lng', 'kind', 'upd',
+  'plotType', 'zone', 'z', 'density', 'coverage', // plots only
 ];
 const PART_LIMIT = 20 * 1024 * 1024; // stay well under 25 MB per file
 const FLAT_RE = /\b(apartments?|flats?|studios?|penthouses?)\b/i;
@@ -54,6 +55,7 @@ import { photoFor, isPastAuction } from './lib/photos.mjs';
 import { freshness } from './lib/freshness.mjs';
 import { homeArea } from './lib/area.mjs';
 import { withoutReposts } from './lib/aggregate.mjs';
+import { plotRows } from './lib/plot-rows.mjs';
 
 // Untrusted scrape output: only http(s) URLs survive.
 const httpUrl = (u) => (typeof u === 'string' && /^https?:\/\/\S+$/i.test(u.trim()) ? u.trim() : null);
@@ -81,14 +83,20 @@ const add = (l, kind) => {
 // Flats first so an explicit flat record wins a link clash with a house row.
 for (const l of flatsRaw) add(l, 'flat');
 for (const l of houses) add(l, FLAT_RE.test(l.title || '') ? 'flat' : 'house');
+for (const l of plotRows(opt('src/data/plots.json') ?? [], freshness('plots', 'plot'))) {
+  const link = httpUrl(l.link);
+  if (!link || seen.has(link)) continue;
+  seen.add(link);
+  all.push({ ...l, title: unescapeU(l.title), link, kind: 'plot' });
+}
 const items = slim(all, FIELDS);
 console.log(`Dropped ${dropped.rent} rentals/implausible prices and ${dropped.nonHome} non-homes.`);
 
 // Sources panel
-// A source can have a houses feed and a flats feed; show the older date of the
-// two so a stale half is never hidden behind a fresh one.
+// A source can have a feed per kind of property; show the oldest date of them
+// so a stale half is never hidden behind a fresh one.
 const status = new Map();
-for (const file of ['listings', 'extra-houses', 'flats']) {
+for (const file of ['listings', 'extra-houses', 'flats', 'plots']) {
   const raw = opt(`src/data/${file}-status.json`);
   if (!raw || typeof raw !== 'object') continue;
   const rows = Array.isArray(raw) ? raw : Object.entries(raw).map(([k, v]) => ({ source: k, ...v }));
@@ -96,17 +104,17 @@ for (const file of ['listings', 'extra-houses', 'flats']) {
     if (!r?.source || !r.count) continue;
     const prev = status.get(r.source);
     if (!prev) { status.set(r.source, r); continue; }
-    const t = (x) => Date.parse(x.lastSuccess ?? '') || 0;
+    const t = (x) => Date.parse(x.lastSuccess ?? '') || Infinity; // a feed with no date never hides one with a date
     if (t(r) < t(prev)) status.set(r.source, r);
   }
 }
 const bySource = new Map();
 for (const l of items) {
-  const r = bySource.get(l.source) ?? { source: l.source, houses: 0, flats: 0 };
-  r[l.kind === 'flat' ? 'flats' : 'houses']++;
+  const r = bySource.get(l.source) ?? { source: l.source, houses: 0, flats: 0, plots: 0 };
+  r[l.kind + 's']++;
   bySource.set(l.source, r);
 }
-for (const [name, s] of status) if (!bySource.has(name)) bySource.set(name, { source: name, houses: 0, flats: 0 });
+for (const [name, s] of status) if (!bySource.has(name)) bySource.set(name, { source: name, houses: 0, flats: 0, plots: 0 });
 const validDate = (d) => (typeof d === 'string' && !isNaN(Date.parse(d)) ? d : null);
 const sources = [...bySource.values()].map((r) => {
   const s = status.get(r.source);
@@ -117,7 +125,7 @@ const sources = [...bySource.values()].map((r) => {
     if (typeof s.status === 'string') out.status = s.status.slice(0, 40);
   }
   return out;
-}).sort((a, b) => (b.houses + b.flats) - (a.houses + a.flats));
+}).sort((a, b) => (b.houses + b.flats + b.plots) - (a.houses + a.flats + a.plots));
 
 const dataDir = path.join(root, 'public/data');
 mkdirSync(dataDir, { recursive: true });
@@ -155,5 +163,5 @@ if (Buffer.byteLength(single) <= PART_LIMIT) {
 writeFileSync(path.join(root, 'public/homes.html'), readFileSync(path.join(root, 'src/template/homes.html'), 'utf-8'));
 
 const mb = sizes.map((b) => (b / 1048576).toFixed(1)).join(' + ');
-const nFlat = items.filter((i) => i.kind === 'flat').length;
-console.log(`Built public/homes.html: ${items.length} listings (${items.length - nFlat} houses, ${nFlat} flats); data ${mb} MB in ${sizes.length} file(s).`);
+const count = (k) => items.filter((i) => i.kind === k).length;
+console.log(`Built public/homes.html: ${items.length} listings (${count('house')} houses, ${count('flat')} flats, ${count('plot')} plots); data ${mb} MB in ${sizes.length} file(s).`);

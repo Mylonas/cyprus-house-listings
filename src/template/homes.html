@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cyprus Houses &amp; Flats (DEV)</title>
-<meta name="description" content="Dev preview: combined houses and flats listings for Cyprus.">
+<title>Cyprus Houses, Flats &amp; Plots (DEV)</title>
+<meta name="description" content="Dev preview: combined houses, flats and plots listings for Cyprus.">
 <meta name="robots" content="noindex,nofollow">
 <style>
   :root {
@@ -88,6 +88,12 @@
   .leaflet-popup-content b { font-size:14px; }
   .leaflet-popup-content a { color:var(--accent); font-weight:600; }
 
+  #zoneFilter { max-width:190px; }
+  .help { display:inline-flex; align-items:center; justify-content:center; width:14px; height:14px; margin-left:2px;
+          border-radius:50%; background:#e5e7eb; color:var(--tag); font-size:10px; font-weight:700; text-decoration:none; vertical-align:text-top; }
+  .help:hover { background:var(--accent); color:#fff; }
+  .card-meta span.build { background:#e0e7ff; color:#3730a3; font-weight:600; }
+  .kind-tag.plot { background:#bbf7d0; color:#14532d; }
   .dev-badge { display:inline-block; background:#dc2626; color:#fff; font-size:10px; font-weight:800; letter-spacing:.08em; padding:2px 7px; border-radius:4px; vertical-align:middle; margin-left:8px; }
   .kind-toggle { display:inline-flex; border:2px solid var(--accent); border-radius:10px; overflow:hidden; }
   .kind-toggle button { border:0; background:#fff; color:var(--accent); font-size:14px; font-weight:700; padding:9px 18px; cursor:pointer; }
@@ -125,8 +131,8 @@
 <body>
 
 <header>
-  <div class="nav"><a href="homes.html" class="current">🏠 Houses &amp; Flats</a><a href="plots.html">🟩 Plots &amp; Land</a><a href="faq.html">📖 Zones FAQ</a></div>
-  <h1>Cyprus Houses &amp; Flats <span class="dev-badge">DEV</span></h1>
+  <div class="nav"><a href="homes.html" class="current">🏠 Houses, Flats &amp; Plots</a><a href="faq.html">📖 Zones FAQ</a></div>
+  <h1>Cyprus Houses, Flats &amp; Plots <span class="dev-badge">DEV</span></h1>
   <p>Development preview. Aggregated from many sources, duplicates removed by link. For internal review only; verify all details on the source site.</p>
   <div class="stats" id="statsBar"></div>
 </header>
@@ -135,6 +141,7 @@
   <button type="button" data-kind="all" class="active">All <span data-count="all"></span></button>
   <button type="button" data-kind="house">Houses <span data-count="house"></span></button>
   <button type="button" data-kind="flat">Flats <span data-count="flat"></span></button>
+  <button type="button" data-kind="plot">Plots <span data-count="plot"></span></button>
 </div></div>
 <div class="filters">
   <div class="filter-group grow">
@@ -153,23 +160,35 @@
     <label>Max price (€)</label>
     <input type="number" id="maxPrice" placeholder="No limit">
   </div>
-  <div class="filter-group">
-    <label>Min house m²</label>
+  <div class="filter-group" data-for="all house flat">
+    <label>Min house or flat m²</label>
     <input type="number" id="minSqm" placeholder="0">
   </div>
-  <div class="filter-group plot-ui">
-    <label>Min plot m² (houses)</label>
+  <div class="filter-group" data-for="all house plot">
+    <label>Min plot m²</label>
     <input type="number" id="minPlot" placeholder="0">
   </div>
-  <div class="filter-group plot-ui">
-    <label>Max plot m² (houses)</label>
+  <div class="filter-group" data-for="all house plot">
+    <label>Max plot m²</label>
     <input type="number" id="maxPlot" placeholder="No limit">
   </div>
-  <div class="filter-group">
+  <div class="filter-group" data-for="plot">
+    <label for="typeFilter">Plot type</label>
+    <select id="typeFilter"><option value="">All</option></select>
+  </div>
+  <div class="filter-group" data-for="plot">
+    <label for="zoneFilter">Planning zone <a href="faq.html" class="help" title="What do these codes mean?">?</a></label>
+    <select id="zoneFilter"><option value="">All</option></select>
+  </div>
+  <div class="filter-group" data-for="plot">
+    <label for="minDensity">Min build % <a href="faq.html#reading" class="help" title="Building coefficient: how much floor area the plot allows">?</a></label>
+    <input type="number" id="minDensity" placeholder="Any" min="0" max="400">
+  </div>
+  <div class="filter-group" data-for="all house flat">
     <label>Built after</label>
     <input type="number" id="minYear" placeholder="Any year" min="1900" max="2030">
   </div>
-  <div class="filter-group">
+  <div class="filter-group" data-for="all house flat">
     <label>Min bedrooms</label>
     <select id="minBeds">
       <option value="">Any</option>
@@ -190,16 +209,7 @@
   </div>
   <div class="filter-group">
     <label>Sort by</label>
-    <select id="sortBy">
-      <option value="price_asc">Price: low to high</option>
-      <option value="price_desc">Price: high to low</option>
-      <option value="sqm_desc">House size: largest first</option>
-      <option value="plot_desc">Plot size: largest first</option>
-      <option value="pphouse_asc">Price per house m²: low to high</option>
-      <option value="ppsqm_asc">Price per plot m²: low to high</option>
-      <option value="ppsqm_desc">Price per plot m²: high to low</option>
-      <option value="recent">Most recently posted</option>
-    </select>
+    <select id="sortBy"></select>
   </div>
   <div class="filter-group">
     <label>Source</label>
@@ -209,7 +219,7 @@
 </div>
 
 <details class="sources-panel" id="sourcesPanel"><summary>Sources (<span id="srcSummary"></span>)</summary>
-  <div class="sources-wrap"><table><thead><tr><th>Source</th><th>Houses</th><th>Flats</th><th>Last refreshed</th></tr></thead><tbody id="srcBody"></tbody></table></div>
+  <div class="sources-wrap"><table><thead><tr><th>Source</th><th>Houses</th><th>Flats</th><th>Plots</th><th>Last refreshed</th></tr></thead><tbody id="srcBody"></tbody></table></div>
   <div class="geo-note" id="srcNote" style="margin-top:6px"></div>
 </details>
 <div id="loading">Loading listings…</div>
@@ -238,19 +248,113 @@ const safeUrl = u => (typeof u === 'string' && /^https?:\/\//i.test(u)) ? u : ''
 const imgSrc = u => (typeof u === 'string' && /^\/(eauction-photos|ad-photos)\/[\w.-]+$/.test(u)) ? u : safeUrl(u);
 const STALE_DAYS = 7;
 
+const districtSet = new Set(), typeSet = new Set(), sourceKinds = new Map(); // source -> kinds it lists
 let LISTINGS = [], sources = [], districts = [], sourceCounts = new Map(), META = { sources: [] };
 
 // Ads whose source we have not managed to refresh recently may be sold or gone.
 // `upd` is hours since the epoch; none means never refreshed, so always stale.
 const isStale = (l, days) => days != null && !(l.upd && Date.now() / 3600e3 - l.upd <= days * 24);
-const state = { staleDays: 5, kind: 'all', sources: new Set(), district: '', minPrice: null, maxPrice: null, minSqm: null, minPlot: null, maxPlot: null, minYear: null, minBeds: null, sort: 'price_asc', q: '', view: 'grid' };
+const state = { staleDays: 5, kind: 'all', sources: new Set(), district: '', minPrice: null, maxPrice: null, minSqm: null, minPlot: null, maxPlot: null, minYear: null, minBeds: null, plotType: '', zone: '', minDensity: null, sort: 'price_asc', q: '', view: 'grid' };
+
+// [value, label, kinds it makes sense for]
+const SORTS = [
+  ['price_asc', 'Price: low to high'],
+  ['price_desc', 'Price: high to low'],
+  ['sqm_desc', 'House or flat size: largest first', 'all house flat'],
+  ['plot_desc', 'Plot size: largest first', 'all house plot'],
+  ['plot_asc', 'Plot size: smallest first', 'plot'],
+  ['pphouse_asc', 'Price per house or flat m²: low to high', 'all house flat'],
+  ['ppsqm_asc', 'Price per plot m²: low to high', 'all house plot'],
+  ['ppsqm_desc', 'Price per plot m²: high to low', 'all house plot'],
+  ['buildable_desc', 'Buildable floor area: largest first', 'plot'],
+  ['ppbuild_asc', 'Price per buildable m²: low to high', 'plot'],
+  ['recent', 'Most recently posted'],
+];
+const inKind = (l) => state.kind === 'all' || l.kind === state.kind;
+
+/* ── planning zone filter (plots) ──────────────────────────────────────────
+ * `l.z` is precomputed at build time (scripts/lib/plot-rows.mjs): canonical
+ * codes, plus `*Group` tokens for zones given in words. The select offers a
+ * whole group ("Any residential") and each code beneath it.
+ */
+const ZONE_GROUPS = {
+  Η:'Residential', Κα:'Residential', Πα:'Residential', ΚΓ:'Residential',
+  Π:'Holiday residence', Πκ:'Holiday residence',
+  Γ:'Agricultural / countryside', Γα:'Agricultural / countryside',
+  Ζ:'Protection', Δα:'Protection', Τ:'Tourist', ΤΓ:'Tourist',
+  Εα:'Commercial', Εβ:'Commercial',
+  Βα:'Industrial', Ββ:'Industrial', Βγ:'Industrial', Β:'Industrial',
+  Βδ:'Craft industry', Βε:'Craft industry', Βστ:'Craft industry', Ε:'Craft industry',
+  Γβ:'Livestock', Γγ:'Livestock', Δ:'Livestock', Αα:'Public uses', ΛΖ:'Quarry',
+};
+const ZONE_GROUP_ORDER = ['Residential','Agricultural / countryside','Protection','Tourist',
+  'Commercial','Holiday residence','Industrial','Craft industry','Livestock','Public uses','Quarry'];
+
+const zoneGroupOf = t => t[0] === '*' ? t.slice(1) : (ZONE_GROUPS[(t.match(/^[Α-Ωα-ω]+?(?=\d)/) || [t])[0]] ?? null);
+
+function buildZoneFilter(plots){
+  const sel = document.getElementById('zoneFilter');
+  // Counted from the plots being listed, so they follow the stale-ads choice.
+  const zoneCodeCounts = new Map(), zoneGroupCounts = new Map();
+  for (const l of plots) {
+    if (!l.z) continue;
+    const groups = new Set();
+    for (const t of l.z) {
+      if (t[0] !== '*') zoneCodeCounts.set(t, (zoneCodeCounts.get(t) || 0) + 1);
+      const g = zoneGroupOf(t);
+      if (g) groups.add(g);
+    }
+    for (const g of groups) zoneGroupCounts.set(g, (zoneGroupCounts.get(g) || 0) + 1);
+  }
+  sel.length = 1; // keep "All"
+  const frag = document.createDocumentFragment();
+  // Sort codes by family, then density number, then variant — Η1, Η2, Η2β, Η3.
+  const codesByGroup = new Map();
+  for (const code of zoneCodeCounts.keys()) {
+    const g = zoneGroupOf(code);
+    if (!g) continue;
+    if (!codesByGroup.has(g)) codesByGroup.set(g, []);
+    codesByGroup.get(g).push(code);
+  }
+  const parts = c => { const m = c.match(/^([Α-Ωα-ω]+?)(\d+)(.*)$/); return m ? [m[1], +m[2], m[3]] : [c, 0, '']; };
+
+  for (const group of ZONE_GROUP_ORDER) {
+    if (!zoneGroupCounts.has(group)) continue;
+    const og = document.createElement('optgroup');
+    og.label = group;
+    const any = document.createElement('option');
+    any.value = 'g:' + group;
+    any.textContent = `Any ${group.toLowerCase()} (${zoneGroupCounts.get(group)})`;
+    og.appendChild(any);
+    for (const code of (codesByGroup.get(group) || []).sort((a,b) => {
+      const A = parts(a), B = parts(b);
+      return A[0].localeCompare(B[0],'el') || A[1]-B[1] || A[2].localeCompare(B[2],'el');
+    })) {
+      const o = document.createElement('option');
+      o.value = 'c:' + code;
+      o.textContent = `${code} (${zoneCodeCounts.get(code)})`;
+      og.appendChild(o);
+    }
+    frag.appendChild(og);
+  }
+  sel.appendChild(frag);
+  sel.value = state.zone;
+  if (sel.value !== state.zone) { state.zone = ''; sel.value = ''; } // no such plots any more
+}
+
+function matchesZone(l, sel){
+  if (!l.z) return false;
+  if (sel[0] === 'c') return l.z.includes(sel.slice(2));
+  const group = sel.slice(2);
+  return l.z.some(t => zoneGroupOf(t) === group);
+}
 
 function shortSource(s){ if (s === 'A Place in the Sun') return 'APITS'; return s.split(' ')[0]; }
 
 function renderChips(){
   const el = document.getElementById('sourceChips');
   el.innerHTML = '';
-  sources.forEach(s => {
+  sources.filter(s => sourceKinds.get(s).has(state.kind)).forEach(s => {
     const chip = document.createElement('div');
     chip.className = 'chip' + (state.sources.has(s) ? ' active' : '');
     chip.textContent = s + ' (' + (sourceCounts.get(s) || 0) + ')';
@@ -306,14 +410,20 @@ function ppSqm(l, fallback){
 // Price per m² of the home itself (covered area, not the plot). Ads without a
 // price or a believable covered area go last.
 function ppHouse(l){
-  return (l.price && l.houseSqm >= 15) ? l.price / l.houseSqm : 1e15;
+  return (l.kind !== 'plot' && l.price && l.houseSqm >= 15) ? l.price / l.houseSqm : 1e15;
 }
+// Floor area the plot actually permits — plot area × building coefficient. The
+// honest comparator between a big plot in a restrictive zone and a small one in
+// a permissive zone, which price per plot m² gets backwards.
+function buildable(l){ return (l.plotSqm && l.density) ? l.plotSqm * l.density / 100 : null; }
+function ppBuild(l, fallback){ const b = buildable(l); return (l.price && b) ? l.price / b : fallback; }
 // Format €/m² with enough precision for large cheap plots without noise.
 function fmtPerSqm(v){
   const s = v >= 10 ? Math.round(v).toLocaleString('en-US') : v >= 1 ? v.toFixed(1) : v.toFixed(2);
   return `€${s}/m²`;
 }
 
+const KIND_LABEL = { house: 'House', flat: 'Flat', plot: 'Plot' };
 function cardHtml(l){
   const imgUrl = imgSrc(l.image), href = safeUrl(l.link);
   const img = imgUrl
@@ -322,10 +432,17 @@ function cardHtml(l){
   const meta = [];
   if (l.beds) meta.push(`<span>${esc(l.beds)} bed</span>`);
   if (l.baths) meta.push(`<span>${esc(l.baths)} bath</span>`);
-  if (l.houseSqm) meta.push(`<span>${esc(l.houseSqm)} m² ${l.kind === 'flat' ? 'internal' : 'house'}</span>`);
-  if (l.plotSqm) meta.push(`<span>${esc(l.plotSqm)} m² plot</span>`);
+  if (l.houseSqm && l.kind !== 'plot') meta.push(`<span>${esc(l.houseSqm)} m² ${l.kind === 'flat' ? 'internal' : 'house'}</span>`);
+  if (l.plotSqm) meta.push(`<span>${esc(l.plotSqm.toLocaleString('en-US'))} m² plot</span>`);
   if (ppHouse(l) < 1e15) meta.push(`<span class="ppsqm">${fmtPerSqm(ppHouse(l))} ${l.kind === 'flat' ? 'flat' : 'house'}</span>`);
   if (l.price && l.plotSqm) meta.push(`<span class="ppsqm">${fmtPerSqm(l.price / l.plotSqm)} plot</span>`);
+  if (l.kind === 'plot') {
+    if (l.plotType) meta.push(`<span>${esc(l.plotType)}</span>`);
+    if (l.zone) meta.push(`<span>Zone ${esc(l.zone)}</span>`);
+    // Shown as floor area too: "90%" of a 500 m² plot is 450 m² of house.
+    if (l.density) meta.push(`<span class="build" title="Building coefficient: total floor area allowed, as a share of plot area">Build ${esc(l.density)}%${buildable(l) ? ' · ' + Math.round(buildable(l)).toLocaleString('en-US') + ' m²' : ''}</span>`);
+    if (l.coverage) meta.push(`<span title="Maximum share of the plot the building footprint may occupy">Cover ${esc(l.coverage)}%</span>`);
+  }
   if (l.buildYear) meta.push(`<span>Built ${esc(l.buildYear)}</span>`);
   if (l.propertyType) meta.push(`<span>${esc(l.propertyType)}</span>`);
   if (l.share && l.share !== '1/1') meta.push(`<span>Share ${esc(l.share)}</span>`);
@@ -341,7 +458,7 @@ function cardHtml(l){
       <div class="card-meta">${meta.join('')}</div>
       ${posted}
       <div class="card-footer">
-        <span><span class="kind-tag ${l.kind === 'flat' ? 'flat' : ''}">${l.kind === 'flat' ? 'Flat' : 'House'}</span><span class="source-tag ${sourceClass}">${esc(l.source)}</span></span>
+        <span><span class="kind-tag ${l.kind}">${KIND_LABEL[l.kind]}</span><span class="source-tag ${sourceClass}">${esc(l.source)}</span></span>
         ${href ? `<a class="card-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">View listing →</a>` : ''}
       </div>
     </div>
@@ -491,13 +608,19 @@ const live = () => LISTINGS.filter(l => !isStale(l, state.staleDays));
 function setStale(v){
   state.staleDays = v ? Number(v) : null;
   document.getElementById('staleDays').value = v;
+  refreshCounts();
+}
+function refreshCounts(){
+  const shown = live();
   sourceCounts.clear();
-  for (const l of live()) sourceCounts.set(l.source, (sourceCounts.get(l.source) || 0) + 1);
-  renderStats(); renderChips();
+  for (const l of shown) if (inKind(l)) sourceCounts.set(l.source, (sourceCounts.get(l.source) || 0) + 1);
+  buildZoneFilter(shown.filter(l => l.kind === 'plot'));
+  renderStats(shown); renderChips();
 }
 
 function applyFilters(){
-  const { staleDays, kind, sources: srcs, district, minPrice, maxPrice, minSqm, minPlot, maxPlot, minYear, minBeds } = state;
+  const { staleDays, kind, sources: srcs, district, minPrice, maxPrice, minSqm, minPlot, maxPlot, minYear, minBeds, plotType, zone, minDensity } = state;
+  const homes = kind !== 'plot', plotsOnly = kind === 'plot'; // filters hidden on this tab do not apply
   const q = state.q ? state.q.toLowerCase() : '';
   // One pass rather than a chain of .filter() calls, each of which allocated a
   // fresh 15k-element array on every keystroke.
@@ -508,14 +631,19 @@ function applyFilters(){
     if (district && l.district !== district) return false;
     if (minPrice != null && l.price != null && l.price < minPrice) return false;
     if (maxPrice != null && l.price != null && l.price > maxPrice) return false;
-    if (minSqm != null && !(l.houseSqm >= minSqm)) return false;
-    // Plot size is a house concept: flats have no plot, so these never exclude them.
+    if (homes && minSqm != null && !(l.houseSqm >= minSqm)) return false;
+    // Flats have no plot, so these never exclude them.
     if (l.kind !== 'flat') {
       if (minPlot != null && !(l.plotSqm >= minPlot)) return false;
       if (maxPlot != null && !(l.plotSqm <= maxPlot)) return false;
     }
-    if (minYear != null && !(l.buildYear >= minYear)) return false;
-    if (minBeds != null && !(l.beds >= minBeds)) return false;
+    if (homes && minYear != null && !(l.buildYear >= minYear)) return false;
+    if (homes && minBeds != null && !(l.beds >= minBeds)) return false;
+    if (plotsOnly) {
+      if (plotType && l.plotType !== plotType) return false;
+      if (zone && !matchesZone(l, zone)) return false;
+      if (minDensity != null && !(l.density >= minDensity)) return false;
+    }
     if (q) {
       if (l._q === undefined) l._q = ((l.title||'') + ' ' + (l.location||'') + ' ' + (l.ref||'')).toLowerCase();
       if (!l._q.includes(q)) return false;
@@ -530,9 +658,12 @@ function applyFilters(){
   else if (state.sort === 'pphouse_asc') items.sort((a,b) => ppHouse(a) - ppHouse(b));
   else if (state.sort === 'ppsqm_asc') items.sort((a,b) => ppSqm(a, 1e15) - ppSqm(b, 1e15));
   else if (state.sort === 'ppsqm_desc') items.sort((a,b) => ppSqm(b, -1) - ppSqm(a, -1));
+  else if (state.sort === 'plot_asc') items.sort((a,b) => (a.plotSqm ?? 1e15) - (b.plotSqm ?? 1e15));
+  else if (state.sort === 'buildable_desc') items.sort((a,b) => (buildable(b) ?? -1) - (buildable(a) ?? -1));
+  else if (state.sort === 'ppbuild_asc') items.sort((a,b) => ppBuild(a, 1e15) - ppBuild(b, 1e15));
   else if (state.sort === 'recent') items.sort((a,b) => effAge(a) - effAge(b));
 
-  document.getElementById('resultsCount').textContent = `Showing ${items.length} of ${live().filter(x => kind === 'all' || x.kind === kind).length} listings`;
+  document.getElementById('resultsCount').textContent = `Showing ${items.length} of ${live().filter(inKind).length} listings`;
   matches = items;
   rendered = 0;
   grid.innerHTML = items.length ? '' : '<div class="empty-state" style="grid-column:1/-1">No listings match these filters. Try widening your search.</div>';
@@ -540,12 +671,12 @@ function applyFilters(){
   if (state.view === 'map') renderMap(items);
 }
 
-function renderStats(){
-  const shown = live();
+function renderStats(all){
   document.querySelectorAll('[data-count]').forEach(el => {
     const k = el.dataset.count;
-    el.textContent = '(' + (k === 'all' ? shown.length : shown.filter(x => x.kind === k).length) + ')';
+    el.textContent = '(' + (k === 'all' ? all.length : all.filter(x => x.kind === k).length) + ')';
   });
+  const shown = all.filter(inKind);
   let withPhoto = 0, priced = 0, sum = 0;
   for (const l of shown) {
     if (l.image) withPhoto++;
@@ -575,13 +706,17 @@ document.getElementById('minPlot').addEventListener('input', e => { state.minPlo
 document.getElementById('maxPlot').addEventListener('input', e => { state.maxPlot = e.target.value ? Number(e.target.value) : null; debounced(applyFilters); });
 document.getElementById('minYear').addEventListener('input', e => { state.minYear = e.target.value ? Number(e.target.value) : null; debounced(applyFilters); });
 document.getElementById('minBeds').addEventListener('change', e => { state.minBeds = e.target.value ? Number(e.target.value) : null; applyFilters(); });
+document.getElementById('typeFilter').addEventListener('change', e => { state.plotType = e.target.value; applyFilters(); });
+document.getElementById('zoneFilter').addEventListener('change', e => { state.zone = e.target.value; applyFilters(); });
+document.getElementById('minDensity').addEventListener('input', e => { state.minDensity = e.target.value ? Number(e.target.value) : null; debounced(applyFilters); });
 document.getElementById('staleDays').addEventListener('change', e => { setStale(e.target.value); applyFilters(); });
 document.getElementById('sortBy').addEventListener('change', e => { state.sort = e.target.value; applyFilters(); });
 document.getElementById('btnGrid').addEventListener('click', () => setView('grid'));
 document.getElementById('btnMap').addEventListener('click', () => setView('map'));
 document.getElementById('resetBtn').addEventListener('click', () => {
   setStale('5');
-  state.sources = new Set(sources); state.district=''; state.minPrice=null; state.maxPrice=null; state.minSqm=null; state.minPlot=null; state.maxPlot=null; state.minYear=null; state.minBeds=null; state.sort='price_asc'; state.q='';
+  state.sources = new Set(sources); state.district=''; state.minPrice=null; state.maxPrice=null; state.minSqm=null; state.minPlot=null; state.maxPlot=null; state.minYear=null; state.minBeds=null; state.plotType=''; state.zone=''; state.minDensity=null; state.sort='price_asc'; state.q='';
+  for (const id of ['typeFilter', 'zoneFilter', 'minDensity']) document.getElementById(id).value = '';
   document.getElementById('searchInput').value=''; document.getElementById('districtFilter').value='';
   document.getElementById('minPrice').value=''; document.getElementById('maxPrice').value=''; document.getElementById('minSqm').value='';
   document.getElementById('minPlot').value=''; document.getElementById('maxPlot').value=''; document.getElementById('minYear').value='';
@@ -590,18 +725,22 @@ document.getElementById('resetBtn').addEventListener('click', () => {
 });
 window.addEventListener('scroll', fillViewport, { passive: true });
 
-/* ── kind toggle, persisted in the URL hash (#kind=flat) ── */
+/* ── kind toggle, persisted in the URL hash (#kind=plot) ── */
 function readHash(){
-  const m = location.hash.match(/kind=(all|house|flat)/);
+  const m = location.hash.match(/kind=(all|house|flat|plot)/);
   return m ? m[1] : 'all';
 }
 function setKind(k, fromHash){
   state.kind = k;
   document.querySelectorAll('#kindToggle button').forEach(b => b.classList.toggle('active', b.dataset.kind === k));
-  // Plot-size inputs only make sense for houses.
-  document.querySelectorAll('.plot-ui').forEach(el => { el.style.display = k === 'flat' ? 'none' : ''; });
+  document.querySelectorAll('[data-for]').forEach(el => { el.style.display = el.dataset.for.split(' ').includes(k) ? '' : 'none'; });
+  const sorts = SORTS.filter(([, , kinds]) => !kinds || kinds.split(' ').includes(k));
+  if (!sorts.some(([v]) => v === state.sort)) state.sort = 'price_asc';
+  const sel = document.getElementById('sortBy');
+  sel.replaceChildren(...sorts.map(([v, label]) => new Option(label, v)));
+  sel.value = state.sort;
   if (!fromHash) history.replaceState(null, '', k === 'all' ? location.pathname + location.search : '#kind=' + k);
-  if (LISTINGS.length) applyFilters();
+  if (LISTINGS.length) { refreshCounts(); applyFilters(); }
 }
 document.querySelectorAll('#kindToggle button').forEach(b => b.addEventListener('click', () => setKind(b.dataset.kind)));
 window.addEventListener('hashchange', () => setKind(readHash(), true));
@@ -619,7 +758,7 @@ function renderSources(){
     const d = fmtDate(r.lastRefreshed);
     const when = d ? esc(d.text) + (d.stale ? '<span class="stale">stale</span>' : '') : '<span class="unknown">unknown</span>';
     const st = r.status ? ' <span class="unknown">(' + esc(r.status) + ')</span>' : '';
-    return '<tr><td>' + esc(r.source) + '</td><td>' + esc(r.houses) + '</td><td>' + esc(r.flats) + '</td><td>' + when + st + '</td></tr>';
+    return '<tr><td>' + esc(r.source) + '</td><td>' + esc(r.houses) + '</td><td>' + esc(r.flats) + '</td><td>' + esc(r.plots ?? 0) + '</td><td>' + when + st + '</td></tr>';
   }).join('');
   document.getElementById('srcNote').textContent = 'Stale means not refreshed for more than ' + STALE_DAYS + ' days. Unknown means the source reports no refresh date.' + (META.generated ? ' Page data built ' + META.generated.slice(0, 10) + '.' : '');
 }
@@ -651,14 +790,17 @@ async function init(){
   for (const l of LISTINGS) {
     sourceCounts.set(l.source, (sourceCounts.get(l.source) || 0) + 1);
     if (l.district) districtSet.add(l.district);
+    if (l.plotType && l.kind === 'plot') typeSet.add(l.plotType);
+    if (!sourceKinds.has(l.source)) sourceKinds.set(l.source, new Set(['all']));
+    sourceKinds.get(l.source).add(l.kind);
   }
   sources = [...sourceCounts.keys()];
+  document.getElementById('typeFilter').append(...[...typeSet].sort().map(t => new Option(t, t)));
   districts = [...districtSet].sort();
   state.sources = new Set(sources);
-  setStale('5'); renderDistrictOptions(); renderSources();
+  state.staleDays = 5; renderDistrictOptions(); renderSources();
   setKind(readHash(), true);
 }
-const districtSet = new Set();
 init();
 </script>
 </body>

@@ -19,6 +19,10 @@ The page is a single self-contained HTML file (`public/index.html`, generated fr
 
 **Null-handling rule of thumb:** price filters keep unknowns (so auctions stay visible); attribute filters (m², plot, year, beds) drop unknowns, because "at least X" is a positive claim the listing must actually make.
 
+## Combined page (dev)
+
+`homes.html` lists houses, flats and plots together; `#kind=house`, `#kind=flat` and `#kind=plot` open one tab. A filter or sort that makes no sense on a tab is hidden there and does not apply (`data-for` in the template, `SORTS` in the script). Source counts, totals and the average price follow the tab. `plots.html` is still built, from the same rows (`scripts/lib/plot-rows.mjs`).
+
 ## Plots page filters
 
 `public/plots.html` (from `src/template/plots.html`) carries the same shell with its own set: search, district, plot type, **planning zone**, min/max price, min/max plot m², source chips.
