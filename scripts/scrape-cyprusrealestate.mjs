@@ -164,13 +164,13 @@ export async function scrapeCyprusRealEstate(kind = 'house') {
 }
 
 /**
- * Land cards carry no area; only the ad's own page does ("Land area ... 5 352
- * sq.m."). Areas already in plots.json are reused, so after the first run only
+ * Land cards carry no area; only the ad's own page does ("Land area" or
+ * "Square", then "5 352 sq.m."). Areas already in plots.json are reused, so after the first run only
  * new ads are opened. Stops at the first refusal and keeps what it has.
  */
 const AREA_MAX = Number(process.env.CRE_AREA_MAX ?? 1500);
 export const landArea = (html) =>
-  parseArea((html.match(/Land area<\/p>[\s\S]{0,200}?<p[^>]*>\s*([\d\s.,]+?)\s*sq/i)?.[1] || '').replace(/\s/g, ''));
+  parseArea((html.match(/(?:Land area|Square)\s*<\/p>\s*<\/span>[\s\S]{0,200}?<p[^>]*>\s*([\d\s.,]+?)\s*sq/i)?.[1] || '').replace(/\s/g, ''));
 
 async function addLandAreas(rows) {
   const known = new Map();

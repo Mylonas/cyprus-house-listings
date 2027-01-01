@@ -34,7 +34,7 @@ async function walk(path) {
       });
     }
     if (!added) break;
-    await sleep(300);
+    await sleep(4000); // shares a server with Kazo, which stops answering fast walks
   }
   return cards;
 }

@@ -76,6 +76,8 @@ function parseCards(fragment, kind) {
   return out;
 }
 
+export const PACE = { ms: 4000 };
+
 async function scrapeType(type, kind) {
   const all = [];
   const seen = new Set();
@@ -97,6 +99,8 @@ async function scrapeType(type, kind) {
       added++;
     }
     if (added === 0) break; // page repeated the previous set -> end
+    // The server stops answering an address that pages quickly (seen after ~16 pages).
+    await new Promise((done) => setTimeout(done, PACE.ms));
   }
   return all;
 }

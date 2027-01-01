@@ -11,6 +11,7 @@ test('plot type comes only from an explicit word', () => {
 });
 test('land area reads space-separated thousands', () => {
   assert.equal(landArea('<p class="p2 ">Land area</p></span><div><p  class="p2 medium-font">5 352 sq.m.</p></div>'), 5352);
+  assert.equal(landArea('<p class="p2 ">Square</p>\n</span>\n<div class="list-info__mean"><p class="p2 medium-font">593 sq.m.</p></div>'), 593);
   assert.equal(landArea('<p>Covered area</p><p>120 sq.m.</p>'), null);
 });
 test('DOM land walks type-land and keeps the area as plot area', async (t) => {
