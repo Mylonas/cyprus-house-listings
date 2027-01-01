@@ -28,6 +28,8 @@ import { pathToFileURL } from 'node:url';
 const PAGES = Number(process.env.ESTATEBUD_PAGES ?? 600);
 // Per-agency wall-clock cap for the SPA walk (default 12 min, comfortably under
 // the aggregators' 15-min per-source hard timeout).
+// The server stops answering an address that pages quickly.
+const PAGE_PAUSE_MS = Number(process.env.ESTATEBUD_PAUSE_MS ?? 4000);
 const WALK_BUDGET_MS = Number(process.env.ESTATEBUD_WALK_BUDGET_MS ?? 90 * 60 * 1000);
 
 // Each agency: a rendered EstateBud list URL. `kind` picks the output schema.
@@ -224,7 +226,7 @@ async function scrapeAgency(page, agency) {
         return { status: refused ?? 200 };
       },
     });
-    await page.waitForTimeout(800);
+    await page.waitForTimeout(PAGE_PAUSE_MS);
     if ((await collect()) === 0) break;
   }
   page.off('response', onResponse);

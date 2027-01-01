@@ -116,7 +116,7 @@ Land was added to four sites already read for homes: FOX Realty, DOM real estate
 | My Real Estate Cyprus | `sources-new/myrealestate.mjs` | houses, flats, plots | WordPress + Qobrix. The type filters in the URL are ignored by the server, so the whole list is walked and each card sorted by its own fields. |
 | Chris Michael | `sources-new/chrismichael.mjs` | houses, flats, plots | WordPress REST API, 100 ads a request, "For sale" only (2,580 of 6,140 on 2027-01-01; the rest are sold or rented). Shares many ads with other agencies, so most plots and flats dedupe away. |
 
-Kazo, Cyprus Properties and Altia stop answering an address that pages quickly (connections time out, no HTTP status). Cyprus Properties and Altia now wait 4 s between pages.
+Kazo, Cyprus Properties and Altia stop answering an address that pages quickly (connections time out, no HTTP status). All three now wait 4 s between pages.
 
 Checked on 2027-01-01 and not used, because of their terms or robots.txt: G&P Lazarou (no copying without written permission), Vouniotis (no scrapers), Square One, Cyprus Property Gallery, Ktimatagora, RE/MAX Cyprus (robots.txt disallows everything).
 
