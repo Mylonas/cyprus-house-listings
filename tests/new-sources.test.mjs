@@ -29,3 +29,15 @@ test('My Real Estate card: land is told by its land_type field', () => {
   assert.deepEqual([c.kind, c.price, c.place, c.field.plot_area_amount, c.ref], ['plot', 235000, 'Larnaca, Anafotida', '16,389m²', '1852']);
 });
 test('My Real Estate card: sold ads are left out', () => assert.equal(parseMyreCards(myre('sold')).length, 0));
+
+import { kindOf, toRow } from '../scripts/sources-new/chrismichael.mjs';
+const ad = { title: { rendered: 'Field in Dora &#8211; Limassol' }, link: 'https://x/1', property_category: [246, 249], property_city: [131], property_price: '5000.0', property_lot_size: '10703', property_size: '', property_address: 'Dora', 'property-density': '6', 'property-plot-type': 'Agricultural' };
+test('Chris Michael: land fields', () => {
+  const r = toRow(ad, kindOf(ad));
+  assert.deepEqual([r.kind, r.price, r.plotSqm, r.houseSqm, r.plotType, r.density, r.location, r.district], ['plot', 5000, 10703, null, 'Agricultural', 6, 'Dora, Limassol', 'Limassol']);
+});
+test('Chris Michael: kinds come from the category', () => {
+  assert.equal(kindOf({ property_category: [18, 50] }), 'house');
+  assert.equal(kindOf({ property_category: [27, 73] }), 'flat');
+  assert.equal(kindOf({ property_category: [60, 54] }), null);
+});

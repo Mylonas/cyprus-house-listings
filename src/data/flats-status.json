@@ -1,16 +1,9 @@
 [
  {
-  "source": "My Real Estate Cyprus",
-  "count": 372,
+  "source": "Chris Michael",
+  "count": 1378,
   "status": "fresh",
-  "lastSuccess": "2027-01-01T16:34:04.116Z",
-  "error": null
- },
- {
-  "source": "Offer.com.cy",
-  "count": 15199,
-  "status": "fresh",
-  "lastSuccess": "2027-01-01T16:34:04.116Z",
+  "lastSuccess": "2027-01-01T18:10:09.496Z",
   "error": null
  },
  {
@@ -105,6 +98,20 @@
   "error": null
  },
  {
+  "source": "My Real Estate Cyprus",
+  "count": 52,
+  "status": "fresh",
+  "lastSuccess": "2027-01-01T16:34:04.116Z",
+  "error": null
+ },
+ {
+  "source": "Offer.com.cy",
+  "count": 2952,
+  "status": "fresh",
+  "lastSuccess": "2027-01-01T16:34:04.116Z",
+  "error": null
+ },
+ {
   "source": "Danos",
   "count": 25,
   "status": "fresh",
@@ -113,7 +120,7 @@
  },
  {
   "source": "Cyprus Estate Agency",
-  "count": 18,
+  "count": 15,
   "status": "fresh",
   "lastSuccess": "2027-01-01T10:28:05.515Z",
   "error": null
@@ -127,7 +134,7 @@
  },
  {
   "source": "Gordian",
-  "count": 11,
+  "count": 9,
   "status": "fresh",
   "lastSuccess": "2027-01-01T10:28:05.515Z",
   "error": null

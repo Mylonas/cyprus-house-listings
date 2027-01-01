@@ -12,6 +12,7 @@ import { scrapeGalaxia } from './galaxia.mjs';
 import { scrapeGordian } from './gordian.mjs';
 import { scrapeAltia } from './altia.mjs';
 import { scrapeMyRealEstate } from './myrealestate.mjs';
+import { scrapeChrisMichael } from './chrismichael.mjs';
 import { scrapeOffer } from './offer.mjs';
 
 // kinds each source supports ('plot' = land/plots, rows carry plotType/zone/etc. like plots.json)
@@ -22,6 +23,7 @@ const SOURCES = [
   ['Gordian', scrapeGordian, ['house', 'flat', 'plot']],
   ['Altia', scrapeAltia, ['house', 'flat', 'plot']],
   ['My Real Estate Cyprus', scrapeMyRealEstate, ['house', 'flat', 'plot']],
+  ['Chris Michael', scrapeChrisMichael, ['house', 'flat', 'plot']],
   ['Offer.com.cy', scrapeOffer, ['house', 'flat', 'plot']], // last: reposts agencies' own ads
 ];
 

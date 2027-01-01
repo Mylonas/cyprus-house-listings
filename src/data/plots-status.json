@@ -1,9 +1,9 @@
 [
  {
-  "source": "Cyprus-Real.Estate",
-  "count": 1134,
+  "source": "Chris Michael",
+  "count": 563,
   "status": "fresh",
-  "lastSuccess": "2027-01-01T16:32:26.453Z",
+  "lastSuccess": "2027-01-01T18:10:10.706Z",
   "error": null
  },
  {
@@ -70,6 +70,13 @@
   "error": null
  },
  {
+  "source": "Cyprus-Real.Estate",
+  "count": 699,
+  "status": "fresh",
+  "lastSuccess": "2027-01-01T16:32:26.453Z",
+  "error": null
+ },
+ {
   "source": "My Real Estate Cyprus",
   "count": 155,
   "status": "fresh",
@@ -78,7 +85,7 @@
  },
  {
   "source": "Offer.com.cy",
-  "count": 4127,
+  "count": 4093,
   "status": "fresh",
   "lastSuccess": "2027-01-01T16:20:18.647Z",
   "error": null
@@ -92,7 +99,7 @@
  },
  {
   "source": "Cyprus Estate Agency",
-  "count": 56,
+  "count": 55,
   "status": "fresh",
   "lastSuccess": "2027-01-01T09:36:52.676Z",
   "error": null

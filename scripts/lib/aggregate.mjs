@@ -86,9 +86,10 @@ export function dedupe(listings, priority) {
 
 /**
  * Joins the two house files. They are deduped separately, so an agency's ad in
- * one and its repost on a classifieds site in the other would both be shown.
+ * one and the same home from a classifieds site or co-agent in the other would
+ * both be shown.
  */
-const REPOSTERS = new Set(['Offer.com.cy']);
+const REPOSTERS = new Set(['Offer.com.cy', 'Chris Michael']);
 export function withoutReposts(main, extra) {
   const byKey = new Map();
   const key = (l) => `${l.beds}|${l.price}`;

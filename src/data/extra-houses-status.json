@@ -1,5 +1,12 @@
 [
  {
+  "source": "Chris Michael",
+  "count": 466,
+  "status": "fresh",
+  "lastSuccess": "2027-01-01T18:10:09.597Z",
+  "error": null
+ },
+ {
   "source": "My Real Estate Cyprus",
   "count": 124,
   "status": "fresh",
@@ -8,21 +15,21 @@
  },
  {
   "source": "Offer.com.cy",
-  "count": 7871,
+  "count": 7680,
   "status": "fresh",
   "lastSuccess": "2027-01-01T16:36:49.473Z",
   "error": null
  },
  {
   "source": "Danos",
-  "count": 18,
+  "count": 17,
   "status": "fresh",
   "lastSuccess": "2027-01-01T10:40:16.890Z",
   "error": null
  },
  {
   "source": "Cyprus Estate Agency",
-  "count": 61,
+  "count": 20,
   "status": "fresh",
   "lastSuccess": "2027-01-01T10:29:48.051Z",
   "error": null
@@ -36,14 +43,14 @@
  },
  {
   "source": "Gordian",
-  "count": 25,
+  "count": 4,
   "status": "fresh",
   "lastSuccess": "2027-01-01T10:29:48.051Z",
   "error": null
  },
  {
   "source": "Altia",
-  "count": 18,
+  "count": 4,
   "status": "carried",
   "lastSuccess": "2026-12-29T10:41:34.081Z",
   "error": "Altia (residential): page 1 failed (network error: fetch failed)"
