@@ -10,6 +10,8 @@
  */
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
+import { parseArea } from './lib/area.mjs';
+import { landType } from './lib/land-type.mjs';
 
 const MAX_CLICKS = Number(process.env.ALTAMIRA_MAX_CLICKS ?? 300);
 const BASE = 'https://www.altamirarealestate.com.cy';
@@ -17,7 +19,7 @@ const BASE = 'https://www.altamirarealestate.com.cy';
 export async function scrapeAltamira(kind = 'house') {
   const browser = await chromium.launch();
   const page = await browser.newPage();
-  await page.goto(`${BASE}/${kind === 'flat' ? 'flats' : 'houses'}-for-sale`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${BASE}/${{ flat: 'flats', plot: 'land' }[kind] ?? 'houses'}-for-sale`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('article', { timeout: 30000 });
 
   for (let i = 0; i < MAX_CLICKS; i++) {
@@ -56,6 +58,7 @@ export async function scrapeAltamira(kind = 'house') {
         link: link ? link.getAttribute('href') : null,
         img: img ? img.src || img.getAttribute('data-src') : null,
         price: priceMatch ? priceMatch[0] : null,
+        area: a.querySelector('.superf')?.textContent.match(/[\d.,]+/)?.[0] ?? null,
         sqm: sqmMatch ? Number(sqmMatch[1]) : null,
         beds: bedMatch ? Number(bedMatch[1]) : null,
         baths: bathMatch ? Number(bathMatch[1]) : null,
@@ -77,7 +80,9 @@ export async function scrapeAltamira(kind = 'house') {
     .filter(r => r.title && r.price)
     .map(r => ({
       source: 'Altamira Real Estate',
-      ...(kind === 'flat' ? { kind: 'flat' } : {}),
+      ...(kind === 'house' ? {} : { kind }),
+      // the link names the type: /field-for-sale/agricultural/paphos/...
+      ...(kind === 'plot' ? { plotType: landType(`${r.title} ${(r.link || '').split('/').slice(1, 3).join(' ')}`), zone: null } : {}),
       title: r.title,
       price: Number((r.price || '').replace('€', '').replace(/,/g, '')) || null,
       priceDisplay: r.price,
@@ -85,15 +90,16 @@ export async function scrapeAltamira(kind = 'house') {
       district: detectDistrict(r.title),
       image: r.img && r.img.startsWith('http') ? r.img : (r.img ? BASE + r.img : null),
       link: r.link ? (r.link.startsWith('http') ? r.link : BASE + r.link) : BASE,
-      houseSqm: r.sqm,
-      plotSqm: null,
-      beds: r.beds,
-      baths: r.baths,
+      houseSqm: kind === 'plot' ? null : r.sqm,
+      plotSqm: kind === 'plot' && r.area ? parseArea(r.area) : null,
+      beds: kind === 'plot' ? null : r.beds,
+      baths: kind === 'plot' ? null : r.baths,
       posted: null,
       buildYear: null,
       ref: r.ref,
     }));
 
+  if (kind === 'plot') return listings; // land cards already carry the area
   await enrichFromDetails(listings);
   if (kind === 'flat') for (const l of listings) l.plotSqm = null; // a flat has no plot of its own
   return listings;
@@ -135,7 +141,7 @@ async function enrichFromDetails(listings) {
 
 // Allow standalone execution: `node scripts/scrape-altamira.mjs`
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const data = await scrapeAltamira();
+  const data = await scrapeAltamira(process.argv[2] || 'house');
   console.log(JSON.stringify(data, null, 1));
   console.error(`Scraped ${data.length} Altamira listings.`);
 }

@@ -4,7 +4,8 @@
  * DOM real estate (dom.com.cy) — the Prime Property Group portal, one of the
  * largest inventories on the island (~30k objects across all categories). The
  * catalog is server-rendered Bitrix with clean pagination:
- *   /en/catalog/sale/type-house/?page=N   (20 cards per page; type-apartment for flats)
+ *   /en/catalog/sale/type-house/?page=N   (20 cards per page; type-apartment for flats,
+ *   type-land for plots)
  * so a plain fetch walks the whole house inventory — no browser needed.
  *
  * Each card is a schema.org/Product block holding the detail link
@@ -18,6 +19,7 @@
  */
 import { pathToFileURL } from 'node:url';
 import { fetchPage, httpAttempt } from './lib/fetch-page.mjs';
+import { landType } from './lib/land-type.mjs';
 
 const MAX_PAGES = Number(process.env.DOM_MAX_PAGES ?? 1000);
 const ORIGIN = 'https://dom.com.cy';
@@ -68,7 +70,7 @@ function parseCards(html) {
 }
 
 export async function scrapeDom(kind = 'house') {
-  const type = kind === 'flat' ? 'type-apartment' : 'type-house';
+  const type = { flat: 'type-apartment', plot: 'type-land' }[kind] ?? 'type-house';
   const all = [];
   const seen = new Set();
   let done = false;
@@ -91,8 +93,9 @@ export async function scrapeDom(kind = 'house') {
         if (c.price == null) continue; // price-on-request
         all.push({
           source: 'DOM real estate',
-          ...(kind === 'flat' ? { kind: 'flat' } : {}),
-          title: c.title || (kind === 'flat' ? 'Apartment for sale' : 'House for sale'),
+          ...(kind === 'house' ? {} : { kind }),
+          ...(kind === 'plot' ? { plotType: landType(c.title), zone: null } : {}),
+          title: c.title || { flat: 'Apartment for sale', plot: 'Land for sale' }[kind] || 'House for sale',
           price: c.price,
           priceDisplay: `€${c.price.toLocaleString('en-US')}`,
           location: c.location || 'Cyprus',
@@ -100,8 +103,8 @@ export async function scrapeDom(kind = 'house') {
           image: c.images[0] || null,
           images: c.images,
           link: `${ORIGIN}/en/catalog/sale/${c.id}/`,
-          houseSqm: c.houseSqm,
-          plotSqm: c.plotSqm,
+          houseSqm: kind === 'plot' ? null : c.houseSqm,
+          plotSqm: kind === 'plot' ? c.plotSqm ?? c.houseSqm : c.plotSqm,
           beds: c.beds,
           baths: c.baths,
           posted: null, postedTs: null, buildYear: null,
@@ -116,7 +119,7 @@ export async function scrapeDom(kind = 'house') {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const data = await scrapeDom();
+  const data = await scrapeDom(process.argv[2] || 'house');
   console.log(JSON.stringify(data, null, 1));
   console.error(`Scraped ${data.length} DOM real estate listings.`);
 }

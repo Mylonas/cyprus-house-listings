@@ -9,6 +9,8 @@
  */
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
+import { parseArea } from './lib/area.mjs';
+import { landType } from './lib/land-type.mjs';
 
 // The site was rebuilt as a React SPA in late 2026: the old
 // /for_sale-residential/type-houses/<district> URLs 301 to
@@ -23,7 +25,7 @@ const DISTRICTS = ['nicosia', 'limassol', 'larnaca', 'paphos', 'famagusta'];
 const MAX_PAGES = Number(process.env.FOX_MAX_PAGES ?? 80);
 
 export async function scrapeFoxRealty(kind = 'house') {
-  const section = kind === 'flat' ? 'apartments' : 'houses';
+  const section = { flat: 'apartments', plot: 'land' }[kind] ?? 'houses';
   const browser = await chromium.launch();
   const page = await browser.newPage();
   const all = [];
@@ -64,12 +66,21 @@ export async function scrapeFoxRealty(kind = 'house') {
         const price = /\d/.test(priceTxt) ? parseInt(priceTxt.replace(/\D/g, ''), 10) : null;
         if (!price) continue; // price on request
         const nums = L.slice(i + 3);
+        // Land cards read "#P83107 | Residential Plot in Timi, Paphos | € 260.000 | 1,034 m² | 60% | 35%":
+        // the plot area, then building density and coverage when the zone has them.
+        const pct = nums.filter(x => /^\d+(\.\d+)?%$/.test(x)).map(parseFloat);
+        const land = kind === 'plot' ? {
+          plotType: landType(title), zone: null,
+          density: pct[0] ?? null,
+          coverage: pct[1] ?? null,
+        } : {};
         const num = x => (x != null && /^\d+$/.test(x) ? parseInt(x, 10) : null);
         const sqm = nums.filter(x => /m²$/.test(x)).map(x => Math.round(parseFloat(x.replace(/[^\d.]/g, ''))));
         const locParts = (title || '').replace(/^.*? in /, '').split(',').map(x => x.trim());
         all.push({
           source: 'FOX Realty',
-          ...(kind === 'flat' ? { kind: 'flat' } : {}),
+          ...(kind === 'house' ? {} : { kind }),
+          ...land,
           title,
           price,
           priceDisplay: `€${price.toLocaleString('en-US')}`,
@@ -78,12 +89,14 @@ export async function scrapeFoxRealty(kind = 'house') {
           image: it.image,
           images: it.image ? [it.image] : [],
           link: it.href,
-          houseSqm: sqm[0] || null,
+          houseSqm: kind === 'plot' ? null : sqm[0] || null,
           // For houses the second area is the plot; for apartments it is a
           // veranda/garden, which is not a plot.
-          plotSqm: kind === 'flat' ? null : sqm[1] || null,
-          beds: num(nums[0]),
-          baths: num(nums[1]),
+          plotSqm: kind === 'flat' ? null
+            : kind === 'plot' ? parseArea((nums.find(x => /m²$/.test(x)) || '').replace(/[^\d.,]/g, ''))
+              : sqm[1] || null,
+          beds: kind === 'plot' ? null : num(nums[0]),
+          baths: kind === 'plot' ? null : num(nums[1]),
           posted: null,
           postedTs: null,
           buildYear: null,
@@ -99,7 +112,7 @@ export async function scrapeFoxRealty(kind = 'house') {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const data = await scrapeFoxRealty();
+  const data = await scrapeFoxRealty(process.argv[2] || 'house');
   console.log(JSON.stringify(data, null, 1));
   console.error(`Scraped ${data.length} FOX Realty listings.`);
 }

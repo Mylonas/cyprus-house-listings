@@ -17,6 +17,10 @@ import { estateBudSources } from './scrape-estatebud.mjs';
 import { scrapeEstateBudWpPlots } from './scrape-estatebud-wp.mjs';
 import { scrapeCyprusPropertiesPlots } from './scrape-cyprusproperties.mjs';
 import { scrapeEauctionPlots } from './scrape-eauction-plots.mjs';
+import { scrapeAltamira } from './scrape-altamira.mjs';
+import { scrapeDom } from './scrape-dom.mjs';
+import { scrapeFoxRealty } from './scrape-foxrealty.mjs';
+import { scrapeCyprusRealEstate } from './scrape-cyprusrealestate.mjs';
 import { aggregate } from './lib/aggregate.mjs';
 
 // eAuction was long excluded here on the belief that it exposes no biddable
@@ -44,10 +48,14 @@ const sources = [
   ...estateBudSources('plot'),
   ['Cyprus Properties', scrapeCyprusPropertiesPlots],
   ['EstateBud-WP agencies', scrapeEstateBudWpPlots],
+  ['Altamira Real Estate', () => scrapeAltamira('plot')],
+  ['FOX Realty', () => scrapeFoxRealty('plot')],
+  ['DOM real estate', () => scrapeDom('plot')],
+  ['Cyprus-Real.Estate', () => scrapeCyprusRealEstate('plot')],
   ...newSources,
 ];
 
-const SOURCE_PRIORITY = ['Bazaraki', 'eAuction Cyprus', 'Kadis Estates', 'Kazo Real Estate', 'Cyprus Properties', 'NCH Real Estate', 'Realting', 'A Place in the Sun'];
+const SOURCE_PRIORITY = ['Bazaraki', 'eAuction Cyprus', 'Kadis Estates', 'Kazo Real Estate', 'Cyprus Properties', 'NCH Real Estate', 'Altamira Real Estate', 'FOX Realty', 'DOM real estate', 'Cyprus-Real.Estate', 'Realting', 'A Place in the Sun'];
 
 // Two plots are the same when price and plot area match closely in the same
 // district — plots have no beds, so area+price+district is the signature.

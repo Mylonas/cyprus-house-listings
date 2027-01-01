@@ -11,7 +11,9 @@
  * Env:
  *   CRE_MAX_PAGES - max result pages to walk, ~20 listings/page (default 100)
  */
+import { readFileSync } from 'node:fs';
 import { parseArea } from './lib/area.mjs';
+import { landType } from './lib/land-type.mjs';
 
 const MAX_PAGES = Number(process.env.CRE_MAX_PAGES ?? 700);
 const BASE = 'https://cyprus-real.estate';
@@ -85,13 +87,14 @@ function parseCard(card, kind = 'house') {
   const typeMatch = card.match(/bold-font text-secondary-300">([^<]+)</);
 
   const location = title.replace(/^\d+\s*bedrooms?\s*/i, '')
-    .replace(/^(Apartment|Villa|Duplex|Penthouse|Townhouse|House|Maisonette)\s+in\s+/i, '')
+    .replace(/^(Land|Apartment|Villa|Duplex|Penthouse|Townhouse|House|Maisonette)\s+in\s+/i, '')
     .replace(/\s*No\.\s*\d+$/, '')
     .trim();
 
   return {
     source: 'Cyprus-Real.Estate',
-    ...(kind === 'flat' ? { kind: 'flat' } : {}),
+    ...(kind === 'house' ? {} : { kind }),
+    ...(kind === 'plot' ? { plotType: landType(title), zone: null } : {}),
     title,
     price,
     priceDisplay: `€${price.toLocaleString('en-US')}`,
@@ -99,7 +102,7 @@ function parseCard(card, kind = 'house') {
     district: districtFrom(title),
     image: imgMatch ? imgMatch[1] : null,
     link: `${BASE}/property/o${id}/`,
-    houseSqm: areaMatch ? parseArea(areaMatch[1]) : null,
+    houseSqm: kind !== 'plot' && areaMatch ? parseArea(areaMatch[1]) : null,
     plotSqm: null,
     beds: bedsMatch ? parseInt(bedsMatch[1], 10) : null,
     baths: bathsMatch ? parseInt(bathsMatch[1], 10) : null,
@@ -117,13 +120,14 @@ function parseCard(card, kind = 'house') {
 const SECTIONS = {
   house: ['villas', 'townhouses', 'maisonettes', 'duplexes'],
   flat: ['apartments', 'penthouses'],
+  plot: ['land'],
 };
 
 export async function scrapeCyprusRealEstate(kind = 'house') {
   const all = [];
   const seen = new Set();
 
-  for (const section of SECTIONS[kind === 'flat' ? 'flat' : 'house']) {
+  for (const section of SECTIONS[kind] ?? SECTIONS.house) {
     const root = `${BASE}/property/${section}`;
     let emptyStreak = 0;
     // Walks until three pages in a row bring no unseen card (past the last page
@@ -155,7 +159,39 @@ export async function scrapeCyprusRealEstate(kind = 'house') {
     }
   }
 
+  if (kind === 'plot') await addLandAreas(all);
   return all;
+}
+
+/**
+ * Land cards carry no area; only the ad's own page does ("Land area ... 5 352
+ * sq.m."). Areas already in plots.json are reused, so after the first run only
+ * new ads are opened. Stops at the first refusal and keeps what it has.
+ */
+const AREA_MAX = Number(process.env.CRE_AREA_MAX ?? 1500);
+export const landArea = (html) =>
+  parseArea((html.match(/Land area<\/p>[\s\S]{0,200}?<p[^>]*>\s*([\d\s.,]+?)\s*sq/i)?.[1] || '').replace(/\s/g, ''));
+
+async function addLandAreas(rows) {
+  const known = new Map();
+  try {
+    for (const p of JSON.parse(readFileSync(new URL('../src/data/plots.json', import.meta.url), 'utf-8'))) {
+      if (p.source === 'Cyprus-Real.Estate' && p.plotSqm) known.set(p.link, p.plotSqm);
+    }
+  } catch { /* first run */ }
+  let opened = 0;
+  for (const r of rows) {
+    if ((r.plotSqm = known.get(r.link) ?? null) || opened >= AREA_MAX) continue;
+    opened++;
+    try {
+      const res = await fetch(r.link, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30000) });
+      if (res.status === 403 || res.status === 429) { console.log(`  Cyprus-Real.Estate refused (HTTP ${res.status}); areas stop here`); break; }
+      if (res.ok) r.plotSqm = landArea(await res.text());
+    } catch { /* leave this one without an area */ }
+    await new Promise((done) => setTimeout(done, 300));
+  }
+  // rows after a refusal still get the areas we already knew
+  for (const r of rows) r.plotSqm ??= known.get(r.link) ?? null;
 }
 
 import { pathToFileURL } from 'node:url';
