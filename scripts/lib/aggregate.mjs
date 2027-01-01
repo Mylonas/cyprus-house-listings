@@ -85,6 +85,22 @@ export function dedupe(listings, priority) {
 }
 
 /**
+ * Joins the two house files. They are deduped separately, so an agency's ad in
+ * one and its repost on a classifieds site in the other would both be shown.
+ */
+const REPOSTERS = new Set(['Offer.com.cy']);
+export function withoutReposts(main, extra) {
+  const byKey = new Map();
+  const key = (l) => `${l.beds}|${l.price}`;
+  for (const l of [...main, ...extra.filter((e) => !REPOSTERS.has(e.source))]) {
+    if (!byKey.has(key(l))) byKey.set(key(l), []);
+    byKey.get(key(l)).push(l);
+  }
+  const kept = extra.filter((l) => !REPOSTERS.has(l.source) || !byKey.get(key(l))?.some((k) => sameProperty(k, l)));
+  return [...main, ...kept];
+}
+
+/**
  * A walk that stopped early (blocked, error) has only fresh rows for the
  * districts it finished. Rows are replaced only for districts whose walk
  * reached its natural end; for the others the fresh rows are unioned over the

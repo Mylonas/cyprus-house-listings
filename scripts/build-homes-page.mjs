@@ -53,13 +53,14 @@ const isHomeForSale = (l) => {
 import { photoFor, isPastAuction } from './lib/photos.mjs';
 import { freshness } from './lib/freshness.mjs';
 import { homeArea } from './lib/area.mjs';
+import { withoutReposts } from './lib/aggregate.mjs';
 
 // Untrusted scrape output: only http(s) URLs survive.
 const httpUrl = (u) => (typeof u === 'string' && /^https?:\/\/\S+$/i.test(u.trim()) ? u.trim() : null);
 
 // `upd`: when the ad was last confirmed on its source (hours since epoch).
 const dated = (feed, kind) => { const upd = freshness(feed, kind); return (opt(`src/data/${feed}.json`) ?? []).map((l) => ({ ...l, upd: upd(l) })); };
-const houses = [...dated('listings', 'house'), ...dated('extra-houses', 'house')];
+const houses = withoutReposts(dated('listings', 'house'), dated('extra-houses', 'house'));
 const flatsRaw = dated('flats', 'flat');
 if (!flatsRaw.length) console.warn('src/data/flats.json missing or empty: building houses only.');
 

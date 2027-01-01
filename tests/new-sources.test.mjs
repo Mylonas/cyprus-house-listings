@@ -3,6 +3,14 @@ import assert from 'node:assert/strict';
 import { parseOfferCards } from '../scripts/sources-new/offer.mjs';
 import { parseMyreCards } from '../scripts/sources-new/myrealestate.mjs';
 
+import { withoutReposts } from '../scripts/lib/aggregate.mjs';
+
+test('a repost of an agency house is dropped, a different one is kept', () => {
+  const h = (source, houseSqm) => ({ source, beds: 3, price: 450000, houseSqm });
+  const out = withoutReposts([h('FOX Realty', 177)], [h('Offer.com.cy', 178), h('Offer.com.cy', 250), h('Galaxia Estates', 177)]);
+  assert.deepEqual(out.map((l) => [l.source, l.houseSqm]), [['FOX Realty', 177], ['Offer.com.cy', 250], ['Galaxia Estates', 177]]);
+});
+
 test('Offer card: dotted price, plot and covered area, place', () => {
   const [c] = parseOfferCards(`<article class="list-item"> <img src="/web_images/a.jpg" class="b_r_6 img-responsive js-gallery-img" />
     <span class="cat-name"> Location: Agios Tychonas, Limassol district</span>
