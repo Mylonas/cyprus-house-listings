@@ -1,9 +1,9 @@
 [
  {
-  "source": "Danos",
-  "count": 73,
+  "source": "Cyprus-Real.Estate",
+  "count": 1134,
   "status": "fresh",
-  "lastSuccess": "2027-01-01T10:38:18.979Z",
+  "lastSuccess": "2027-01-01T16:32:26.453Z",
   "error": null
  },
  {
@@ -29,10 +29,10 @@
  },
  {
   "source": "Kazo Real Estate",
-  "count": 419,
-  "status": "carried",
-  "lastSuccess": "2026-12-29T09:38:35.295Z",
-  "error": "Kazo Real Estate (plot): page 1 failed (network error: page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://kazo.com.cy/real-estate?category=land&main_category=sale&area_1[]=CY\", waiting until \"domcontentloaded\"\n)"
+  "count": 418,
+  "status": "fresh",
+  "lastSuccess": "2027-01-01T16:00:57.782Z",
+  "error": null
  },
  {
   "source": "Cyprus Properties",
@@ -49,8 +49,50 @@
   "error": null
  },
  {
+  "source": "Altamira Real Estate",
+  "count": 194,
+  "status": "fresh",
+  "lastSuccess": "2027-01-01T16:00:57.782Z",
+  "error": null
+ },
+ {
+  "source": "FOX Realty",
+  "count": 2620,
+  "status": "fresh",
+  "lastSuccess": "2027-01-01T16:00:57.782Z",
+  "error": null
+ },
+ {
+  "source": "DOM real estate",
+  "count": 572,
+  "status": "fresh",
+  "lastSuccess": "2027-01-01T16:00:57.782Z",
+  "error": null
+ },
+ {
+  "source": "My Real Estate Cyprus",
+  "count": 155,
+  "status": "fresh",
+  "lastSuccess": "2027-01-01T16:20:18.647Z",
+  "error": null
+ },
+ {
+  "source": "Offer.com.cy",
+  "count": 4127,
+  "status": "fresh",
+  "lastSuccess": "2027-01-01T16:20:18.647Z",
+  "error": null
+ },
+ {
+  "source": "Danos",
+  "count": 58,
+  "status": "fresh",
+  "lastSuccess": "2027-01-01T10:38:18.979Z",
+  "error": null
+ },
+ {
   "source": "Cyprus Estate Agency",
-  "count": 69,
+  "count": 56,
   "status": "fresh",
   "lastSuccess": "2027-01-01T09:36:52.676Z",
   "error": null
@@ -64,14 +106,14 @@
  },
  {
   "source": "Gordian",
-  "count": 9,
+  "count": 5,
   "status": "fresh",
   "lastSuccess": "2027-01-01T09:36:52.676Z",
   "error": null
  },
  {
   "source": "Altia",
-  "count": 87,
+  "count": 34,
   "status": "carried",
   "lastSuccess": "2026-12-29T09:38:35.295Z",
   "error": "Altia (land): page 1 failed (network error: fetch failed)"

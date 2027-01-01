@@ -1,5 +1,19 @@
 [
  {
+  "source": "My Real Estate Cyprus",
+  "count": 124,
+  "status": "fresh",
+  "lastSuccess": "2027-01-01T16:36:49.473Z",
+  "error": null
+ },
+ {
+  "source": "Offer.com.cy",
+  "count": 7871,
+  "status": "fresh",
+  "lastSuccess": "2027-01-01T16:36:49.473Z",
+  "error": null
+ },
+ {
   "source": "Danos",
   "count": 18,
   "status": "fresh",

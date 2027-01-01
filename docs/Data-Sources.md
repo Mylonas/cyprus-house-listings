@@ -106,6 +106,19 @@ behind JS-only search forms — not ingestible. Three were:
 | [Pafilia](https://www.pafilia.com) (`scrape-pafilia.mjs`) | Developer — Paphos/Limassol new builds | WP REST — Houzez `property` CPT with full `property_meta` (price/size/beds/baths), `_embed` for photos | Posts are duplicated per language (en/de/pl/ru/vi/zh) and include Greece projects; filtered to English + Cyprus cities + sale-side |
 | [Giovani Homes](https://www.giovani.com.cy) (`scrape-giovani.mjs`) | Developer — east coast (Protaras/Paralimni/Ayia Napa), Larnaca, Nicosia | WP REST list (WP Residence `estate_property` CPT) + per-property page fetch | WP Residence keeps price/size/beds in postmeta the REST API hides, so each property page's `listing_detail` blocks are parsed (8 in parallel); Shop category and rentals excluded |
 
+## Sources added January 2027 (dev)
+
+Land was added to four sites already read for homes: FOX Realty, DOM real estate, Altamira and Cyprus-Real.Estate. The last shows no plot size on its cards, so each ad's page is opened once for "Land area" or "Square"; sizes already in `plots.json` are reused.
+
+| Source | Scraper | Kinds | Notes |
+|---|---|---|---|
+| Offer.com.cy | `sources-new/offer.mjs` | houses, flats, plots | Classifieds, server-rendered, 40 cards a page (`?page=N`). Mostly agencies' own ads, so it ranks last in the dedupe, and `withoutReposts()` drops houses already in `listings.json`. |
+| My Real Estate Cyprus | `sources-new/myrealestate.mjs` | houses, flats, plots | WordPress + Qobrix. The type filters in the URL are ignored by the server, so the whole list is walked and each card sorted by its own fields. |
+
+Kazo, Cyprus Properties and Altia stop answering an address that pages quickly (connections time out, no HTTP status). Cyprus Properties and Altia now wait 4 s between pages.
+
+Checked on 2027-01-01 and not used, because of their terms or robots.txt: G&P Lazarou (no copying without written permission), Vouniotis (no scrapers), Square One, Cyprus Property Gallery, Ktimatagora, RE/MAX Cyprus (robots.txt disallows everything). Chris Michael has no such restriction in its terms and is a candidate.
+
 ## Source-discovery backlog (feasibility triage)
 
 A sweep of Cyprus agency sites, ranked by ingest cost vs. unique value. Probed

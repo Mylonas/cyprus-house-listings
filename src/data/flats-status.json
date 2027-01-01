@@ -1,16 +1,16 @@
 [
  {
-  "source": "Giovani Homes",
-  "count": 139,
+  "source": "My Real Estate Cyprus",
+  "count": 372,
   "status": "fresh",
-  "lastSuccess": "2027-01-01T10:40:16.811Z",
+  "lastSuccess": "2027-01-01T16:34:04.116Z",
   "error": null
  },
  {
-  "source": "Danos",
-  "count": 35,
+  "source": "Offer.com.cy",
+  "count": 15199,
   "status": "fresh",
-  "lastSuccess": "2027-01-01T10:40:16.811Z",
+  "lastSuccess": "2027-01-01T16:34:04.116Z",
   "error": null
  },
  {
@@ -49,11 +49,18 @@
   "error": null
  },
  {
+  "source": "Giovani Homes",
+  "count": 47,
+  "status": "fresh",
+  "lastSuccess": "2027-01-01T10:40:16.811Z",
+  "error": null
+ },
+ {
   "source": "Kazo Real Estate",
   "count": 990,
   "status": "carried",
   "lastSuccess": "2026-12-29T10:39:13.697Z",
-  "error": "Kazo Real Estate (flat): page 1 failed (network error: page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://kazo.com.cy/real-estate?category=residential&main_category=sale&type=residential_apartment&area_1[]=CY\", waiting until \"domcontentloaded\"\n)"
+  "error": "Kazo Real Estate (flat): page 1 failed (network error: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://kazo.com.cy/real-estate?category=residential&main_category=sale&type=residential_apartment&area_1[]=CY\nCall log:\n  - navigating to \"https://kazo.com.cy/real-estate?category=residential&main_category=sale&type=residential_apartment&area_1[]=CY\", waiting until \"domcontentloaded\"\n)"
  },
  {
   "source": "Cyprus Properties",
@@ -95,6 +102,13 @@
   "count": 4336,
   "status": "fresh",
   "lastSuccess": "2027-01-01T10:28:05.515Z",
+  "error": null
+ },
+ {
+  "source": "Danos",
+  "count": 25,
+  "status": "fresh",
+  "lastSuccess": "2027-01-01T10:40:16.811Z",
   "error": null
  },
  {
