@@ -1,5 +1,12 @@
 [
  {
+  "source": "Danos",
+  "count": 18,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T10:57:00.335Z",
+  "error": null
+ },
+ {
   "source": "Cyprus Estate Agency",
   "count": 61,
   "status": "fresh",
@@ -8,7 +15,7 @@
  },
  {
   "source": "Galaxia Estates",
-  "count": 833,
+  "count": 821,
   "status": "fresh",
   "lastSuccess": "2027-01-02T10:48:48.379Z",
   "error": null
@@ -22,31 +29,24 @@
  },
  {
   "source": "My Real Estate Cyprus",
-  "count": 124,
+  "count": 107,
   "status": "fresh",
   "lastSuccess": "2027-01-02T10:48:48.379Z",
   "error": null
  },
  {
   "source": "Chris Michael",
-  "count": 466,
+  "count": 454,
   "status": "fresh",
   "lastSuccess": "2027-01-02T10:48:48.379Z",
   "error": null
  },
  {
   "source": "Offer.com.cy",
-  "count": 7044,
+  "count": 6973,
   "status": "carried",
   "lastSuccess": "2027-01-01T16:36:49.473Z",
   "error": "Offer.com.cy: page 1 failed (HTTP 403, bot challenge)"
- },
- {
-  "source": "Danos",
-  "count": 17,
-  "status": "carried",
-  "lastSuccess": "2027-01-01T10:40:16.890Z",
-  "error": "Danos: page 1 failed (HTTP 403 https://www.danos.com.cy/wp-json/wp/v2/properties?per_page=40&page=1&_embed=wp:featuredmedia,wp:term)"
  },
  {
   "source": "Altia",

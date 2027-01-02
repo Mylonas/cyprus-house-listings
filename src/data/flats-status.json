@@ -1,5 +1,19 @@
 [
  {
+  "source": "Giovani Homes",
+  "count": 139,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T10:57:00.239Z",
+  "error": null
+ },
+ {
+  "source": "Danos",
+  "count": 35,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T10:57:00.239Z",
+  "error": null
+ },
+ {
   "source": "Zyprus",
   "count": 3774,
   "status": "fresh",
@@ -8,7 +22,7 @@
  },
  {
   "source": "Altamira Real Estate",
-  "count": 29,
+  "count": 27,
   "status": "fresh",
   "lastSuccess": "2027-01-02T10:47:26.329Z",
   "error": null
@@ -21,88 +35,18 @@
   "error": null
  },
  {
-  "source": "FOX Realty",
-  "count": 4635,
-  "status": "fresh",
-  "lastSuccess": "2027-01-02T10:47:26.329Z",
-  "error": null
- },
- {
   "source": "Kadis Estates",
-  "count": 4976,
-  "status": "fresh",
-  "lastSuccess": "2027-01-02T10:47:26.329Z",
-  "error": null
- },
- {
-  "source": "NCH Real Estate",
-  "count": 1357,
-  "status": "fresh",
-  "lastSuccess": "2027-01-02T10:47:26.329Z",
-  "error": null
- },
- {
-  "source": "DOM real estate",
-  "count": 14199,
+  "count": 4974,
   "status": "fresh",
   "lastSuccess": "2027-01-02T10:47:26.329Z",
   "error": null
  },
  {
   "source": "Pafilia",
-  "count": 10,
+  "count": 9,
   "status": "fresh",
   "lastSuccess": "2027-01-02T10:47:26.329Z",
   "error": null
- },
- {
-  "source": "Cyprus-Real.Estate",
-  "count": 18081,
-  "status": "fresh",
-  "lastSuccess": "2027-01-02T10:47:26.329Z",
-  "error": null
- },
- {
-  "source": "Cyprus Estate Agency",
-  "count": 54,
-  "status": "fresh",
-  "lastSuccess": "2027-01-02T10:47:26.329Z",
-  "error": null
- },
- {
-  "source": "Galaxia Estates",
-  "count": 1924,
-  "status": "fresh",
-  "lastSuccess": "2027-01-02T10:47:26.329Z",
-  "error": null
- },
- {
-  "source": "Gordian",
-  "count": 33,
-  "status": "fresh",
-  "lastSuccess": "2027-01-02T10:47:26.329Z",
-  "error": null
- },
- {
-  "source": "My Real Estate Cyprus",
-  "count": 372,
-  "status": "fresh",
-  "lastSuccess": "2027-01-02T10:47:26.329Z",
-  "error": null
- },
- {
-  "source": "Chris Michael",
-  "count": 1378,
-  "status": "fresh",
-  "lastSuccess": "2027-01-02T10:47:26.329Z",
-  "error": null
- },
- {
-  "source": "Giovani Homes",
-  "count": 47,
-  "status": "carried",
-  "lastSuccess": "2027-01-01T10:40:16.811Z",
-  "error": "returned no listings"
  },
  {
   "source": "Kazo Real Estate",
@@ -119,6 +63,27 @@
   "error": "Cyprus Properties (apartment): page 1 failed (network error: fetch failed)"
  },
  {
+  "source": "NCH Real Estate",
+  "count": 210,
+  "status": "carried",
+  "lastSuccess": "2027-01-02T10:47:26.329Z",
+  "error": null
+ },
+ {
+  "source": "DOM real estate",
+  "count": 10644,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T10:47:26.329Z",
+  "error": null
+ },
+ {
+  "source": "FOX Realty",
+  "count": 1112,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T10:47:26.329Z",
+  "error": null
+ },
+ {
   "source": "A Place in the Sun",
   "count": 592,
   "status": "carried",
@@ -126,18 +91,53 @@
   "error": "A Place in the Sun: page 1 failed (HTTP 403, bot challenge)"
  },
  {
+  "source": "Cyprus-Real.Estate",
+  "count": 4323,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T10:47:26.329Z",
+  "error": null
+ },
+ {
+  "source": "Cyprus Estate Agency",
+  "count": 18,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T10:47:26.329Z",
+  "error": null
+ },
+ {
+  "source": "Galaxia Estates",
+  "count": 1914,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T10:47:26.329Z",
+  "error": null
+ },
+ {
+  "source": "Gordian",
+  "count": 11,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T10:47:26.329Z",
+  "error": null
+ },
+ {
+  "source": "My Real Estate Cyprus",
+  "count": 51,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T10:47:26.329Z",
+  "error": null
+ },
+ {
+  "source": "Chris Michael",
+  "count": 335,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T10:47:26.329Z",
+  "error": null
+ },
+ {
   "source": "Offer.com.cy",
-  "count": 2889,
+  "count": 2882,
   "status": "carried",
   "lastSuccess": "2027-01-01T16:34:04.116Z",
   "error": "Offer.com.cy: page 1 failed (HTTP 403, bot challenge)"
- },
- {
-  "source": "Danos",
-  "count": 25,
-  "status": "carried",
-  "lastSuccess": "2027-01-01T10:40:16.811Z",
-  "error": "Danos: page 1 failed (HTTP 403 https://www.danos.com.cy/wp-json/wp/v2/properties?per_page=40&page=1&_embed=wp:featuredmedia,wp:term)"
  },
  {
   "source": "Altia",

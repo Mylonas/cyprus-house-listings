@@ -2252,5 +2252,60 @@
   "image": "https://estbd.io/1:1e4b4ca5/59331/thumb/6ae4d8067475c.jpg",
   "replaces": "https://estbd.io/1:1e4b4ca5/59696/thumb/497b82a37a58cc90.jpg",
   "checkedAt": "2026-12-29T10:57:03.104Z"
+ },
+ "https://dom.com.cy/en/catalog/sale/236083/": {
+  "image": "https://dom.com.cy/img/2/card/640/1/dXBsb2FkL2libG9jay8wZmQvMGZkYmY0OGRjNmMyYzEwNTBkMmQ5Y2UxNzBjMTVkN2IuanBlZw",
+  "replaces": "https://dom.com.cy/img/2/card/640/1/dXBsb2FkL2libG9jay82NTYvNjU2ZjkyMzc5ZTdlYWQ0NzE0NzVlYjQyMzQ0NTEzNDcuanBlZw",
+  "checkedAt": "2027-01-02T11:54:39.538Z"
+ },
+ "https://dom.com.cy/en/catalog/sale/217859/": {
+  "image": "https://dom.com.cy/img/2/card/640/1/dXBsb2FkL2libG9jay9lMGQvZTBkZjgxZDhhMzliMmYxNmRiZTdkOWVlNDc3MjFlMDQuanBn",
+  "replaces": "https://dom.com.cy/img/2/card/640/1/dXBsb2FkL2libG9jay9lOTYvZTk2ZjhlYjhlNzY2YTJhMzc5YmNmNjRiMTM3NzU2OGQuanBn",
+  "checkedAt": "2027-01-02T11:54:41.526Z"
+ },
+ "https://dom.com.cy/en/catalog/sale/177082/": {
+  "image": "https://dom.com.cy/img/2/card/640/1/dXBsb2FkL2libG9jay82NzYvNjc2NWJlOTMwNDVhOWEwYzI0NzViYjU0ZTc3OTE2YTYuanBlZw",
+  "replaces": "https://dom.com.cy/img/2/card/640/1/dXBsb2FkL2libG9jay9iYjkvYmI5YzFhNjk2NTUzY2JhYmViNDg2ZGExZmQ4M2UxNTAuanBn",
+  "checkedAt": "2027-01-02T11:54:45.007Z"
+ },
+ "https://dom.com.cy/en/catalog/sale/133566/": {
+  "image": "https://dom.com.cy/img/2/card/640/1/dXBsb2FkL2libG9jay9mNzQvZjc0NGIzYmQ1OGM2Y2VjN2ZjZWM5OGU0OTg4ZmU4ZWIuanBn",
+  "replaces": "https://dom.com.cy/img/2/card/640/1/dXBsb2FkL2libG9jay9lNDUvZTQ1MTVlNDMyOWM1OGMzNDZlODUxZWFjMTljMmUxNjcuanBn",
+  "checkedAt": "2027-01-02T11:54:47.152Z"
+ },
+ "https://foxrealty.com.cy/property/L39121/plot-for-sale-limassol-columbia": {
+  "image": "https://foxrealty.com.cy/thumb/w640/estbd/27362/673dbc583b47b.jpg",
+  "replaces": "https://foxrealty.com.cy/thumb/w640/estbd/27362/673dbc5833b0d.jpg",
+  "checkedAt": "2027-01-02T11:57:15.943Z"
+ },
+ "https://foxrealty.com.cy/property/P24963/plot-for-sale-paphos-psathi": {
+  "image": "https://foxrealty.com.cy/thumb/w640/estbd/14007/65ba8ecebf78f.jpg",
+  "replaces": "https://foxrealty.com.cy/thumb/w640/estbd/14007/65ba8ecea30b6.jpg",
+  "checkedAt": "2027-01-02T11:57:46.839Z"
+ },
+ "https://foxrealty.com.cy/property/P80149/field-for-sale-paphos-agia-varvara-pafou": {
+  "image": "https://foxrealty.com.cy/thumb/w640/estbd/5876/65ba7e47c42e6.jpg",
+  "replaces": "https://foxrealty.com.cy/thumb/w640/estbd/5876/65ba7e47bb572.jpg",
+  "checkedAt": "2027-01-02T11:57:54.545Z"
+ },
+ "https://foxrealty.com.cy/property/P21572/field-for-sale-paphos-agia-varvara-pafou": {
+  "image": "https://foxrealty.com.cy/thumb/w640/estbd/5875/65ba7e47aa267.jpg",
+  "replaces": "https://foxrealty.com.cy/thumb/w640/estbd/5875/65ba7e47a3467.jpg",
+  "checkedAt": "2027-01-02T11:57:56.315Z"
+ },
+ "https://foxrealty.com.cy/property/P21526/field-for-sale-paphos-argaka": {
+  "image": "https://foxrealty.com.cy/thumb/w640/estbd/5797/65ba7e34a4164.jpg",
+  "replaces": "https://foxrealty.com.cy/thumb/w640/estbd/5797/65ba7e349bdd4.jpg",
+  "checkedAt": "2027-01-02T11:57:58.074Z"
+ },
+ "https://foxrealty.com.cy/property/P21501/field-for-sale-paphos-kathikas": {
+  "image": "https://foxrealty.com.cy/thumb/w640/estbd/5755/65ba7e275c8fd.jpg",
+  "replaces": "https://foxrealty.com.cy/thumb/w640/estbd/5755/65ba7e2754975.jpg",
+  "checkedAt": "2027-01-02T11:57:59.807Z"
+ },
+ "https://foxrealty.com.cy/property/P21480/field-for-sale-paphos-goudi": {
+  "image": "https://foxrealty.com.cy/thumb/w640/estbd/5726/65ba7e21ae67d.jpg",
+  "replaces": "https://foxrealty.com.cy/thumb/w640/estbd/5726/65ba7e21a6718.jpg",
+  "checkedAt": "2027-01-02T11:58:01.722Z"
  }
 }

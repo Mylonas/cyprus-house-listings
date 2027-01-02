@@ -1,79 +1,9 @@
 [
  {
-  "source": "Kadis Estates",
-  "count": 1430,
+  "source": "Danos",
+  "count": 73,
   "status": "fresh",
-  "lastSuccess": "2027-01-02T09:49:05.916Z",
-  "error": null
- },
- {
-  "source": "NCH Real Estate",
-  "count": 308,
-  "status": "fresh",
-  "lastSuccess": "2027-01-02T09:49:05.916Z",
-  "error": null
- },
- {
-  "source": "Altamira Real Estate",
-  "count": 210,
-  "status": "fresh",
-  "lastSuccess": "2027-01-02T09:49:05.916Z",
-  "error": null
- },
- {
-  "source": "FOX Realty",
-  "count": 3694,
-  "status": "fresh",
-  "lastSuccess": "2027-01-02T09:49:05.916Z",
-  "error": null
- },
- {
-  "source": "DOM real estate",
-  "count": 1063,
-  "status": "fresh",
-  "lastSuccess": "2027-01-02T09:49:05.916Z",
-  "error": null
- },
- {
-  "source": "Cyprus-Real.Estate",
-  "count": 1129,
-  "status": "fresh",
-  "lastSuccess": "2027-01-02T09:49:05.916Z",
-  "error": null
- },
- {
-  "source": "Cyprus Estate Agency",
-  "count": 91,
-  "status": "fresh",
-  "lastSuccess": "2027-01-02T09:49:05.916Z",
-  "error": null
- },
- {
-  "source": "Galaxia Estates",
-  "count": 706,
-  "status": "fresh",
-  "lastSuccess": "2027-01-02T09:49:05.916Z",
-  "error": null
- },
- {
-  "source": "Gordian",
-  "count": 273,
-  "status": "fresh",
-  "lastSuccess": "2027-01-02T09:49:05.916Z",
-  "error": null
- },
- {
-  "source": "My Real Estate Cyprus",
-  "count": 569,
-  "status": "fresh",
-  "lastSuccess": "2027-01-02T09:49:05.916Z",
-  "error": null
- },
- {
-  "source": "Chris Michael",
-  "count": 563,
-  "status": "fresh",
-  "lastSuccess": "2027-01-02T09:49:05.916Z",
+  "lastSuccess": "2027-01-02T10:53:52.141Z",
   "error": null
  },
  {
@@ -91,6 +21,13 @@
   "error": "eAuction Cyprus (subtype 12, status 3): page 1 failed (HTTP 500)"
  },
  {
+  "source": "Kadis Estates",
+  "count": 1049,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T09:49:05.916Z",
+  "error": null
+ },
+ {
   "source": "Kazo Real Estate",
   "count": 418,
   "status": "carried",
@@ -105,18 +42,81 @@
   "error": "Cyprus Properties (land): page 1 failed (network error: fetch failed)"
  },
  {
+  "source": "NCH Real Estate",
+  "count": 98,
+  "status": "carried",
+  "lastSuccess": "2027-01-02T09:49:05.916Z",
+  "error": null
+ },
+ {
+  "source": "Altamira Real Estate",
+  "count": 194,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T09:49:05.916Z",
+  "error": null
+ },
+ {
+  "source": "FOX Realty",
+  "count": 2619,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T09:49:05.916Z",
+  "error": null
+ },
+ {
+  "source": "DOM real estate",
+  "count": 572,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T09:49:05.916Z",
+  "error": null
+ },
+ {
+  "source": "Cyprus-Real.Estate",
+  "count": 695,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T09:49:05.916Z",
+  "error": null
+ },
+ {
+  "source": "Cyprus Estate Agency",
+  "count": 60,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T09:49:05.916Z",
+  "error": null
+ },
+ {
+  "source": "Galaxia Estates",
+  "count": 706,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T09:49:05.916Z",
+  "error": null
+ },
+ {
+  "source": "Gordian",
+  "count": 7,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T09:49:05.916Z",
+  "error": null
+ },
+ {
+  "source": "My Real Estate Cyprus",
+  "count": 155,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T09:49:05.916Z",
+  "error": null
+ },
+ {
+  "source": "Chris Michael",
+  "count": 204,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T09:49:05.916Z",
+  "error": null
+ },
+ {
   "source": "Offer.com.cy",
-  "count": 4075,
+  "count": 4068,
   "status": "carried",
   "lastSuccess": "2027-01-01T16:20:18.647Z",
   "error": "Offer.com.cy: page 1 failed (HTTP 403, bot challenge)"
- },
- {
-  "source": "Danos",
-  "count": 58,
-  "status": "carried",
-  "lastSuccess": "2027-01-01T10:38:18.979Z",
-  "error": "Danos: page 1 failed (HTTP 403 https://www.danos.com.cy/wp-json/wp/v2/properties?per_page=40&page=1&_embed=wp:featuredmedia,wp:term)"
  },
  {
   "source": "Altia",
