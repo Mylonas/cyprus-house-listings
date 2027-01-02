@@ -43,7 +43,7 @@
  },
  {
   "source": "Offer.com.cy",
-  "count": 6973,
+  "count": 6972,
   "status": "carried",
   "lastSuccess": "2027-01-01T16:36:49.473Z",
   "error": "Offer.com.cy: page 1 failed (HTTP 403, bot challenge)"

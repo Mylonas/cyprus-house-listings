@@ -1,9 +1,9 @@
 [
  {
-  "source": "Danos",
-  "count": 73,
+  "source": "Kazo Real Estate",
+  "count": 799,
   "status": "fresh",
-  "lastSuccess": "2027-01-02T10:53:52.141Z",
+  "lastSuccess": "2027-01-02T14:18:04.129Z",
   "error": null
  },
  {
@@ -28,18 +28,11 @@
   "error": null
  },
  {
-  "source": "Kazo Real Estate",
-  "count": 418,
-  "status": "carried",
-  "lastSuccess": "2027-01-01T16:00:57.782Z",
-  "error": "Kazo Real Estate (plot): page 1 failed (network error: page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://kazo.com.cy/real-estate?category=land&main_category=sale&area_1[]=CY\", waiting until \"domcontentloaded\"\n)"
- },
- {
   "source": "Cyprus Properties",
   "count": 941,
   "status": "carried",
   "lastSuccess": "2026-12-29T09:38:35.295Z",
-  "error": "Cyprus Properties (land): page 1 failed (network error: fetch failed)"
+  "error": "Cyprus Properties (land): page 7 failed (network error: fetch failed)"
  },
  {
   "source": "NCH Real Estate",
@@ -74,6 +67,13 @@
   "count": 695,
   "status": "fresh",
   "lastSuccess": "2027-01-02T09:49:05.916Z",
+  "error": null
+ },
+ {
+  "source": "Danos",
+  "count": 59,
+  "status": "fresh",
+  "lastSuccess": "2027-01-02T10:53:52.141Z",
   "error": null
  },
  {
@@ -113,7 +113,7 @@
  },
  {
   "source": "Offer.com.cy",
-  "count": 4068,
+  "count": 4067,
   "status": "carried",
   "lastSuccess": "2027-01-01T16:20:18.647Z",
   "error": "Offer.com.cy: page 1 failed (HTTP 403, bot challenge)"
@@ -123,6 +123,6 @@
   "count": 34,
   "status": "carried",
   "lastSuccess": "2026-12-29T09:38:35.295Z",
-  "error": "Altia (land): page 1 failed (network error: fetch failed)"
+  "error": "Altia (land): page 4 failed (network error: fetch failed)"
  }
 ]
